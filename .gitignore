@@ -1,6 +1,13 @@
+# Dependencies & build
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
 # Local Figma migration scratch files
 _import-code.js
 _export-meta.json
+_button-meta.json
 build-*.js
 rematch-*.js
 foundations-export.json
