@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
 import { CheckboxField, type CheckboxValue } from './CheckboxField'
 
 const meta = {
@@ -43,6 +44,13 @@ export const Checked: Story = {
       />
     )
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = canvas.getByRole('checkbox', { name: /Label/i })
+    await expect(box).toBeChecked()
+    await userEvent.click(box)
+    await expect(box).not.toBeChecked()
+  },
 }
 
 export const Unchecked: Story = {
@@ -56,4 +64,8 @@ export const Indeterminate: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true, valueType: 'checked' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('checkbox', { name: /Label/i })).toBeDisabled()
+  },
 }

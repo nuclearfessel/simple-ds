@@ -1,0 +1,30 @@
+{
+  "name": "ButtonDanger",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "185:852"
+  },
+  "storybook": {
+    "title": "Components/ButtonDanger"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "values": ["primary", "subtle"],
+      "bindings": { "figma": { "pairWith": "Variant" } }
+    },
+    {
+      "name": "size",
+      "values": ["medium", "small"],
+      "bindings": { "figma": { "pairWith": "Size" } }
+    },
+    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
+    { "name": "iconStart", "bindings": { "figma": { "pairWith": "Leading icon" } } },
+    { "name": "iconEnd", "bindings": { "figma": { "pairWith": "Trailing icon" } } },
+    { "name": "children", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } },
+    { "name": "type", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["disabled", "focus-visible", "hover"]
+}

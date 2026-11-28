@@ -1,0 +1,28 @@
+{
+  "name": "InputField",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2136:2263"
+  },
+  "storybook": {
+    "title": "Components/InputField"
+  },
+  "props": [
+    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "showError", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
+    { "name": "description", "bindings": { "figma": { "pairWith": "Description" } } },
+    { "name": "error", "bindings": { "figma": { "pairWith": "Error" } } },
+    { "name": "placeholder", "bindings": { "figma": { "pairWith": "Value Type" } } },
+    { "name": "showLabel", "bindings": { "figma": { "omit": true } } },
+    { "name": "showDescription", "bindings": { "figma": { "omit": true } } },
+    { "name": "value", "bindings": { "figma": { "omit": true } } },
+    { "name": "defaultValue", "bindings": { "figma": { "omit": true } } },
+    { "name": "onChange", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } },
+    { "name": "type", "bindings": { "figma": { "omit": true } } },
+    { "name": "name", "bindings": { "figma": { "omit": true } } },
+    { "name": "id", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["disabled", "focus-visible", "error"]
+}

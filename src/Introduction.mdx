@@ -25,6 +25,7 @@ A design system is a shared set of rules — names, tokens, and components — s
 3. **Parents own spacing.** Components do not add outer margin to push siblings. Forms and sections set rhythm between children. See [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs).
 4. **Accessible by default.** Interactive components expose the states people need (default, hover, focus, disabled) and ship with labels or `aria-*` where required. Use the Accessibility panel while you review stories.
 5. **Figma remains the design source.** Regenerate Foundations into `src/styles/generated/` instead of editing generated files by hand.
+6. **Contracts keep the three surfaces aligned.** Each component has a `src/contracts/*.contract.json` that links Figma node ids, React props, and Storybook titles. Run `npm run check` before a PR; when the Components file is open in Figma Desktop, run `npm run check:figma` for the live lint checklist.
 
 ## How it’s organized
 

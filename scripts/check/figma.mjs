@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+/**
+ * Local / agent companion — does not call Figma from CI.
+ * Prints the MCP lint checklist derived from contracts.
+ */
+import { COMPONENTS_FILE_KEY, loadContracts, ok } from './_shared.mjs'
+
+const contracts = loadContracts()
+
+console.log(`# check:figma — local Figma Console MCP gate
+#
+# Prerequisites:
+# - Figma Desktop open on Simple DS — Components (${COMPONENTS_FILE_KEY})
+# - Figma Console MCP / Desktop Bridge connected
+#
+# Run these tools (agent or manual):
+# 1. figma_lint_design on Forms page (node 370:5433) with rules ["wcag","design-system"]
+# 2. For each contract node below, spot-check lint / adherence as needed
+#
+
+fileKey: ${COMPONENTS_FILE_KEY}
+formsPage: 370:5433
+
+components:`)
+
+for (const c of contracts) {
+  console.log(`  - ${c.name}: ${c.figma.nodeId}  (${c.storybook.title})`)
+}
+
+console.log(`
+# Expected: 0 critical WCAG findings on Forms; component sets use Foundations
+# variables + text styles from Simple DS — Foundations.
+`)
+
+ok(`${contracts.length} contract nodeIds listed for local Figma lint`)
+process.exit(0)

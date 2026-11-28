@@ -13,7 +13,7 @@
   margin: 0;
   color: var(--text-default-secondary);
   font-size: var(--scale-03);
-  line-height: 1.5;
+  line-height: var(--line-height-relaxed);
 }
 
 .sds-docs__section {
@@ -26,7 +26,7 @@
   margin: 0;
   font-size: var(--scale-04);
   font-weight: var(--weight-semibold);
-  line-height: 1.3;
+  line-height: var(--line-height-tight);
 }
 
 .sds-docs__subheading {
@@ -73,7 +73,7 @@
 .sds-swatch__value {
   margin: 0;
   font-size: var(--scale-01);
-  line-height: 1.3;
+  line-height: var(--line-height-tight);
   word-break: break-word;
 }
 
