@@ -148,7 +148,56 @@ async function main() {
     pageErrors.push(String(err.message || err))
   })
 
+  async function assertDocsPage(docsId, expectText) {
+    pageErrors.length = 0
+    const url = `http://${HOST}:${port}/iframe.html?id=${encodeURIComponent(docsId)}&viewMode=docs`
+    await page.goto(url, { waitUntil: 'networkidle' })
+    // Docs mode keeps #storybook-root hidden; content lives in .sbdocs / error display.
+    await page.waitForFunction(
+      () => {
+        const err = document.querySelector('.sb-show-errordisplay #error-message')
+        const errVisible =
+          err && window.getComputedStyle(err).display !== 'none' && (err.textContent || '').trim()
+        const docs = document.querySelector('.sbdocs, .sbdocs-wrapper, article.sbdocs')
+        return Boolean(errVisible || (docs && docs.textContent && docs.textContent.trim().length > 0))
+      },
+      { timeout: 15000 },
+    )
+    await new Promise((r) => setTimeout(r, 200))
+
+    const status = await page.evaluate((needle) => {
+      const err = document.querySelector('.sb-show-errordisplay #error-message')
+      const visibleError =
+        err && window.getComputedStyle(err).display !== 'none' ? err.textContent : null
+      const body = document.body ? document.body.innerText : ''
+      return {
+        visibleError,
+        hasNeedle: body.includes(needle),
+        snippet: body.slice(0, 240),
+      }
+    }, expectText)
+
+    if (status.visibleError) {
+      fail(`${docsId}: docs error — ${status.visibleError.slice(0, 200)}`)
+      return false
+    }
+    if (pageErrors.length) {
+      fail(`${docsId}: page error — ${pageErrors[0]}`)
+      return false
+    }
+    if (!status.hasNeedle) {
+      fail(`${docsId}: expected docs text “${expectText}” — got: ${status.snippet}`)
+      return false
+    }
+    ok(`${docsId}: docs rendered`)
+    return true
+  }
+
   try {
+    // Landing docs (Storybook logo / first sidebar item) must load without import-map errors.
+    if (!(await assertDocsPage('get-started--docs', 'Install Simple DS'))) failed++
+    if (!(await assertDocsPage('introduction--docs', 'Simple DS'))) failed++
+
     for (const story of stories) {
       pageErrors.length = 0
       const url = `http://${HOST}:${port}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`

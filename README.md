@@ -74,7 +74,7 @@ Storybook’s theme toolbar sets the same attribute on the preview document.
 
 ### Tokens only (any framework)
 
-If the project is not on React — Vue, Svelte, Web Components, plain HTML/CSS — install **only** the tokens package and style your own components (same idea as REI Cedar’s token package):
+If the project is not on React — Vue, Svelte, Web Components, plain HTML/CSS — install **only** the tokens package and style your own components:
 
 ```sh
 npm install @nuclearfessel/simple-ds-tokens
