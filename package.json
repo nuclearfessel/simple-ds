@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:packages": "npm run build -w @nuclearfessel/simple-ds-tokens && npm run build -w @nuclearfessel/simple-ds",
+    "build:playground": "vite build",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -24,6 +25,7 @@
     "release:version": "node scripts/release/prepare.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.83.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

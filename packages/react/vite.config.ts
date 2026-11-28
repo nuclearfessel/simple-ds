@@ -30,7 +30,13 @@ export default defineConfig({
       fileName: () => 'simple-ds.js',
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', '@nuclearfessel/simple-ds-tokens'],
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        '@nuclearfessel/simple-ds-tokens',
+        'lucide-react',
+      ],
       output: {
         assetFileNames: 'simple-ds.[ext]',
       },

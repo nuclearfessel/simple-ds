@@ -438,7 +438,8 @@ export function FormShipping({
       />
       <CheckboxField
         label={termsLabel}
-        showDescription={false}
+        description="Read our T&Cs"
+        showDescription
         valueType={terms ? 'checked' : 'unchecked'}
         onChange={(e) => {
           setTerms(e.target.checked)

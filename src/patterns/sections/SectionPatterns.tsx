@@ -7,20 +7,6 @@ import { Header, type HeaderProps } from '../../components/Header'
 import { FormContact, FormNewsletter } from '../forms/FormPatterns'
 import '../patterns.css'
 
-function InfoIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M12 10.5v6M12 7.5h.01"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
 export type SectionHeadingProps = {
   title: string
   subtitle?: string
@@ -304,24 +290,20 @@ export function CardGridIcon({
       <SectionHeading title={title} subtitle={subtitle} />
       <div className="sds-section__grid">
         {cards.map((card) => (
-          <Card key={card.title} body={card.body}>
-            <div className="sds-section-card__lead">
-              <div className="sds-section-card__icon" aria-hidden="true">
-                <InfoIcon />
-              </div>
-              <h3 className="sds-card__heading">{card.title}</h3>
-            </div>
-            <ButtonGroup align="start">
-              <Button size="small" variant="neutral">
-                {card.primaryLabel ?? 'Button'}
-              </Button>
-              {showSecondaryAction ? (
-                <Button size="small" variant="subtle">
-                  {card.secondaryLabel ?? 'Button'}
-                </Button>
-              ) : null}
-            </ButtonGroup>
-          </Card>
+          <Card
+            key={card.title}
+            assetType="icon"
+            variant="stroke"
+            direction="vertical"
+            iconTrue
+            iconName="Info"
+            heading={card.title}
+            body={card.body}
+            buttonLabel={card.primaryLabel ?? 'Button'}
+            secondaryButtonLabel={
+              showSecondaryAction ? (card.secondaryLabel ?? 'Button') : undefined
+            }
+          />
         ))}
       </div>
     </section>

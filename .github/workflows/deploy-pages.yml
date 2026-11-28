@@ -45,6 +45,19 @@ jobs:
           STORYBOOK_BASE_PATH: /simple-ds/
         run: npm run build-storybook
 
+      - name: Build Component Playground
+        run: npm run build:playground
+
+      - name: Nest playground under Pages site
+        run: |
+          mkdir -p storybook-static/playground
+          cp -R dist/playground/. storybook-static/playground/
+          # Vite emits absolute /simple-ds/ asset URLs; shared assets live at site root.
+          if [ -d dist/assets ]; then
+            mkdir -p storybook-static/assets
+            cp -R dist/assets/. storybook-static/assets/
+          fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
