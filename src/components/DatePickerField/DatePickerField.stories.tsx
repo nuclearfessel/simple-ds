@@ -14,6 +14,18 @@ const meta = {
           'Button-triggered date field paired with a hidden native date input. Figma `4300:6892`.',
       },
     },
+    controls: {
+      include: [
+        'label',
+        'showLabel',
+        'description',
+        'showDescription',
+        'error',
+        'showError',
+        'placeholder',
+        'disabled',
+      ],
+    },
   },
   args: {
     label: 'Label',
@@ -24,6 +36,16 @@ const meta = {
     showError: false,
     placeholder: 'Select a date',
     disabled: false,
+  },
+  argTypes: {
+    label: { control: { type: 'text' } },
+    showLabel: { control: { type: 'boolean' }, description: 'Figma Has Label' },
+    description: { control: { type: 'text' } },
+    showDescription: { control: { type: 'boolean' }, description: 'Figma Has Description' },
+    error: { control: { type: 'text' } },
+    showError: { control: { type: 'boolean' }, description: 'Figma Has Error' },
+    placeholder: { control: { type: 'text' } },
+    disabled: { control: { type: 'boolean' } },
   },
 } satisfies Meta<typeof DatePickerField>
 

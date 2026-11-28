@@ -41,7 +41,7 @@ const meta = {
     iconName: DEFAULT_CARD_ICON,
     showButton: true,
     buttonLabel: 'Button',
-    secondaryButtonLabel: undefined,
+    secondaryButtonLabel: '',
   },
   argTypes: {
     heading: { control: 'text' },
@@ -75,7 +75,7 @@ const meta = {
       control: { type: 'boolean' },
     },
     buttonLabel: { control: 'text' },
-    secondaryButtonLabel: { control: 'text' },
+    secondaryButtonLabel: { control: { type: 'text' } },
     icon: { table: { disable: true }, control: false },
     image: { table: { disable: true }, control: false },
     children: { table: { disable: true }, control: false },
@@ -86,26 +86,28 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const IconStrokeHorizontal: Story = {}
+export const IconStrokeHorizontal: Story = {
+  args: { secondaryButtonLabel: '' },
+}
 
 export const IconOff: Story = {
-  args: { iconTrue: false },
+  args: { iconTrue: false, secondaryButtonLabel: '' },
 }
 
 export const IconStar: Story = {
-  args: { iconName: 'Star', iconTrue: true },
+  args: { iconName: 'Star', iconTrue: true, secondaryButtonLabel: '' },
 }
 
 export const IconStrokeVertical: Story = {
-  args: { direction: 'vertical' },
+  args: { direction: 'vertical', secondaryButtonLabel: '' },
 }
 
 export const IconDefaultHorizontal: Story = {
-  args: { variant: 'default' },
+  args: { variant: 'default', secondaryButtonLabel: '' },
 }
 
 export const ImageStrokeHorizontal: Story = {
-  args: { assetType: 'image', iconTrue: false },
+  args: { assetType: 'image', iconTrue: false, secondaryButtonLabel: '' },
 }
 
 export const PlaygroundSample: Story = {

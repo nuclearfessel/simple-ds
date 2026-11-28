@@ -13,6 +13,20 @@ const meta = {
           'Multi-line text with the same label / description / error patterns as InputField. Use for messages and notes. Figma `9762:3088`.',
       },
     },
+    controls: {
+      include: [
+        'label',
+        'showLabel',
+        'description',
+        'showDescription',
+        'error',
+        'showError',
+        'placeholder',
+        'defaultValue',
+        'disabled',
+        'rows',
+      ],
+    },
   },
   args: {
     label: 'Label',
@@ -28,7 +42,17 @@ const meta = {
     onChange: fn(),
   },
   argTypes: {
-    rows: { control: 'number' },
+    label: { control: { type: 'text' } },
+    showLabel: { control: { type: 'boolean' }, description: 'Figma Has Label' },
+    description: { control: { type: 'text' } },
+    showDescription: { control: { type: 'boolean' }, description: 'Figma Has Description' },
+    error: { control: { type: 'text' } },
+    showError: { control: { type: 'boolean' }, description: 'Figma Has Error' },
+    placeholder: { control: { type: 'text' } },
+    defaultValue: { control: { type: 'text' }, description: 'Figma Value' },
+    disabled: { control: { type: 'boolean' } },
+    rows: { control: { type: 'number' } },
+    onChange: { control: false },
   },
 } satisfies Meta<typeof TextareaField>
 

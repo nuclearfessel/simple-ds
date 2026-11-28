@@ -74,7 +74,7 @@ export function Card({
   icon,
   image,
   buttonLabel = 'Button',
-  secondaryButtonLabel,
+  secondaryButtonLabel = '',
   children,
   className,
   ...rest

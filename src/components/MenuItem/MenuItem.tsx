@@ -1,10 +1,31 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import {
+  CatalogIcon,
+  DEFAULT_BUTTON_ICON_START,
+  resolveIconName,
+  type IconName,
+} from '../icons/CatalogIcon'
 import './MenuItem.css'
+
+export type { IconName as MenuItemIconName }
+export {
+  ICON_NAMES as MENU_ITEM_ICON_NAMES,
+  DEFAULT_BUTTON_ICON_START as DEFAULT_MENU_ITEM_ICON,
+} from '../icons/CatalogIcon'
 
 export type MenuItemProps = {
   label?: string
   description?: string
   shortcut?: string
+  /** Figma `Has Description` */
+  hasDescription?: boolean
+  /** Figma `Has Icon` */
+  hasIcon?: boolean
+  /** Figma `Has Shortcut` */
+  hasShortcut?: boolean
+  /** Figma `Icon` INSTANCE_SWAP */
+  iconName?: IconName
+  /** Escape hatch; overrides `iconName` when provided */
   icon?: ReactNode
   disabled?: boolean
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
@@ -13,7 +34,11 @@ export type MenuItemProps = {
 export function MenuItem({
   label = 'Menu Label',
   description = 'Menu description.',
-  shortcut,
+  shortcut = '⇧A',
+  hasDescription = true,
+  hasIcon = true,
+  hasShortcut = true,
+  iconName = DEFAULT_BUTTON_ICON_START,
   icon,
   disabled = false,
   className,
@@ -24,6 +49,15 @@ export function MenuItem({
     .filter(Boolean)
     .join(' ')
 
+  const glyph =
+    icon ??
+    (hasIcon ? (
+      <CatalogIcon name={resolveIconName(iconName, DEFAULT_BUTTON_ICON_START)} size={16} />
+    ) : null)
+
+  const showShortcut = hasShortcut && Boolean(shortcut)
+  const showDescription = hasDescription && Boolean(description)
+
   return (
     <button
       type={type}
@@ -33,13 +67,15 @@ export function MenuItem({
       aria-disabled={disabled || undefined}
       {...rest}
     >
-      {icon ? <span className="sds-menu-item__icon">{icon}</span> : null}
+      {glyph ? <span className="sds-menu-item__icon">{glyph}</span> : null}
       <span className="sds-menu-item__body">
         <span className="sds-menu-item__row">
           <span className="sds-menu-item__label">{label}</span>
-          {shortcut ? <span className="sds-menu-item__shortcut">{shortcut}</span> : null}
+          {showShortcut ? <span className="sds-menu-item__shortcut">{shortcut}</span> : null}
         </span>
-        {description ? <span className="sds-menu-item__description">{description}</span> : null}
+        {showDescription ? (
+          <span className="sds-menu-item__description">{description}</span>
+        ) : null}
       </span>
     </button>
   )

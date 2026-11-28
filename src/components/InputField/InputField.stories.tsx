@@ -13,6 +13,20 @@ const meta = {
           'Single-line text with label, description, and error chrome. Use for email, name, and short values. Figma `2136:2263`.',
       },
     },
+    controls: {
+      include: [
+        'label',
+        'showLabel',
+        'description',
+        'showDescription',
+        'error',
+        'showError',
+        'placeholder',
+        'defaultValue',
+        'disabled',
+        'type',
+      ],
+    },
   },
   args: {
     label: 'Label',
@@ -28,10 +42,37 @@ const meta = {
     onChange: fn(),
   },
   argTypes: {
+    label: { control: { type: 'text' } },
+    showLabel: {
+      name: 'showLabel',
+      description: 'Figma Has Label',
+      control: { type: 'boolean' },
+    },
+    description: { control: { type: 'text' } },
+    showDescription: {
+      name: 'showDescription',
+      description: 'Figma Has Description',
+      control: { type: 'boolean' },
+    },
+    error: { control: { type: 'text' } },
+    showError: {
+      name: 'showError',
+      description: 'Figma Has Error',
+      control: { type: 'boolean' },
+    },
+    placeholder: { control: { type: 'text' } },
+    defaultValue: {
+      name: 'defaultValue',
+      description: 'Figma Value',
+      control: { type: 'text' },
+    },
+    disabled: { control: { type: 'boolean' } },
     type: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search'],
     },
+    onChange: { control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof InputField>
 

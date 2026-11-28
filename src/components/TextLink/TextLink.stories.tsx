@@ -10,13 +10,26 @@ const meta = {
     docs: {
       description: {
         component:
-          'Inline text actions and quiet navigation (e.g. “Forgot password?”). Prefer sentence-case destinations over “click here”. Figma `2087:8483`.',
+          'Inline text actions and quiet navigation. Figma `Text` maps to **label**. Figma `2087:8483`.',
       },
+    },
+    controls: {
+      include: ['label', 'href'],
     },
   },
   args: {
     label: 'Forgot password?',
     href: '#',
+  },
+  argTypes: {
+    label: {
+      name: 'label',
+      description: 'Figma Text',
+      control: { type: 'text' },
+    },
+    href: { control: { type: 'text' } },
+    children: { table: { disable: true }, control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof TextLink>
 

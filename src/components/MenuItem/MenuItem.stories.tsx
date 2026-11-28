@@ -1,19 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
-import { MenuItem } from './MenuItem'
-
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 3.5l2.2 4.6 5.1.7-3.7 3.6.9 5.1L12 15.9 7.5 17.5l.9-5.1-3.7-3.6 5.1-.7L12 3.5z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+import {
+  MenuItem,
+  MENU_ITEM_ICON_NAMES,
+  DEFAULT_MENU_ITEM_ICON,
+} from './MenuItem'
 
 const meta = {
   title: 'Components/MenuItem',
@@ -23,24 +14,52 @@ const meta = {
     docs: {
       description: {
         component:
-          'Row in a menu popover with optional icon, description, and shortcut. States Default / Hover / Disabled. Figma `9762:743`.',
+          'Row in a menu popover. Use **hasIcon** / **hasDescription** / **hasShortcut** toggles and **iconName** for the Icons catalog. Figma `9762:743`.',
       },
+    },
+    controls: {
+      include: [
+        'label',
+        'description',
+        'shortcut',
+        'hasIcon',
+        'iconName',
+        'hasDescription',
+        'hasShortcut',
+        'disabled',
+      ],
     },
   },
   args: {
     label: 'Menu Label',
     description: 'Menu description.',
     shortcut: '⇧A',
-    icon: <StarIcon />,
+    hasIcon: true,
+    hasDescription: true,
+    hasShortcut: true,
+    iconName: DEFAULT_MENU_ITEM_ICON,
     disabled: false,
-    type: 'button',
+    type: 'button' as const,
   },
   argTypes: {
-    icon: { control: false },
-    type: {
-      control: 'select',
-      options: ['button', 'submit', 'reset'],
+    label: { control: { type: 'text' } },
+    description: { control: { type: 'text' } },
+    shortcut: { control: { type: 'text' } },
+    hasIcon: {
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
     },
+    iconName: {
+      control: { type: 'select' },
+      options: [...MENU_ITEM_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    hasDescription: { control: { type: 'boolean' } },
+    hasShortcut: { control: { type: 'boolean' } },
+    disabled: { control: { type: 'boolean' } },
+    icon: { table: { disable: true }, control: false },
+    type: { table: { disable: true }, control: false },
+    className: { table: { disable: true }, control: false },
   },
   decorators: [
     (Story) => (
@@ -58,9 +77,11 @@ export const Default: Story = {}
 
 export const Minimal: Story = {
   args: {
-    description: undefined,
-    shortcut: undefined,
-    icon: undefined,
+    hasDescription: false,
+    hasShortcut: false,
+    hasIcon: false,
+    description: '',
+    shortcut: '',
   },
 }
 

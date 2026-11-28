@@ -1,20 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
-import { Button } from './Button'
+import {
+  Button,
+  BUTTON_ICON_NAMES,
+  DEFAULT_BUTTON_ICON_END,
+  DEFAULT_BUTTON_ICON_START,
+} from './Button'
 
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 3.5l2.2 4.6 5.1.7-3.7 3.6.9 5.1L12 15.9 7.5 17.5l.9-5.1-3.7-3.6 5.1-.7L12 3.5z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
+/**
+ * Controls must be explicit: Button spreads button HTMLAttributes, so autodocs
+ * otherwise floods the panel. Icon toggles + catalog match Figma Has Icon / Icon swap.
+ */
 const meta = {
   title: 'Components/Button',
   component: Button,
@@ -23,34 +19,80 @@ const meta = {
     docs: {
       description: {
         component:
-          'Primary product actions. Use Primary for the main next step, Neutral for secondary, Subtle for low-emphasis. Sizes Medium / Small. Figma `4185:3778`.',
+          'Primary product actions. Use **hasIconStart** / **hasIconEnd** to show icons and **iconStartName** / **iconEndName** for the Icons catalog (Figma `4185:3778`).',
       },
+    },
+    controls: {
+      include: [
+        'label',
+        'variant',
+        'size',
+        'disabled',
+        'hasIconStart',
+        'iconStartName',
+        'hasIconEnd',
+        'iconEndName',
+        'type',
+      ],
     },
   },
   args: {
     label: 'Button',
-    variant: 'primary',
-    size: 'medium',
+    variant: 'primary' as const,
+    size: 'medium' as const,
     disabled: false,
-    type: 'button',
+    hasIconStart: false,
+    hasIconEnd: false,
+    iconStartName: DEFAULT_BUTTON_ICON_START,
+    iconEndName: DEFAULT_BUTTON_ICON_END,
+    type: 'button' as const,
     onClick: fn(),
   },
   argTypes: {
+    label: { control: { type: 'text' } },
     variant: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['primary', 'neutral', 'subtle'],
     },
     size: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['medium', 'small'],
     },
     type: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['button', 'submit', 'reset'],
     },
-    iconStart: { control: false },
-    iconEnd: { control: false },
-    children: { control: false },
+    disabled: { control: { type: 'boolean' } },
+    hasIconStart: {
+      name: 'hasIconStart',
+      description: 'Figma Has Icon Start — turn the leading icon on or off',
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
+    },
+    iconStartName: {
+      name: 'iconStartName',
+      description: 'Figma Icon Start — Icons catalog (INSTANCE_SWAP)',
+      control: { type: 'select' },
+      options: [...BUTTON_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    hasIconEnd: {
+      name: 'hasIconEnd',
+      description: 'Figma Has Icon End — turn the trailing icon on or off',
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
+    },
+    iconEndName: {
+      name: 'iconEndName',
+      description: 'Figma Icon End — Icons catalog (INSTANCE_SWAP)',
+      control: { type: 'select' },
+      options: [...BUTTON_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    iconStart: { table: { disable: true }, control: false },
+    iconEnd: { table: { disable: true }, control: false },
+    children: { table: { disable: true }, control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof Button>
 
@@ -92,7 +134,8 @@ export const FocusVisible: Story = {
 export const WithIconStart: Story = {
   args: {
     label: 'Start',
-    iconStart: <StarIcon />,
+    hasIconStart: true,
+    iconStartName: 'Star',
   },
 }
 
@@ -100,7 +143,8 @@ export const WithIconEnd: Story = {
   args: {
     label: 'End',
     variant: 'neutral',
-    iconEnd: <StarIcon />,
+    hasIconEnd: true,
+    iconEndName: 'X',
   },
 }
 
@@ -108,8 +152,10 @@ export const WithIcons: Story = {
   args: {
     label: 'Both',
     variant: 'subtle',
-    iconStart: <StarIcon />,
-    iconEnd: <StarIcon />,
+    hasIconStart: true,
+    hasIconEnd: true,
+    iconStartName: 'Star',
+    iconEndName: 'X',
   },
 }
 
@@ -125,7 +171,7 @@ export const AllVariants: Story = {
       <Button variant="primary" disabled>
         Disabled
       </Button>
-      <Button variant="primary" iconStart={<StarIcon />}>
+      <Button variant="primary" hasIconStart iconStartName="Star">
         Icon
       </Button>
     </div>

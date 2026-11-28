@@ -10,8 +10,20 @@ const meta = {
     docs: {
       description: {
         component:
-          'Native date input with field label, description, and error chrome. Figma `4302:7505`.',
+          'Native date input with field chrome. Figma Day/Month/Year map to a single **defaultValue** (`YYYY-MM-DD`). Figma `4302:7505`.',
       },
+    },
+    controls: {
+      include: [
+        'label',
+        'showLabel',
+        'description',
+        'showDescription',
+        'error',
+        'showError',
+        'defaultValue',
+        'disabled',
+      ],
     },
   },
   args: {
@@ -23,6 +35,16 @@ const meta = {
     showError: false,
     defaultValue: '2026-03-15',
     disabled: false,
+  },
+  argTypes: {
+    label: { control: { type: 'text' } },
+    showLabel: { control: { type: 'boolean' }, description: 'Figma Has Label' },
+    description: { control: { type: 'text' } },
+    showDescription: { control: { type: 'boolean' }, description: 'Figma Has Description' },
+    error: { control: { type: 'text' } },
+    showError: { control: { type: 'boolean' }, description: 'Figma Has Error' },
+    defaultValue: { control: { type: 'text' }, description: 'Figma Day/Month/Year as YYYY-MM-DD' },
+    disabled: { control: { type: 'boolean' } },
   },
 } satisfies Meta<typeof DateInputField>
 

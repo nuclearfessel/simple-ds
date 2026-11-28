@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import { ButtonDanger } from './ButtonDanger'
+import {
+  ButtonDanger,
+  BUTTON_DANGER_ICON_NAMES,
+  DEFAULT_BUTTON_ICON_END,
+  DEFAULT_BUTTON_ICON_START,
+} from './ButtonDanger'
 
 const meta = {
   title: 'Components/ButtonDanger',
@@ -10,28 +15,66 @@ const meta = {
     docs: {
       description: {
         component:
-          'Destructive actions (delete, revoke). Prefer confirmation nearby; use Subtle when the danger action is secondary. Figma `185:852`.',
+          'Destructive actions. Use **hasIconStart** / **hasIconEnd** and **iconStartName** / **iconEndName** for the Icons catalog (Figma `185:852`).',
       },
+    },
+    controls: {
+      include: [
+        'label',
+        'variant',
+        'size',
+        'disabled',
+        'hasIconStart',
+        'iconStartName',
+        'hasIconEnd',
+        'iconEndName',
+        'type',
+      ],
     },
   },
   args: {
     label: 'Delete',
-    variant: 'primary',
-    size: 'medium',
+    variant: 'primary' as const,
+    size: 'medium' as const,
     disabled: false,
-    type: 'button',
+    hasIconStart: false,
+    hasIconEnd: false,
+    iconStartName: DEFAULT_BUTTON_ICON_START,
+    iconEndName: DEFAULT_BUTTON_ICON_END,
+    type: 'button' as const,
     onClick: fn(),
   },
   argTypes: {
-    variant: { control: 'select', options: ['primary', 'subtle'] },
-    size: { control: 'select', options: ['medium', 'small'] },
+    label: { control: { type: 'text' } },
+    variant: { control: { type: 'select' }, options: ['primary', 'subtle'] },
+    size: { control: { type: 'select' }, options: ['medium', 'small'] },
     type: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['button', 'submit', 'reset'],
     },
-    iconStart: { control: false },
-    iconEnd: { control: false },
-    children: { control: false },
+    disabled: { control: { type: 'boolean' } },
+    hasIconStart: {
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
+    },
+    iconStartName: {
+      control: { type: 'select' },
+      options: [...BUTTON_DANGER_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    hasIconEnd: {
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
+    },
+    iconEndName: {
+      control: { type: 'select' },
+      options: [...BUTTON_DANGER_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    iconStart: { table: { disable: true }, control: false },
+    iconEnd: { table: { disable: true }, control: false },
+    children: { table: { disable: true }, control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof ButtonDanger>
 
@@ -42,3 +85,14 @@ export const Primary: Story = {}
 export const Subtle: Story = { args: { variant: 'subtle' } }
 export const Small: Story = { args: { size: 'small' } }
 export const Disabled: Story = { args: { disabled: true } }
+export const WithIconStart: Story = {
+  args: { hasIconStart: true, iconStartName: 'Alert triangle', label: 'Delete' },
+}
+export const WithIcons: Story = {
+  args: {
+    hasIconStart: true,
+    hasIconEnd: true,
+    iconStartName: 'Alert triangle',
+    iconEndName: 'X',
+  },
+}

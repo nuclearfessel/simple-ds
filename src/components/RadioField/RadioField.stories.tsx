@@ -13,13 +13,32 @@ const meta = {
           'Exclusive choice in a small set. Group options with a shared `name`. Figma `9762:1412`.',
       },
     },
+    controls: {
+      include: ['label', 'description', 'showDescription', 'checked', 'disabled'],
+    },
   },
   args: {
     label: 'Label',
     description: 'Description',
     showDescription: true,
     name: 'demo',
+    checked: true,
     disabled: false,
+  },
+  argTypes: {
+    label: { control: { type: 'text' } },
+    description: { control: { type: 'text' } },
+    showDescription: {
+      name: 'showDescription',
+      description: 'Figma Has Description',
+      control: { type: 'boolean' },
+    },
+    checked: {
+      name: 'checked',
+      description: 'Figma Value Type (Checked / Unchecked)',
+      control: { type: 'boolean' },
+    },
+    disabled: { control: { type: 'boolean' } },
   },
 } satisfies Meta<typeof RadioField>
 
