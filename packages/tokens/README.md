@@ -4,7 +4,7 @@
   <img src="../../.storybook/static/mark.svg" alt="Simple DS" width="40" height="40" />
 </p>
 
-Foundations design tokens for **Simple DS** — CSS custom properties and a JS object — usable from **any** framework (React, Vue, Svelte, plain HTML/CSS).
+Foundations design tokens for **Simple DS** - CSS custom properties and a JS object - usable from **any** framework (React, Vue, Svelte, plain HTML/CSS).
 
 ## Install
 

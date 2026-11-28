@@ -8,7 +8,7 @@ export type SwitchFieldProps = {
   showDescription?: boolean
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
-/** Switch Field — Figma `9762:1902` */
+/** Switch Field - Figma `9762:1902` */
 export function SwitchField({
   label = 'Label',
   showLabel = true,

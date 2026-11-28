@@ -13,7 +13,7 @@ export type TagProps = {
   onRemove?: () => void
 } & Omit<HTMLAttributes<HTMLSpanElement>, 'children'>
 
-/** Tag — Figma `56:8830` (Scheme × Primary|Secondary; Hover via CSS) */
+/** Tag - Figma `56:8830` (Scheme × Primary|Secondary; Hover via CSS) */
 export function Tag({
   children,
   label = 'Tag',

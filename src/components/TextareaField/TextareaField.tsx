@@ -12,7 +12,7 @@ export type TextareaFieldProps = {
   placeholder?: string
 } & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'placeholder'>
 
-/** Textarea Field — Figma `9762:3088` */
+/** Textarea Field - Figma `9762:3088` */
 export function TextareaField({
   label = 'Label',
   showLabel = true,

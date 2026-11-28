@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Local / agent companion — does not call Figma from CI.
+ * Local / agent companion - does not call Figma from CI.
  * Prints the MCP lint checklist derived from contracts.
  */
 import { COMPONENTS_FILE_KEY, loadContracts, ok } from './_shared.mjs'
 
 const contracts = loadContracts()
 
-console.log(`# check:figma — local Figma Console MCP gate
+console.log(`# check:figma - local Figma Console MCP gate
 #
 # Prerequisites:
-# - Figma Desktop open on Simple DS — Components (${COMPONENTS_FILE_KEY})
+# - Figma Desktop open on Simple DS - Components (${COMPONENTS_FILE_KEY})
 # - Figma Console MCP / Desktop Bridge connected
 #
 # Run these tools (agent or manual):
@@ -29,7 +29,7 @@ for (const c of contracts) {
 
 console.log(`
 # Expected: 0 critical WCAG findings on Forms; component sets use Foundations
-# variables + text styles from Simple DS — Foundations.
+# variables + text styles from Simple DS - Foundations.
 #
 # CI companion (no Desktop Bridge): npm run check:figma-rest
 # (needs FIGMA_ACCESS_TOKEN; verifies nodeIds exist via Figma REST API)

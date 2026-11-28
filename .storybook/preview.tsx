@@ -19,7 +19,9 @@ const preview: Preview = {
         title: 'On this page',
       },
       canvas: {
-        sourceState: 'shown',
+        // Expanded source on large foundation galleries (color ramps, type
+        // scale) stalls Docs on a spinner. Keep source collapsed by default.
+        sourceState: 'hidden',
       },
     },
     options: {

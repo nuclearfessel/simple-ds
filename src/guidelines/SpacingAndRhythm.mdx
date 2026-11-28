@@ -6,7 +6,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 ## Principle
 
-Components do not push neighbors away with outer margin. Spacing between siblings belongs to the parent — a form stack, a section layout, or a page composition. Inside a component, use Foundations space tokens for padding and gaps so Light/Dark and density stay consistent.
+Components do not push neighbors away with outer margin. Spacing between siblings belongs to the parent - a form stack, a section layout, or a page composition. Inside a component, use Foundations space tokens for padding and gaps so Light/Dark and density stay consistent.
 
 ## Who owns the space
 
@@ -14,7 +14,7 @@ Components do not push neighbors away with outer margin. Spacing between sibling
 | --- | --- | --- |
 | Page / section pattern | Distance between major blocks (hero to grid, panel to chrome). | Section layout gaps → `--space-800` / `--space-1600` as appropriate |
 | Form pattern | Vertical rhythm between fields and action rows. | Form stack gap → `--space-400` / `--space-600` |
-| Field component | Space between label, control, description, and error — not margin outside the field. | Internal padding / gap tokens |
+| Field component | Space between label, control, description, and error - not margin outside the field. | Internal padding / gap tokens |
 | Button / control | Inset padding and icon gaps only. | `--space-200`, `--space-300`, etc. |
 
 ## Rules
@@ -24,13 +24,13 @@ Components do not push neighbors away with outer margin. Spacing between sibling
 | No outer margin | A component root should not use margin to separate itself from siblings. Parents set gap. | `InputField` has no `margin-bottom`; the form stacks fields. |
 | Tokens only | Never hard-code `8px` / `16px` in component CSS. | `padding: var(--space-300)` |
 | Gap over spacers | Prefer parent `gap` (or equivalent) instead of empty spacer elements. | Form column `display: flex; gap: var(--space-400)` |
-| Density | Prefer the published scale (`050` … `1600`) over one-off values. If a value is missing, extend Foundations — don’t invent a local pixel. | Reach for `--space-400` before `15px` |
+| Density | Prefer the published scale (`050` … `1600`) over one-off values. If a value is missing, extend Foundations - don’t invent a local pixel. | Reach for `--space-400` before `15px` |
 | Touch and focus | Padding that creates a hit target or sits inside a border/background is fine on the component. That is inset, not outer spacing. | Button padding, input padding |
 
 ## Forms and sections
 
 Forms are stacks of fields plus an action row. Keep field spacing even; pull primary actions into `ButtonGroup` rather than ad-hoc margins.
 
-Sections are page bands. Keep internal heading → body → actions tight with small steps (`--space-200`–`--400`), and leave larger steps between bands to the section or page layout.
+Sections are page bands. Keep internal heading → body → actions tight with small steps (`--space-200` to `--space-400`), and leave larger steps between bands to the section or page layout.
 
 See [Spacing](?path=/docs/foundations-spacing--docs) for the full scale.

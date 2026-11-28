@@ -18,14 +18,19 @@ body {
 }
 
 /* ── Docs chrome ─────────────────────────────────────────────── */
+/* Vertical rhythm uses Foundations space only (outside the hero):
+   tight in-band = 200/300/400 · blocks = 600 · bands = 800/1200/1600 */
 
 .sbdocs.sbdocs-wrapper {
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 4rem;
+  padding:
+    clamp(var(--space-800), 4vw, var(--space-1200))
+    clamp(var(--space-600), 4vw, var(--space-1200))
+    var(--space-1600);
   background:
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--gray-100) 88%, transparent) 0%,
-      transparent 28rem
+      transparent calc(var(--space-4000) * 1.75)
     ),
     radial-gradient(
       90% 50% at 100% 0%,
@@ -35,52 +40,57 @@ body {
     repeating-linear-gradient(
       0deg,
       transparent,
-      transparent 31px,
-      color-mix(in srgb, var(--gray-300) 35%, transparent) 31px,
-      color-mix(in srgb, var(--gray-300) 35%, transparent) 32px
+      transparent calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--gray-300) 35%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--gray-300) 35%, transparent) var(--space-800)
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
-      transparent 31px,
-      color-mix(in srgb, var(--gray-300) 35%, transparent) 31px,
-      color-mix(in srgb, var(--gray-300) 35%, transparent) 32px
+      transparent calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--gray-300) 35%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--gray-300) 35%, transparent) var(--space-800)
     ),
     var(--background-default-default);
   background-attachment: local;
 }
 
 .sbdocs.sbdocs-content {
-  max-width: 780px;
+  max-width: calc(var(--space-4000) * 5.375); /* 860 */
 }
 
 /* ── Docs right-rail TOC (“On this page”) ────────────────────── */
+/* Hide when the page has no section headings for the TOC to list. */
 
-.sbdocs.sbdocs-wrapper:has(.sbdocs-toc--custom) {
-  gap: 2.5rem;
+.sbdocs .sbdocs-toc--custom:not(:has(.toc-list-item)) {
+  display: none !important;
+}
+
+.sbdocs.sbdocs-wrapper:has(.sbdocs-toc--custom .toc-list-item) {
+  gap: var(--space-800);
 }
 
 .sbdocs .sbdocs-toc--custom {
-  width: 200px;
-  min-width: 200px;
+  width: calc(var(--space-4000) + var(--space-800)); /* 192 ≈ 200 */
+  min-width: calc(var(--space-4000) + var(--space-800));
 }
 
 .sbdocs .sbdocs-toc--custom > nav {
-  width: 200px;
-  padding: 1.5rem 0 2rem 1rem !important;
+  width: calc(var(--space-4000) + var(--space-800));
+  padding: var(--space-600) 0 var(--space-800) var(--space-400) !important;
   box-sizing: border-box;
 }
 
 .sbdocs .sbdocs-toc--custom > nav > h2,
 .sbdocs .sbdocs-toc--custom nav h2 {
-  margin: 0 0 0.75rem !important;
+  margin: 0 0 var(--space-300) !important;
   padding: 0 !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
+  font-size: var(--scale-01) !important;
+  font-weight: var(--weight-semibold) !important;
   letter-spacing: 0.08em !important;
-  line-height: 1.3 !important;
+  line-height: var(--line-height-tight) !important;
   text-transform: uppercase !important;
-  color: #757575 !important;
+  color: var(--text-default-tertiary, var(--gray-500)) !important;
 }
 
 .sbdocs .sbdocs-toc--custom .toc-wrapper {
@@ -92,7 +102,7 @@ body {
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
-  border-left: 1px solid #e6e6e6;
+  border-left: var(--stroke-border) solid var(--border-default-default);
 }
 
 .sbdocs .sbdocs-toc--custom .toc-list-item {
@@ -102,7 +112,7 @@ body {
 }
 
 .sbdocs .sbdocs-toc--custom .toc-list .toc-list {
-  margin: 0.15rem 0 0.35rem !important;
+  margin: var(--space-100) 0 var(--space-200) !important;
   padding: 0 !important;
   border-left: none;
 }
@@ -111,14 +121,14 @@ body {
 .sbdocs .sbdocs-toc--custom a.toc-link {
   display: block !important;
   margin: 0 !important;
-  padding: 0.35rem 0 0.35rem 0.85rem !important;
+  padding: var(--space-200) 0 var(--space-200) var(--space-300) !important;
   border: 0 !important;
-  border-left: 2px solid transparent !important;
-  margin-left: -1px !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  line-height: 1.35 !important;
-  color: #757575 !important;
+  border-left: var(--stroke-focus-ring) solid transparent !important;
+  margin-left: calc(var(--stroke-border) * -1) !important;
+  font-size: var(--scale-02) !important;
+  font-weight: var(--weight-regular) !important;
+  line-height: var(--line-height-tight) !important;
+  color: var(--text-default-tertiary, var(--gray-500)) !important;
   text-decoration: none !important;
   background: transparent !important;
   transition:
@@ -129,67 +139,71 @@ body {
 
 .sbdocs .sbdocs-toc--custom .toc-link:hover,
 .sbdocs .sbdocs-toc--custom a.toc-link:hover {
-  color: #1e1e1e !important;
+  color: var(--text-default-default) !important;
   background: transparent !important;
 }
 
 .sbdocs .sbdocs-toc--custom .toc-link.is-active-link,
 .sbdocs .sbdocs-toc--custom a.toc-link.is-active-link {
-  color: #111111 !important;
-  font-weight: 500 !important;
-  border-left-color: #111111 !important;
+  color: var(--text-default-default) !important;
+  font-weight: var(--weight-medium) !important;
+  border-left-color: var(--text-default-default) !important;
 }
 
 .sbdocs .sbdocs-toc--custom .toc-list-item.is-active-li > .toc-link {
-  color: #111111 !important;
+  color: var(--text-default-default) !important;
 }
 
+/* Prose for MDX / autodocs copy. Exclude Storybook chrome (`sb-`) and SDS
+   gallery classes (`sds-`) so TokenGallery rows are not restyled as page copy. */
 .sbdocs .sbdocs-h1,
-.sbdocs h1:not([class*='sb-']) {
+.sbdocs .sbdocs-title,
+.sbdocs h1:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-400);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(var(--scale-06), 3.2vw, var(--scale-07));
   font-weight: var(--weight-semibold);
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: var(--line-height-snug);
   color: var(--text-default-default);
 }
 
 .sbdocs .sbdocs-h2,
-.sbdocs h2:not([class*='sb-']) {
-  margin: var(--space-1200) 0 var(--space-400);
-  padding-top: var(--space-600);
+.sbdocs h2:not([class*='sb-']):not([class*='sds-']) {
+  margin: var(--space-1600) 0 var(--space-400);
+  padding-top: var(--space-400);
   border-top: var(--stroke-border) solid var(--border-default-default);
   font-size: var(--scale-05);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: var(--line-height-snug);
   color: var(--text-default-default);
 }
 
 .sbdocs .sbdocs-h2:first-of-type,
-.sbdocs h2:not([class*='sb-']):first-of-type {
+.sbdocs h2:not([class*='sb-']):not([class*='sds-']):first-of-type {
   margin-top: var(--space-800);
 }
 
 .sbdocs .sbdocs-h3,
-.sbdocs h3:not([class*='sb-']) {
+.sbdocs h3:not([class*='sb-']):not([class*='sds-']) {
   margin: var(--space-800) 0 var(--space-300);
   font-size: var(--scale-04);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.015em;
+  line-height: var(--line-height-tight);
   color: var(--text-default-default);
 }
 
 .sbdocs .sbdocs-p,
-.sbdocs p:not([class*='sb-']) {
+.sbdocs p:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-400);
   font-size: var(--scale-03);
-  line-height: var(--line-height-normal, 1.55);
+  line-height: var(--line-height-relaxed);
   color: var(--text-default-secondary, var(--text-default-default));
 }
 
 .sbdocs .sbdocs-a,
-.sbdocs a:not([class*='sb-']) {
+.sbdocs a:not([class*='sb-']):not([class*='sds-']):not(.sds-docs-card) {
   color: var(--text-default-default);
   text-decoration-color: color-mix(in srgb, var(--text-default-default) 35%, transparent);
   text-underline-offset: 0.18em;
@@ -197,88 +211,107 @@ body {
 }
 
 .sbdocs .sbdocs-a:hover,
-.sbdocs a:not([class*='sb-']):hover {
+.sbdocs a:not([class*='sb-']):not([class*='sds-']):not(.sds-docs-card):hover {
   text-decoration-color: var(--text-default-default);
 }
 
-.sbdocs ul:not([class*='sb-']),
-.sbdocs ol:not([class*='sb-']) {
+.sbdocs ul:not([class*='sb-']):not([class*='sds-']),
+.sbdocs ol:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-600);
-  padding-left: 1.25rem;
+  padding-left: var(--space-600);
   color: var(--text-default-secondary, var(--text-default-default));
 }
 
-.sbdocs li:not([class*='sb-']) {
+.sbdocs li:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-200);
-  line-height: 1.55;
+  line-height: var(--line-height-relaxed);
 }
 
-.sbdocs li:not([class*='sb-'])::marker {
+.sbdocs li:not([class*='sb-']):not([class*='sds-']):last-child {
+  margin-bottom: 0;
+}
+
+.sbdocs li:not([class*='sb-']):not([class*='sds-'])::marker {
   color: var(--text-default-tertiary, var(--gray-500));
 }
 
-.sbdocs table:not([class*='sb-']) {
+.sbdocs table:not([class*='sb-']):not([class*='sds-']) {
   width: 100%;
   margin: 0 0 var(--space-600);
   border-collapse: collapse;
   font-size: var(--scale-02);
-  line-height: 1.45;
+  line-height: var(--line-height-normal);
 }
 
-.sbdocs table:not([class*='sb-']) th,
-.sbdocs table:not([class*='sb-']) td {
+.sbdocs table:not([class*='sb-']):not([class*='sds-']) th,
+.sbdocs table:not([class*='sb-']):not([class*='sds-']) td {
   padding: var(--space-300) var(--space-400);
   border-bottom: var(--stroke-border) solid var(--border-default-default);
   text-align: left;
   vertical-align: top;
 }
 
-.sbdocs table:not([class*='sb-']) th {
+.sbdocs table:not([class*='sb-']):not([class*='sds-']) th {
   font-weight: var(--weight-semibold);
   color: var(--text-default-default);
   background: var(--background-default-secondary);
 }
 
-.sbdocs table:not([class*='sb-']) td {
+.sbdocs table:not([class*='sb-']):not([class*='sds-']) td {
   color: var(--text-default-secondary, var(--text-default-default));
 }
 
-.sbdocs pre:not([class*='sb-']) {
+.sbdocs pre:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-600);
-  padding: var(--space-400) var(--space-500, var(--space-400));
+  padding: var(--space-400) var(--space-600);
   overflow-x: auto;
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
   background: var(--background-default-secondary);
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
   font-size: var(--scale-02);
-  line-height: 1.55;
+  line-height: var(--line-height-relaxed);
 }
 
-.sbdocs code:not([class*='sb-']) {
+.sbdocs code:not([class*='sb-']):not([class*='sds-']) {
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
   font-size: 0.92em;
 }
 
-.sbdocs :not(pre) > code:not([class*='sb-']) {
-  padding: 0.12em 0.4em;
-  border-radius: var(--radius-100, 4px);
+.sbdocs :not(pre) > code:not([class*='sb-']):not([class*='sds-']) {
+  padding: var(--space-050) var(--space-150);
+  border-radius: var(--radius-100);
   background: var(--background-default-secondary);
   color: var(--text-default-default);
   border: var(--stroke-border) solid var(--border-default-default);
 }
 
-.sbdocs blockquote:not([class*='sb-']) {
+.sbdocs blockquote:not([class*='sb-']):not([class*='sds-']) {
   margin: 0 0 var(--space-600);
   padding: var(--space-300) var(--space-400);
-  border-left: 3px solid var(--border-default-default);
+  border-left: var(--space-100) solid var(--border-default-default);
   color: var(--text-default-secondary, var(--text-default-default));
   background: transparent;
 }
 
+/* Autodocs canvas + source: parents own gap between title, preview, blocks */
+.sbdocs .sbdocs-preview {
+  margin: var(--space-600) 0 var(--space-800);
+}
+
+.sbdocs .sbdocs-preview,
+.sbdocs .docs-story {
+  overflow: visible;
+  max-height: none;
+}
+
+.sbdocs .docblock-source {
+  margin: 0 0 var(--space-800) !important;
+}
+
 /* ── Doc page composition helpers ────────────────────────────── */
 
-/* Shared hero shell — Introduction and Get started use the same layout */
+/* Shared hero shell - Introduction and Get started use the same layout */
 .sbdocs .sds-docs-hero,
 .sds-docs-hero {
   position: relative;
@@ -408,11 +441,15 @@ body {
   font-size: var(--scale-04);
   line-height: 1.45;
   letter-spacing: -0.01em;
-  color: var(--text-default-secondary, var(--text-default-default));
+  color: var(--text-default-default);
 }
 
+/* Lede sits on charcoal - gray-100 (same as brand name), not light-theme
+   secondary (gray-600) which fails on the hero. MDX may nest a bare <p>. */
 .sbdocs .sds-docs-hero .sds-docs-lede,
-.sbdocs .sds-docs-hero p.sds-docs-lede {
+.sbdocs .sds-docs-hero p.sds-docs-lede,
+.sbdocs .sds-docs-hero .sds-docs-lede p,
+.sbdocs .sds-docs-hero > p {
   margin: 0 !important;
   padding: 0 !important;
   max-width: 38rem;
@@ -420,7 +457,7 @@ body {
   font-weight: 400 !important;
   line-height: 1.5 !important;
   letter-spacing: -0.01em;
-  color: #d9d9d9 !important;
+  color: #f5f5f5 !important;
 }
 
 /* Beat Storybook docs link defaults inside the dark hero */
@@ -486,8 +523,8 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 12px;
-  margin: 0 0 24px;
+  gap: var(--space-300);
+  margin: 0 0 var(--space-800);
   padding: 0;
 }
 
@@ -506,16 +543,16 @@ body {
   flex-direction: column !important;
   align-items: flex-start !important;
   justify-content: flex-start !important;
-  gap: 6px !important;
+  gap: var(--space-200) !important;
   height: auto !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 16px 16px 18px !important;
-  border: 1px solid #e6e6e6 !important;
-  border-radius: 8px !important;
-  background: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
-  color: #1e1e1e !important;
+  padding: var(--space-400) !important;
+  border: var(--stroke-border) solid var(--border-default-default) !important;
+  border-radius: var(--radius-200) !important;
+  background: var(--background-default-default) !important;
+  box-shadow: 0 var(--space-050) var(--space-100) color-mix(in srgb, var(--gray-1000) 4%, transparent);
+  color: var(--text-default-default) !important;
   text-decoration: none !important;
   text-decoration-color: transparent !important;
   transform: translateY(0);
@@ -528,24 +565,24 @@ body {
 
 .sbdocs .sds-docs-nav .sds-docs-card:hover,
 .sbdocs .sds-docs-nav a.sds-docs-card:hover {
-  border-color: #b3b3b3 !important;
-  background: #f5f5f5 !important;
-  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
-  transform: translateY(-2px);
+  border-color: var(--gray-400) !important;
+  background: var(--background-default-secondary) !important;
+  box-shadow: 0 var(--space-200) var(--space-600) color-mix(in srgb, var(--gray-1000) 8%, transparent);
+  transform: translateY(calc(var(--space-050) * -1));
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card:active,
 .sbdocs .sds-docs-nav a.sds-docs-card:active {
-  background: #e6e6e6 !important;
-  border-color: #b3b3b3 !important;
-  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
+  background: var(--gray-200) !important;
+  border-color: var(--gray-400) !important;
+  box-shadow: 0 var(--space-050) var(--space-100) color-mix(in srgb, var(--gray-1000) 6%, transparent);
   transform: translateY(0);
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card:focus-visible,
 .sbdocs .sds-docs-nav a.sds-docs-card:focus-visible {
-  outline: 2px solid #111111;
-  outline-offset: 3px;
+  outline: var(--stroke-focus-ring) solid var(--text-default-default);
+  outline-offset: var(--space-100);
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card-title,
@@ -553,11 +590,11 @@ body {
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
+  font-size: var(--scale-03) !important;
+  font-weight: var(--weight-semibold) !important;
   letter-spacing: -0.01em;
-  line-height: 1.3 !important;
-  color: #111111 !important;
+  line-height: var(--line-height-tight) !important;
+  color: var(--text-default-default) !important;
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card-desc,
@@ -565,11 +602,11 @@ body {
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  max-width: 18rem;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1.45 !important;
-  color: #757575 !important;
+  max-width: calc(var(--space-4000) * 1.8);
+  font-size: var(--scale-02) !important;
+  font-weight: var(--weight-regular) !important;
+  line-height: var(--line-height-normal) !important;
+  color: var(--text-default-tertiary, var(--gray-500)) !important;
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card p,
@@ -583,7 +620,7 @@ body {
 
 .sds-docs-panel {
   margin: 0 0 var(--space-600);
-  padding: var(--space-400) var(--space-500, var(--space-400));
+  padding: var(--space-400) var(--space-600);
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
   background: var(--background-default-secondary);

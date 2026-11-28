@@ -92,9 +92,14 @@
 .sds-type-row,
 .sds-measure-row {
   display: grid;
-  grid-template-columns: var(--space-1600) 1fr auto;
+  grid-template-columns: minmax(9.5rem, 11rem) minmax(0, 1fr) auto;
   gap: var(--space-300);
+  align-items: baseline;
+}
+
+.sds-type-row {
   align-items: center;
+  min-height: var(--space-800);
 }
 
 .sds-space-row__bar {

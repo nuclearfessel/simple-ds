@@ -8,7 +8,7 @@ export type ButtonGroupProps = {
   align?: ButtonGroupAlign
 } & HTMLAttributes<HTMLDivElement>
 
-/** Button Group — Figma `2072:9432` */
+/** Button Group - Figma `2072:9432` */
 export function ButtonGroup({
   children,
   align = 'justify',

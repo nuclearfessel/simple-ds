@@ -19,8 +19,8 @@ APIs or Figma bindings change. GitHub Actions cannot use the Figma Desktop
 Bridge. After you publish Foundations / Components:
 
 1. Export Foundations into `src/styles/generated/` (Figma Console MCP / `tokens.config.json` flow).  
-2. Open a PR — offline `check` runs automatically.  
-3. With **Simple DS — Components** open and the bridge connected, run:
+2. Open a PR - offline `check` runs automatically.  
+3. With **Simple DS - Components** open and the bridge connected, run:
 
    ```bash
    npm run check:figma
@@ -36,7 +36,7 @@ Consumer packages live under `packages/`:
 
 | Package | Use |
 | --- | --- |
-| `@nuclearfessel/simple-ds-tokens` | Foundations CSS/JS/SCSS/LESS — any framework |
+| `@nuclearfessel/simple-ds-tokens` | Foundations CSS/JS/SCSS/LESS - any framework |
 | `@nuclearfessel/simple-ds` | React components |
 
-After shipping consumer-facing changes: `npm run release:version -- <semver>` (or independent versions — see README), commit, tag `v<semver>`, push the tag. `.github/workflows/release.yml` publishes to **npm** and **GitHub Packages** and attaches tarballs to the GitHub Release.
+After shipping consumer-facing changes: `npm run release:version -- <semver>` (or independent versions - see README), commit, tag `v<semver>`, push the tag. `.github/workflows/release.yml` publishes to **npm** and **GitHub Packages** and attaches tarballs to the GitHub Release.

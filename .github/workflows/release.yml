@@ -53,7 +53,7 @@ jobs:
       - name: Publish to npmjs
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN secret not set — skipping npmjs publish (GitHub Packages + Release assets still run)."
+            echo "NPM_TOKEN secret not set - skipping npmjs publish (GitHub Packages + Release assets still run)."
             exit 0
           fi
           npm publish -w @nuclearfessel/simple-ds-tokens --access public

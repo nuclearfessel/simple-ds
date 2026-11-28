@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Feature / content grids. Icon grid published first — use for equal-weight cards under a short heading.',
+          'Feature / content grids. Icon grid published first - use for equal-weight cards under a short heading.',
       },
     },
   },
