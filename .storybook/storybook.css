@@ -1,0 +1,12 @@
+html,
+body,
+#storybook-root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--background-default-default);
+  color: var(--text-default-default);
+}
