@@ -3,7 +3,7 @@ import { ColorGrid, DocsSection, DocsShell } from './TokenGallery'
 import { semanticGroups } from './tokenData'
 
 const meta = {
-  title: 'Foundations/Semantic color',
+  title: 'Foundations/Color/Semantic',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

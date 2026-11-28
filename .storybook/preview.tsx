@@ -2,6 +2,8 @@ import type { Preview } from '@storybook/react-vite'
 import { useEffect } from 'react'
 import '../src/styles/generated/tokens.css'
 import '../src/styles/type-rhythm.css'
+import { BackToTop } from './BackToTop'
+import { DocsContainer } from './DocsContainer'
 import './storybook.css'
 
 const preview: Preview = {
@@ -14,6 +16,7 @@ const preview: Preview = {
       },
     },
     docs: {
+      container: DocsContainer,
       toc: {
         headingSelector: 'h2, h3',
         title: 'On this page',
@@ -34,8 +37,8 @@ const preview: Preview = {
           'Foundations',
           [
             'Overview',
-            'Color primitives',
-            'Semantic color',
+            'Color',
+            ['Primitives', 'Semantic'],
             'Spacing',
             'Radius',
             'Typography',
@@ -45,30 +48,30 @@ const preview: Preview = {
           [
             'Overview',
             'Button',
-            'IconButton',
             'ButtonDanger',
             'ButtonGroup',
-            'InputField',
-            'TextareaField',
-            'SelectField',
             'CheckboxField',
+            'IconButton',
+            'InputField',
             'RadioField',
+            'SelectField',
             'SwitchField',
             'Tag',
+            'TextareaField',
             'TextLink',
           ],
           'Forms',
           [
             'Overview',
-            'Register',
+            'Contact',
+            'Forgot Password',
             'Log In',
             'Newsletter',
-            'Contact',
+            'Register',
             'Shipping',
-            'Forgot Password',
           ],
           'Sections',
-          ['Overview', 'Heroes', 'Pages', 'Card grids', 'Panels', 'Chrome'],
+          ['Overview', 'Card grids', 'Chrome', 'Heroes', 'Pages', 'Panels'],
         ],
       },
     },
@@ -99,7 +102,12 @@ const preview: Preview = {
         document.documentElement.setAttribute('data-theme', theme)
       }, [theme])
 
-      return <Story />
+      return (
+        <>
+          <Story />
+          <BackToTop />
+        </>
+      )
     },
   ],
 }

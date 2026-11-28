@@ -200,6 +200,7 @@ async function main() {
     // Foundation autodocs galleries (Typography was a blank/spinner regression).
     if (!(await assertDocsPage('foundations-typography--docs', 'Families'))) failed++
     if (!(await assertDocsPage('foundations-color-primitives--docs', 'Brand'))) failed++
+    if (!(await assertDocsPage('foundations-color-semantic--docs', 'Background'))) failed++
     if (!(await assertDocsPage('foundations-spacing--docs', 'space-'))) failed++
 
     for (const story of stories) {
