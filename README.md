@@ -1,7 +1,7 @@
 # Simple DS
 
 <p align="center">
-  <img src=".storybook/static/brand-banner.svg" alt="Simple DS — Contracts · Tokens · React · Figma" width="920" />
+  <img src=".storybook/static/brand-banner.svg" alt="Simple DS - Contracts · Tokens · React · Figma" width="920" />
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 <br />
 
 **Simple DS** is a design system with Foundations tokens you can use from any
-stack — not only React. The **source of truth** is the component contracts in
+stack - not only React. The **source of truth** is the component contracts in
 `src/contracts/`: each file defines the React API, Storybook title, behaviors,
 and Figma bindings that every surface must match. Tokens, React packages, and
 Storybook docs are implementations; Figma Foundations and Components are design
@@ -27,11 +27,11 @@ surfaces checked against those contracts.
 
 | | |
 | --- | --- |
-| **Contracts** | Source of truth — `src/contracts/*.contract.json` |
-| **Tokens** | `@nuclearfessel/simple-ds-tokens` — CSS / JS / SCSS / LESS |
-| **React** | `@nuclearfessel/simple-ds` — components + styles |
+| **Contracts** | Source of truth - `src/contracts/*.contract.json` |
+| **Tokens** | `@nuclearfessel/simple-ds-tokens` - CSS / JS / SCSS / LESS |
+| **React** | `@nuclearfessel/simple-ds` - components + styles |
 | **Storybook** | Docs, controls, accessibility, and visual review |
-| **Figma** | Foundations + Components — aligned to contracts |
+| **Figma** | Foundations + Components - aligned to contracts |
 
 <p align="center">
   <img src=".storybook/static/logo.svg" alt="Simple DS wordmark" width="220" />
@@ -49,7 +49,7 @@ surfaces checked against those contracts.
 ### React apps
 
 A React project installs two packages: components and Foundations tokens. React
-is a peer dependency — the project brings its own copy.
+is a peer dependency - the project brings its own copy.
 
 #### Install
 
@@ -111,7 +111,7 @@ Storybook’s theme toolbar sets the same attribute on the preview document.
 
 ### Tokens only (any framework)
 
-If the project is not on React — Vue, Svelte, Web Components, plain HTML/CSS —
+If the project is not on React - Vue, Svelte, Web Components, plain HTML/CSS  - 
 install **only** the tokens package and style your own components:
 
 ```sh

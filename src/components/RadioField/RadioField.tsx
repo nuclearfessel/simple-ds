@@ -8,7 +8,7 @@ export type RadioFieldProps = {
   showDescription?: boolean
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
-/** Radio Field — Figma `9762:1412` */
+/** Radio Field - Figma `9762:1412` */
 export function RadioField({
   label = 'Label',
   description = 'Description',

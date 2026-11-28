@@ -6,7 +6,7 @@ export type TextLinkProps = {
   label?: string
 } & AnchorHTMLAttributes<HTMLAnchorElement>
 
-/** Text Link — Figma `2087:8483` */
+/** Text Link - Figma `2087:8483` */
 export function TextLink({
   children,
   label = 'Link',

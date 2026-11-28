@@ -1,5 +1,5 @@
 /**
- * App shell is unused for the public playground — Storybook is the site.
+ * App shell is unused for the public playground - Storybook is the site.
  * Keep a tiny mount target so `npm run dev` still boots for smoke checks.
  */
 import { Button } from './components'

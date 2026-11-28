@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Shared space scale for padding and gaps. Parents own rhythm between siblings — see Guidelines → Spacing and rhythm.',
+          'Shared space scale for padding and gaps. Parents own rhythm between siblings - see Guidelines → Spacing and rhythm.',
       },
     },
   },

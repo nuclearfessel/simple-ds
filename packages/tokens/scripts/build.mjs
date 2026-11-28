@@ -16,7 +16,7 @@ fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(dist, { recursive: true })
 
 const css = [
-  '/* @nuclearfessel/simple-ds-tokens — Foundations CSS custom properties */',
+  '/* @nuclearfessel/simple-ds-tokens - Foundations CSS custom properties */',
   fs.readFileSync(tokensCss, 'utf8'),
   '',
   '/* Line-height rhythm helpers */',
@@ -58,12 +58,12 @@ const lightBlock =
 const darkBlock = blocks.find((b) => /data-theme\s*=\s*["']?sds-dark/.test(b.selector))
 
 const scssLines = [
-  '// Generated from Foundations CSS — prefer CSS custom properties in new code.',
+  '// Generated from Foundations CSS - prefer CSS custom properties in new code.',
   '// These SCSS variables mirror :root / light semantic values for build-time use.',
   '',
 ]
 const lessLines = [
-  '// Generated from Foundations CSS — prefer CSS custom properties in new code.',
+  '// Generated from Foundations CSS - prefer CSS custom properties in new code.',
   '',
 ]
 

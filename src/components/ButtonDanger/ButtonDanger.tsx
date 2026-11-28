@@ -14,7 +14,7 @@ export type ButtonDangerProps = {
   disabled?: boolean
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
 
-/** Button Danger — Figma `185:852` (Primary|Subtle × Medium|Small) */
+/** Button Danger - Figma `185:852` (Primary|Subtle × Medium|Small) */
 export function ButtonDanger({
   children,
   label = 'Button',

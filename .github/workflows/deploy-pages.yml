@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  # Do not cancel an in-flight Pages deploy — a cancelled build can leave the
+  # Do not cancel an in-flight Pages deploy - a cancelled build can leave the
   # Storybook index and iframe import map out of sync (sidebar entry with no loader).
   cancel-in-progress: false
 
@@ -35,7 +35,7 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Lint–contract–docs–interactions
+      - name: Lint-contract-docs-interactions
         run: npm run check
         env:
           STORYBOOK_BASE_PATH: /

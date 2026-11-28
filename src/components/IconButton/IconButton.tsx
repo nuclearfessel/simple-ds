@@ -5,7 +5,7 @@ export type IconButtonVariant = 'primary' | 'neutral' | 'subtle'
 export type IconButtonSize = 'medium' | 'small'
 
 export type IconButtonProps = {
-  /** Accessible name — required because there is no visible label */
+  /** Accessible name - required because there is no visible label */
   'aria-label': string
   icon: ReactNode
   variant?: IconButtonVariant
@@ -13,7 +13,7 @@ export type IconButtonProps = {
   disabled?: boolean
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label'>
 
-/** Icon Button — Figma `11:11508` (Primary|Neutral|Subtle × Medium|Small) */
+/** Icon Button - Figma `11:11508` (Primary|Neutral|Subtle × Medium|Small) */
 export function IconButton({
   icon,
   variant = 'primary',

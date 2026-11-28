@@ -12,7 +12,7 @@ export type SelectFieldProps = {
   children?: ReactNode
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>
 
-/** Select Field — Figma `2136:2336` */
+/** Select Field - Figma `2136:2336` */
 export function SelectField({
   label = 'Label',
   showLabel = true,

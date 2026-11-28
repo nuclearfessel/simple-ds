@@ -12,7 +12,7 @@ export type InputFieldProps = {
   placeholder?: string
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>
 
-/** Input Field — Figma `2136:2263` */
+/** Input Field - Figma `2136:2263` */
 export function InputField({
   label = 'Label',
   showLabel = true,

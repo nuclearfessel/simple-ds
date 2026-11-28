@@ -178,15 +178,15 @@ async function main() {
     }, expectText)
 
     if (status.visibleError) {
-      fail(`${docsId}: docs error — ${status.visibleError.slice(0, 200)}`)
+      fail(`${docsId}: docs error - ${status.visibleError.slice(0, 200)}`)
       return false
     }
     if (pageErrors.length) {
-      fail(`${docsId}: page error — ${pageErrors[0]}`)
+      fail(`${docsId}: page error - ${pageErrors[0]}`)
       return false
     }
     if (!status.hasNeedle) {
-      fail(`${docsId}: expected docs text “${expectText}” — got: ${status.snippet}`)
+      fail(`${docsId}: expected docs text “${expectText}” - got: ${status.snippet}`)
       return false
     }
     ok(`${docsId}: docs rendered`)
@@ -197,6 +197,10 @@ async function main() {
     // Landing docs (Storybook logo / first sidebar item) must load without import-map errors.
     if (!(await assertDocsPage('get-started--docs', 'Install for React apps'))) failed++
     if (!(await assertDocsPage('introduction--docs', 'Simple DS'))) failed++
+    // Foundation autodocs galleries (Typography was a blank/spinner regression).
+    if (!(await assertDocsPage('foundations-typography--docs', 'Families'))) failed++
+    if (!(await assertDocsPage('foundations-color-primitives--docs', 'Brand'))) failed++
+    if (!(await assertDocsPage('foundations-spacing--docs', 'space-'))) failed++
 
     for (const story of stories) {
       pageErrors.length = 0
@@ -219,7 +223,7 @@ async function main() {
       })
 
       if (status.visibleError) {
-        fail(`${story.id}: story error — ${status.visibleError.slice(0, 200)}`)
+        fail(`${story.id}: story error - ${status.visibleError.slice(0, 200)}`)
         failed++
         continue
       }
@@ -229,7 +233,7 @@ async function main() {
         continue
       }
       if (pageErrors.length) {
-        fail(`${story.id}: page error — ${pageErrors[0]}`)
+        fail(`${story.id}: page error - ${pageErrors[0]}`)
         failed++
         continue
       }
@@ -248,7 +252,7 @@ async function main() {
           },
         })
       } catch (err) {
-        fail(`${story.id}: a11y — ${String(err.message || err).split('\n')[0]}`)
+        fail(`${story.id}: a11y - ${String(err.message || err).split('\n')[0]}`)
         failed++
       }
     }

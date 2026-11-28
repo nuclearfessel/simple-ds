@@ -35,7 +35,7 @@ jobs:
       - name: Build publishable packages
         run: npm run build:packages
 
-      - name: Lint–contract–docs–interactions
+      - name: Lint-contract-docs-interactions
         run: npm run check
         env:
           STORYBOOK_BASE_PATH: /

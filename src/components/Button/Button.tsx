@@ -6,7 +6,7 @@ export type ButtonSize = 'medium' | 'small'
 
 export type ButtonProps = {
   children?: ReactNode
-  /** Figma `Label` text property — used when `children` is omitted */
+  /** Figma `Label` text property - used when `children` is omitted */
   label?: string
   variant?: ButtonVariant
   size?: ButtonSize
@@ -16,7 +16,7 @@ export type ButtonProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
 
 /**
- * Simple DS Button — mapped from Figma component set `4185:3778`
+ * Simple DS Button - mapped from Figma component set `4185:3778`
  * Axes: Variant (Primary|Neutral|Subtle) × Size (Medium|Small)
  * States: Default / Hover / Disabled via CSS
  */

@@ -10,7 +10,7 @@ export type CheckboxFieldProps = {
   valueType?: CheckboxValue
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'checked' | 'defaultChecked'>
 
-/** Checkbox Field — Figma `9762:1441` */
+/** Checkbox Field - Figma `9762:1441` */
 export function CheckboxField({
   label = 'Label',
   description = 'Description',

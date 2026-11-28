@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dist = path.resolve(__dirname, '../dist')
 
 if (!fs.existsSync(dist)) {
-  console.error('dist/ missing — run vite build first')
+  console.error('dist/ missing - run vite build first')
   process.exit(1)
 }
 

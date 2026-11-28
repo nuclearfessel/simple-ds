@@ -79,7 +79,7 @@ export type HeroBasicProps = {
   subtitle?: string
 }
 
-/** Hero Basic — Figma `348:15896` */
+/** Hero Basic - Figma `348:15896` */
 export function HeroBasic({ title = 'Title', subtitle = 'Subtitle' }: HeroBasicProps) {
   return (
     <section className="sds-section sds-section--hero sds-section--hero-center">
@@ -97,7 +97,7 @@ export type HeroActionsProps = {
   onSecondary?: () => void
 }
 
-/** Hero Actions — Figma `348:15901` */
+/** Hero Actions - Figma `348:15901` */
 export function HeroActions({
   title = 'Title',
   subtitle = 'Subtitle',
@@ -128,7 +128,7 @@ export type HeroNewsletterProps = {
   submitLabel?: string
 }
 
-/** Hero Newsletter — Figma `348:15919` */
+/** Hero Newsletter - Figma `348:15919` */
 export function HeroNewsletter({
   title = 'Title',
   subtitle = 'Subtitle',
@@ -151,7 +151,7 @@ export type HeroFormProps = {
   submitLabel?: string
 }
 
-/** Hero Form — Figma `348:15933` */
+/** Hero Form - Figma `348:15933` */
 export function HeroForm({
   title = 'Title',
   subtitle = 'Subtitle supporting the primary form action on this hero.',
@@ -175,7 +175,7 @@ export type HeroImageProps = {
   mediaLabel?: string
 }
 
-/** Hero Image — Figma `348:15970` (content + media stage) */
+/** Hero Image - Figma `348:15970` (content + media stage) */
 export function HeroImage({
   title = 'Title',
   subtitle = 'Subtitle',
@@ -204,7 +204,7 @@ export type PageNewsletterProps = {
   submitLabel?: string
 }
 
-/** Page Newsletter — Figma `348:15133` */
+/** Page Newsletter - Figma `348:15133` */
 export function PageNewsletter({
   title = 'Follow the latest trends',
   subtitle = 'With our daily newsletter',
@@ -245,7 +245,7 @@ const defaultFaqItems: AccordionItem[] = [
   },
 ]
 
-/** Page Accordion — Figma `348:13173` */
+/** Page Accordion - Figma `348:13173` */
 export function PageAccordion({
   title = 'FAQs',
   subtitle = 'Answers to common questions',
@@ -349,7 +349,7 @@ const defaultCards: CardGridItem[] = [
   },
 ]
 
-/** Card Grid Icon — Figma `348:13221` */
+/** Card Grid Icon - Figma `348:13221` */
 export function CardGridIcon({
   title = 'Heading',
   subtitle = 'Subheading',
@@ -396,7 +396,7 @@ export type PanelImageContentProps = {
   showAction?: boolean
 }
 
-/** Panel Image Content — Figma `348:13474` / Reverse `348:15101` */
+/** Panel Image Content - Figma `348:13474` / Reverse `348:15101` */
 export function PanelImageContent({
   title = 'Heading',
   subtitle = 'Subheading',
@@ -443,7 +443,7 @@ export type HeaderPatternProps = {
   defaultOpen?: boolean
 }
 
-/** Header — Figma `2287:22651` */
+/** Header - Figma `2287:22651` */
 export function HeaderPattern({
   brand = 'Simple DS',
   navItems = ['Products', 'Solutions', 'Community', 'Resources', 'Pricing', 'Contact'],
@@ -530,7 +530,7 @@ const defaultFooterColumns = [
   { title: 'Company', links: ['About us', 'Careers', 'Newsroom', 'Contact'] },
 ]
 
-/** Footer — Figma `321:11357` */
+/** Footer - Figma `321:11357` */
 export function FooterPattern({
   brand = 'Simple DS',
   columns = defaultFooterColumns,

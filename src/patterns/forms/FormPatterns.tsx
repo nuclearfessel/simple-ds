@@ -36,7 +36,7 @@ export type FormRegisterProps = {
   initialTerms?: boolean
 }
 
-/** Form Register — Figma `197:19742` */
+/** Form Register - Figma `197:19742` */
 export function FormRegister({
   emailLabel = 'Email',
   passwordLabel = 'Password',
@@ -131,7 +131,7 @@ export type FormLogInProps = {
   initialPassword?: string
 }
 
-/** Form Log In — Figma `197:19740` */
+/** Form Log In - Figma `197:19740` */
 export function FormLogIn({
   emailLabel = 'Email',
   passwordLabel = 'Password',
@@ -213,7 +213,7 @@ export type FormNewsletterProps = {
   initialEmail?: string
 }
 
-/** Form Newsletter — Figma `197:19743` */
+/** Form Newsletter - Figma `197:19743` */
 export function FormNewsletter({
   placeholder = 'you@example.com',
   submitLabel = 'Submit',
@@ -271,7 +271,7 @@ export type FormContactProps = {
   initialMessage?: string
 }
 
-/** Form Contact — Figma `197:19741` */
+/** Form Contact - Figma `197:19741` */
 export function FormContact({
   nameLabel = 'Name',
   surnameLabel = 'Surname',
@@ -298,7 +298,7 @@ export function FormContact({
       return
     }
     setStatus('success')
-    setBanner(`Thanks ${name.trim()} — we’ll reply to ${email.trim()}.`)
+    setBanner(`Thanks ${name.trim()} - we’ll reply to ${email.trim()}.`)
   }
 
   return (
@@ -367,7 +367,7 @@ export type FormShippingProps = {
   initialTerms?: boolean
 }
 
-/** Form Shipping — Figma `197:23153` */
+/** Form Shipping - Figma `197:23153` */
 export function FormShipping({
   title = 'Shipping information',
   description = 'We ship within 2 working days',
@@ -463,7 +463,7 @@ export type FormForgotPasswordProps = {
   onCancel?: () => void
 }
 
-/** Form Forgot Password — Figma `197:19744` */
+/** Form Forgot Password - Figma `197:19744` */
 export function FormForgotPassword({
   emailLabel = 'Email',
   cancelLabel = 'Cancel',

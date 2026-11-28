@@ -1,6 +1,6 @@
 /**
  * Shared foundation-backed primitives for components, forms, sections, and docs.
- * Prefer tokens from src/styles/generated/tokens.css — do not invent raw values here
+ * Prefer tokens from src/styles/generated/tokens.css - do not invent raw values here
  * unless derived (calc) from those tokens.
  */
 
@@ -30,6 +30,6 @@
 }
 
 .sds-demo-frame {
-  width: calc(var(--space-4000) * 2); /* 320 — Forms page width */
+  width: calc(var(--space-4000) * 2); /* 320 - Forms page width */
   max-width: 100%;
 }

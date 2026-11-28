@@ -9,7 +9,7 @@ const token = process.env.FIGMA_ACCESS_TOKEN
 
 if (!token) {
   console.warn(
-    'FIGMA_ACCESS_TOKEN not set — skipping live Figma REST verification.\n' +
+    'FIGMA_ACCESS_TOKEN not set - skipping live Figma REST verification.\n' +
       'Add a repo secret to enable this job. Full lint remains: npm run check:figma (Desktop Bridge).',
   )
   process.exit(0)
