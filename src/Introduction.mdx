@@ -3,70 +3,41 @@ import { Meta } from '@storybook/addon-docs/blocks'
 <Meta title="Introduction" />
 
 <div className="sds-docs-hero">
-  <p className="sds-docs-kicker">Simple DS</p>
-  <h1>Design system playground</h1>
+  <div className="sds-docs-brand">
+    <img src="mark-light.svg" alt="" width="56" height="56" />
+    <div className="sds-docs-brand-text">
+      <p className="sds-docs-brand-name">Simple DS</p>
+      <p className="sds-docs-brand-tag">Design system</p>
+    </div>
+  </div>
   <p className="sds-docs-lede">
-    Foundations tokens and React components mapped from the Simple DS Figma
-    libraries — documented here in Storybook and published to GitHub Pages.
+    Contracts define the system. Tokens, React, Storybook, and Figma implement
+    them — documented here and published for any stack that needs a clear,
+    shared system.
   </p>
-  <ul className="sds-docs-meta">
-    <li>
-      <a href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">
-        Foundations in Figma
-      </a>
-    </li>
-    <li>
-      <a href="https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components">
-        Components in Figma
-      </a>
-    </li>
-    <li>
-      <a href="?path=/docs/get-started--docs">Install packages</a>
-    </li>
-  </ul>
+  <div className="sds-docs-meta" role="list">
+    <a role="listitem" href="?path=/docs/get-started--docs">Get started</a>
+    <a role="listitem" href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">Foundations</a>
+    <a role="listitem" href="https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components">Components</a>
+  </div>
 </div>
 
 ## Why it exists
 
 A design system is a shared set of rules — names, tokens, and components — so
-design and code stay aligned. Simple DS starts from Figma, lands in CSS
-variables and React, and uses this Storybook as the place to explore and verify
-both.
+design and code stay aligned. In Simple DS those rules live in
+`src/contracts/`. Figma, CSS variables, React, and this Storybook are the
+surfaces that must match the contracts.
 
 ## How to explore
 
-<ul className="sds-docs-nav">
-  <li>
-    <a href="?path=/docs/guidelines-naming--docs">
-      <strong>Guidelines</strong>
-      <span>Naming, spacing, and writing style</span>
-    </a>
-  </li>
-  <li>
-    <a href="?path=/docs/foundations-overview--docs">
-      <strong>Foundations</strong>
-      <span>Color, space, type, and stroke tokens</span>
-    </a>
-  </li>
-  <li>
-    <a href="?path=/docs/components-overview--docs">
-      <strong>Components</strong>
-      <span>Controls with docs, props, and a11y</span>
-    </a>
-  </li>
-  <li>
-    <a href="?path=/docs/forms-overview--docs">
-      <strong>Forms</strong>
-      <span>Composed field patterns</span>
-    </a>
-  </li>
-  <li>
-    <a href="?path=/docs/sections-overview--docs">
-      <strong>Sections</strong>
-      <span>Heroes, panels, grids, and chrome</span>
-    </a>
-  </li>
-</ul>
+<div className="sds-docs-nav" role="list">
+  <a className="sds-docs-card" role="listitem" href="?path=/docs/guidelines-naming--docs"><span className="sds-docs-card-title">Guidelines</span><span className="sds-docs-card-desc">Naming, spacing, and writing style</span></a>
+  <a className="sds-docs-card" role="listitem" href="?path=/docs/foundations-overview--docs"><span className="sds-docs-card-title">Foundations</span><span className="sds-docs-card-desc">Color, space, type, and stroke tokens</span></a>
+  <a className="sds-docs-card" role="listitem" href="?path=/docs/components-overview--docs"><span className="sds-docs-card-title">Components</span><span className="sds-docs-card-desc">Controls with docs, props, and a11y</span></a>
+  <a className="sds-docs-card" role="listitem" href="?path=/docs/forms-overview--docs"><span className="sds-docs-card-title">Forms</span><span className="sds-docs-card-desc">Composed field patterns</span></a>
+  <a className="sds-docs-card" role="listitem" href="?path=/docs/sections-overview--docs"><span className="sds-docs-card-title">Sections</span><span className="sds-docs-card-desc">Heroes, panels, grids, and chrome</span></a>
+</div>
 
 Use the **Light / Dark** toolbar control while you browse Foundations and
 components.
@@ -84,13 +55,15 @@ components.
 4. **Accessible by default.** Interactive components expose the states people
    need (default, hover, focus, disabled) and ship with labels or `aria-*`
    where required. Use the Accessibility panel while you review stories.
-5. **Figma remains the design source.** Regenerate Foundations into
-   `src/styles/generated/` instead of editing generated files by hand.
-6. **Contracts keep the three surfaces aligned.** Each component has a
-   `src/contracts/*.contract.json` that links Figma node ids, React props, and
-   Storybook titles. Run `npm run check` before a PR; when the Components file
-   is open in Figma Desktop, run `npm run check:figma` for the live lint
-   checklist.
+5. **Contracts are the source of truth.** Each component has a
+   `src/contracts/*.contract.json` that defines the React API, Storybook title,
+   behaviors, and Figma bindings. Change the contract first; then update Figma,
+   React, and docs to match. Run `npm run check` before a PR; when the
+   Components file is open in Figma Desktop, run `npm run check:figma` for the
+   live lint checklist.
+6. **Do not hand-edit generated Foundations.** Regenerate into
+   `src/styles/generated/` from the Foundations library instead of patching
+   those files by hand.
 
 ## How it’s organized
 

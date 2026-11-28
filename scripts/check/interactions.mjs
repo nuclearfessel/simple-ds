@@ -195,7 +195,7 @@ async function main() {
 
   try {
     // Landing docs (Storybook logo / first sidebar item) must load without import-map errors.
-    if (!(await assertDocsPage('get-started--docs', 'Install Simple DS'))) failed++
+    if (!(await assertDocsPage('get-started--docs', 'Install for React apps'))) failed++
     if (!(await assertDocsPage('introduction--docs', 'Simple DS'))) failed++
 
     for (const story of stories) {

@@ -1,6 +1,10 @@
 # @nuclearfessel/simple-ds
 
-React components for Simple DS. Styles are driven by Foundations tokens from `@nuclearfessel/simple-ds-tokens`.
+<p>
+  <img src="../../.storybook/static/mark.svg" alt="Simple DS" width="40" height="40" />
+</p>
+
+React components for **Simple DS**. Styles are driven by Foundations tokens from `@nuclearfessel/simple-ds-tokens`.
 
 ## Install
 
