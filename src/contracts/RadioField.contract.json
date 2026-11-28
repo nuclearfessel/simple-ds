@@ -37,7 +37,7 @@
       "name": "showDescription",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Has Description"
         }
       }
     },
@@ -45,7 +45,7 @@
       "name": "checked",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Value Type"
         }
       }
     },

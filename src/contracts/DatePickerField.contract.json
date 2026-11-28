@@ -21,7 +21,7 @@
       "name": "showError",
       "bindings": {
         "figma": {
-          "pairWith": "State"
+          "pairWith": "Has Error"
         }
       }
     },
@@ -61,7 +61,7 @@
       "name": "showLabel",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Has Label"
         }
       }
     },
@@ -69,7 +69,7 @@
       "name": "showDescription",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Has Description"
         }
       }
     },

@@ -22,12 +22,13 @@
 }
 
 .sds-radio-field .sds-choice__input:checked + .sds-radio-field__box {
-  background-color: var(--background-brand-default);
-  box-shadow: inset 0 0 0 var(--stroke-border) transparent;
+  /* Figma Radio Field checked: brand-secondary fill + brand border + on-brand-secondary dot */
+  background-color: var(--background-brand-secondary);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-brand-default);
 }
 
 .sds-radio-field .sds-choice__input:checked + .sds-radio-field__box .sds-radio-field__dot {
-  background-color: var(--icon-brand-on-brand);
+  background-color: var(--icon-brand-on-brand-secondary);
 }
 
 .sds-radio-field .sds-choice__input:focus-visible + .sds-radio-field__box {

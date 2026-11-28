@@ -50,7 +50,7 @@
       "name": "showDescription",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Has Description"
         }
       }
     },

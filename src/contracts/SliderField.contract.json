@@ -37,12 +37,20 @@
       "name": "showLabel",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Has Label"
         }
       }
     },
     {
       "name": "showDescription",
+      "bindings": {
+        "figma": {
+          "pairWith": "Has Description"
+        }
+      }
+    },
+    {
+      "name": "prefix",
       "bindings": {
         "figma": {
           "omit": true

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState, type ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { SwitchField } from './SwitchField'
@@ -51,29 +51,33 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+function ControlledSwitch(args: ComponentProps<typeof SwitchField>) {
+  const [on, setOn] = useState(Boolean(args.checked))
+  useEffect(() => {
+    setOn(Boolean(args.checked))
+  }, [args.checked])
+  return (
+    <SwitchField {...args} checked={on} onChange={(e) => setOn(e.target.checked)} />
+  )
+}
+
 export const Default: Story = {
-  render: function Render(args) {
-    const [on, setOn] = useState(true)
-    return (
-      <SwitchField {...args} checked={on} onChange={(e) => setOn(e.target.checked)} />
-    )
-  },
+  render: (args) => <ControlledSwitch {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const control = canvas.getByRole('switch', { name: /Label/i })
     await expect(control).toBeChecked()
     await userEvent.click(control)
     await expect(control).not.toBeChecked()
+    // Restore so canvas matches Controls `checked: true` after the interaction.
+    await userEvent.click(control)
+    await expect(control).toBeChecked()
   },
 }
 
 export const Off: Story = {
-  render: function Render(args) {
-    const [on, setOn] = useState(false)
-    return (
-      <SwitchField {...args} checked={on} onChange={(e) => setOn(e.target.checked)} />
-    )
-  },
+  args: { checked: false },
+  render: (args) => <ControlledSwitch {...args} />,
 }
 
 export const Disabled: Story = {

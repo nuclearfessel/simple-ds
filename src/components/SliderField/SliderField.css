@@ -1,16 +1,17 @@
-/* Slider Field — Figma `589:17676`: gap 12, label weight regular, track 8 / knobs 16. */
+/* Slider Field — Figma `589:17676`: gap 12, label regular, track 8, knobs 16 brand. */
 .sds-slider-field {
   gap: var(--space-300);
   min-width: calc(var(--space-800) * 3.75);
 }
 
-.sds-slider-field .sds-field__label,
-.sds-slider-field .sds-field__description {
+.sds-slider-field .sds-field__label {
   font-size: var(--body-size-medium);
   font-weight: var(--weight-regular);
 }
 
 .sds-slider-field .sds-field__description {
+  font-size: var(--body-size-small);
+  font-weight: var(--weight-regular);
   color: var(--text-default-secondary);
 }
 
@@ -24,10 +25,16 @@
 
 .sds-slider-field__value {
   margin: 0;
-  font-size: var(--body-size-small);
+  font-size: var(--body-size-medium);
   font-weight: var(--weight-regular);
   color: var(--text-default-default);
   line-height: var(--line-height-normal);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sds-slider-field__value-prefix {
+  font-size: var(--body-size-small);
 }
 
 .sds-slider-field__control {
@@ -51,9 +58,9 @@
 }
 
 .sds-slider-field__control::-webkit-slider-runnable-track {
-  height: var(--space-150);
+  height: var(--space-200);
   border-radius: var(--radius-full);
-  background: var(--background-neutral-tertiary);
+  background: var(--background-brand-secondary);
 }
 
 .sds-slider-field__control::-webkit-slider-thumb {
@@ -61,23 +68,26 @@
   box-sizing: border-box;
   width: var(--space-400);
   height: var(--space-400);
-  margin-top: calc((var(--space-150) - var(--space-400)) / 2);
+  margin-top: calc((var(--space-200) - var(--space-400)) / 2);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-neutral-default);
-  box-shadow: 0 0 0 var(--stroke-border) var(--border-default-default);
+  background: var(--background-brand-default);
+}
+
+.sds-slider-field__control:disabled::-webkit-slider-runnable-track {
+  background: var(--background-brand-secondary);
 }
 
 .sds-slider-field__control:disabled::-webkit-slider-thumb {
   background: var(--background-disabled-default);
-  box-shadow: 0 0 0 var(--stroke-border) var(--border-disabled-default);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-disabled-default);
 }
 
 .sds-slider-field__control::-moz-range-track {
-  height: var(--space-150);
+  height: var(--space-200);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-neutral-tertiary);
+  background: var(--background-brand-secondary);
 }
 
 .sds-slider-field__control::-moz-range-thumb {
@@ -86,6 +96,10 @@
   height: var(--space-400);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-neutral-default);
-  box-shadow: 0 0 0 var(--stroke-border) var(--border-default-default);
+  background: var(--background-brand-default);
+}
+
+.sds-slider-field__control:disabled::-moz-range-thumb {
+  background: var(--background-disabled-default);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-disabled-default);
 }
