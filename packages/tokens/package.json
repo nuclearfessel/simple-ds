@@ -1,6 +1,6 @@
 {
   "name": "@nuclearfessel/simple-ds-tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Simple DS Foundations design tokens (CSS custom properties + JS) for any framework",
   "license": "MIT",
   "type": "module",
