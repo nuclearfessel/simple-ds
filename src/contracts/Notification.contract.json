@@ -17,7 +17,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Variant"
+          "pairWith": "variant"
         }
       }
     },
@@ -33,7 +33,7 @@
       "name": "hasIcon",
       "bindings": {
         "figma": {
-          "pairWith": "Has Icon"
+          "pairWith": "hasIcon"
         }
       }
     },
@@ -41,7 +41,7 @@
       "name": "iconName",
       "bindings": {
         "figma": {
-          "pairWith": "Icon"
+          "pairWith": "iconName"
         }
       }
     },
@@ -65,7 +65,7 @@
       "name": "title",
       "bindings": {
         "figma": {
-          "pairWith": "Title"
+          "pairWith": "title"
         }
       }
     },
@@ -73,7 +73,7 @@
       "name": "body",
       "bindings": {
         "figma": {
-          "pairWith": "Body"
+          "pairWith": "body"
         }
       }
     },

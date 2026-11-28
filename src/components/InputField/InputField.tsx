@@ -10,6 +10,8 @@ export type InputFieldProps = {
   error?: string
   showError?: boolean
   placeholder?: string
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>
 
 /** Input Field - Figma `2136:2263` */

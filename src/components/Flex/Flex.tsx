@@ -5,7 +5,7 @@ export type FlexGrid = 'auto' | 'quarter' | 'third' | 'half'
 
 export type FlexProps = {
   children?: ReactNode
-  grid?: FlexGrid
+  grid?: 'auto' | 'quarter' | 'third' | 'half'
   className?: string
 } & HTMLAttributes<HTMLDivElement>
 

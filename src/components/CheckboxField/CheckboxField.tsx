@@ -7,7 +7,7 @@ export type CheckboxFieldProps = {
   label?: string
   description?: string
   showDescription?: boolean
-  valueType?: CheckboxValue
+  valueType?: 'unchecked' | 'checked' | 'indeterminate'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'checked' | 'defaultChecked'>
 
 function CheckIcon() {

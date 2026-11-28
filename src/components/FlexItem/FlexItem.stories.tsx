@@ -45,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Optional explicit span for Flex children (minor, major, half, full). Full width on viewports 720px and below.',
+          'Optional explicit span for Flex children (minor, major, half, full). Composition guide `3051:11890`. Full width on viewports 720px and below.',
       },
     },
   },

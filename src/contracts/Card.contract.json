@@ -13,7 +13,7 @@
       "name": "heading",
       "bindings": {
         "figma": {
-          "pairWith": "Heading"
+          "pairWith": "heading"
         }
       }
     },
@@ -21,7 +21,7 @@
       "name": "body",
       "bindings": {
         "figma": {
-          "pairWith": "Body"
+          "pairWith": "body"
         }
       }
     },
@@ -29,7 +29,7 @@
       "name": "assetType",
       "bindings": {
         "figma": {
-          "pairWith": "Asset Type"
+          "pairWith": "assetType"
         }
       }
     },
@@ -37,7 +37,7 @@
       "name": "variant",
       "bindings": {
         "figma": {
-          "pairWith": "Variant"
+          "pairWith": "variant"
         }
       }
     },
@@ -45,7 +45,7 @@
       "name": "direction",
       "bindings": {
         "figma": {
-          "pairWith": "Direction"
+          "pairWith": "direction"
         }
       }
     },
@@ -61,7 +61,7 @@
       "name": "iconName",
       "bindings": {
         "figma": {
-          "pairWith": "Icon"
+          "pairWith": "iconName"
         }
       }
     },

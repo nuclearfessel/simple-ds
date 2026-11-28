@@ -3,6 +3,8 @@ import '../_field.css'
 import './Search.css'
 
 export type SearchProps = {
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
   placeholder?: string
   onClear?: () => void
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>

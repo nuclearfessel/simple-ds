@@ -33,7 +33,7 @@
       "name": "title",
       "bindings": {
         "figma": {
-          "pairWith": "Heading"
+          "pairWith": "heading"
         }
       }
     },

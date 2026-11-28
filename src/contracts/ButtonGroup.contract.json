@@ -20,7 +20,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Align"
+          "pairWith": "align"
         }
       }
     },

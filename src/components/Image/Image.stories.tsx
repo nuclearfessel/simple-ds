@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Code-only image primitive. Fixed aspects use `aspect-ratio` and cover; `natural` keeps intrinsic sizing with max-width 100%.',
+          'Aspect-aware image primitive. Composition guide `3051:11901`. Fixed aspects use `aspect-ratio` and cover; `natural` keeps intrinsic sizing with max-width 100%.',
       },
     },
   },

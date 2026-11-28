@@ -4,7 +4,7 @@ import './Image.css'
 export type ImageAspect = '1-1' | '16-9' | '4-3' | 'fill' | 'natural'
 
 export type ImageProps = {
-  aspect?: ImageAspect
+  aspect?: '1-1' | '16-9' | '4-3' | 'fill' | 'natural'
   alt: string
   src: string
   className?: string

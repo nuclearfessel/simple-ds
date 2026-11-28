@@ -13,7 +13,7 @@
       "name": "title",
       "bindings": {
         "figma": {
-          "pairWith": "Title"
+          "pairWith": "title"
         }
       }
     },

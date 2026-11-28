@@ -46,7 +46,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Responsive flex layout from the Composition guide. Sets child flex-basis via `grid` (auto, quarter, third, half). Wraps by default; children go full width below 720px.',
+          'Responsive flex layout from the Composition guide (`3051:11887`). Sets child flex-basis via `grid` (auto, quarter, third, half). Wraps by default; children go full width below 720px.',
       },
     },
   },

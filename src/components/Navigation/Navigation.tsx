@@ -11,7 +11,7 @@ export type NavigationLink = {
 
 export type NavigationProps = {
   links?: NavigationLink[]
-  direction?: NavigationDirection
+  direction?: 'row' | 'column'
 } & Omit<HTMLAttributes<HTMLElement>, 'children'>
 
 const defaultLinks: NavigationLink[] = [

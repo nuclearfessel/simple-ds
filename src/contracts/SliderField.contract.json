@@ -21,7 +21,7 @@
       "name": "label",
       "bindings": {
         "figma": {
-          "pairWith": "Label"
+          "pairWith": "label"
         }
       }
     },
@@ -29,7 +29,7 @@
       "name": "description",
       "bindings": {
         "figma": {
-          "pairWith": "Description"
+          "pairWith": "description"
         }
       }
     },
@@ -37,7 +37,7 @@
       "name": "showLabel",
       "bindings": {
         "figma": {
-          "pairWith": "Has Label"
+          "pairWith": "showLabel"
         }
       }
     },
@@ -45,7 +45,7 @@
       "name": "showDescription",
       "bindings": {
         "figma": {
-          "pairWith": "Has Description"
+          "pairWith": "showDescription"
         }
       }
     },

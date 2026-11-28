@@ -6,6 +6,8 @@ export type RadioFieldProps = {
   label?: string
   description?: string
   showDescription?: boolean
+  /** Figma `valueType` axis */
+  valueType?: 'checked' | 'unchecked'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
 /** Radio Field - Figma `9762:1412` */
@@ -13,6 +15,7 @@ export function RadioField({
   label = 'Label',
   description = 'Description',
   showDescription = true,
+  valueType,
   disabled = false,
   id,
   className,
@@ -22,6 +25,8 @@ export function RadioField({
   const uid = useId()
   const fieldId = id ?? uid
   const descriptionId = `${fieldId}-description`
+  const resolvedChecked =
+    valueType !== undefined ? valueType === 'checked' : checked
 
   return (
     <label
@@ -37,7 +42,7 @@ export function RadioField({
             type="radio"
             className="sds-choice__input"
             disabled={disabled}
-            checked={checked}
+            checked={resolvedChecked}
             aria-describedby={showDescription ? descriptionId : undefined}
             {...rest}
           />

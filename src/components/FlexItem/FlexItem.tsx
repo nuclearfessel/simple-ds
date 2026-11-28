@@ -5,7 +5,7 @@ export type FlexItemSpan = 'minor' | 'major' | 'half' | 'full'
 
 export type FlexItemProps = {
   children?: ReactNode
-  span?: FlexItemSpan
+  span?: 'minor' | 'major' | 'half' | 'full'
   className?: string
 } & HTMLAttributes<HTMLDivElement>
 

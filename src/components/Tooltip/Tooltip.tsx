@@ -4,7 +4,7 @@ import './Tooltip.css'
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 
 export type TooltipProps = {
-  placement?: TooltipPlacement
+  placement?: 'top' | 'bottom' | 'left' | 'right'
   title?: string
   body?: string
   hasBody?: boolean

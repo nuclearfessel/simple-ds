@@ -22,8 +22,8 @@ export type IconButtonProps = {
   iconName?: IconName
   /** Escape hatch; overrides `iconName` when provided */
   icon?: ReactNode
-  variant?: IconButtonVariant
-  size?: IconButtonSize
+  variant?: 'primary' | 'neutral' | 'subtle'
+  size?: 'medium' | 'small'
   disabled?: boolean
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label'>
 

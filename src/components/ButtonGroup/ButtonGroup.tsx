@@ -5,7 +5,7 @@ export type ButtonGroupAlign = 'justify' | 'start' | 'end' | 'center' | 'stack'
 
 export type ButtonGroupProps = {
   children?: ReactNode
-  align?: ButtonGroupAlign
+  align?: 'justify' | 'start' | 'end' | 'center' | 'stack'
 } & HTMLAttributes<HTMLDivElement>
 
 /** Button Group - Figma `2072:9432` */

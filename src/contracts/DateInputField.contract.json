@@ -18,10 +18,22 @@
       }
     },
     {
+      "name": "valueType",
+      "values": [
+        "placeholder",
+        "filled"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "valueType"
+        }
+      }
+    },
+    {
       "name": "showError",
       "bindings": {
         "figma": {
-          "pairWith": "Has Error"
+          "pairWith": "showError"
         }
       }
     },
@@ -29,7 +41,7 @@
       "name": "label",
       "bindings": {
         "figma": {
-          "pairWith": "Label"
+          "pairWith": "label"
         }
       }
     },
@@ -37,7 +49,7 @@
       "name": "description",
       "bindings": {
         "figma": {
-          "pairWith": "Description"
+          "pairWith": "description"
         }
       }
     },
@@ -45,7 +57,7 @@
       "name": "error",
       "bindings": {
         "figma": {
-          "pairWith": "Error"
+          "pairWith": "error"
         }
       }
     },
@@ -53,7 +65,7 @@
       "name": "showLabel",
       "bindings": {
         "figma": {
-          "pairWith": "Has Label"
+          "pairWith": "showLabel"
         }
       }
     },
@@ -61,7 +73,7 @@
       "name": "showDescription",
       "bindings": {
         "figma": {
-          "pairWith": "Has Description"
+          "pairWith": "showDescription"
         }
       }
     },

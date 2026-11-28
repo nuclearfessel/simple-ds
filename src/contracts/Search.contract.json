@@ -18,10 +18,22 @@
       }
     },
     {
+      "name": "valueType",
+      "values": [
+        "placeholder",
+        "filled"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "valueType"
+        }
+      }
+    },
+    {
       "name": "placeholder",
       "bindings": {
         "figma": {
-          "pairWith": "Value"
+          "pairWith": "value"
         }
       }
     },

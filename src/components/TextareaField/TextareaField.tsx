@@ -10,6 +10,8 @@ export type TextareaFieldProps = {
   error?: string
   showError?: boolean
   placeholder?: string
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
 } & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'placeholder'>
 
 /** Textarea Field - Figma `9762:3088` */

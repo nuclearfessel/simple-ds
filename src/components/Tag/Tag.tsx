@@ -7,8 +7,8 @@ export type TagVariant = 'primary' | 'secondary'
 export type TagProps = {
   children?: ReactNode
   label?: string
-  scheme?: TagScheme
-  variant?: TagVariant
+  scheme?: 'brand' | 'neutral' | 'positive' | 'danger' | 'warning'
+  variant?: 'primary' | 'secondary'
   removable?: boolean
   onRemove?: () => void
 } & Omit<HTMLAttributes<HTMLSpanElement>, 'children'>

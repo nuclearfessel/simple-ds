@@ -21,8 +21,8 @@ export type ButtonProps = {
   children?: ReactNode
   /** Figma `Label` text property - used when `children` is omitted */
   label?: string
-  variant?: ButtonVariant
-  size?: ButtonSize
+  variant?: 'primary' | 'neutral' | 'subtle'
+  size?: 'medium' | 'small'
   /** Figma `Has Icon Start` — show/hide leading icon */
   hasIconStart?: boolean
   /** Figma `Has Icon End` — show/hide trailing icon */

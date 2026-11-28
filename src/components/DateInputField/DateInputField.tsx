@@ -9,6 +9,8 @@ export type DateInputFieldProps = {
   showDescription?: boolean
   error?: string
   showError?: boolean
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>
 
 /** Date Input Field - Figma `4302:7505` */

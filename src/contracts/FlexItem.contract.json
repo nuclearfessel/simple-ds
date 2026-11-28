@@ -1,8 +1,9 @@
 {
   "name": "FlexItem",
   "figma": {
-    "source": "code",
-    "fileKey": "c4gC14LDU788zhrMOZQk35"
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "3051:11890"
   },
   "storybook": {
     "title": "Components/FlexItem"

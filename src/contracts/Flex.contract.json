@@ -1,8 +1,9 @@
 {
   "name": "Flex",
   "figma": {
-    "source": "code",
-    "fileKey": "c4gC14LDU788zhrMOZQk35"
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "3051:11887"
   },
   "storybook": {
     "title": "Components/Flex"
@@ -18,7 +19,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Grid"
+          "pairWith": "grid"
         }
       }
     },

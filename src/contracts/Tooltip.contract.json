@@ -19,7 +19,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Placement"
+          "pairWith": "placement"
         }
       }
     },
@@ -27,7 +27,7 @@
       "name": "title",
       "bindings": {
         "figma": {
-          "pairWith": "Title"
+          "pairWith": "title"
         }
       }
     },
@@ -35,7 +35,7 @@
       "name": "body",
       "bindings": {
         "figma": {
-          "pairWith": "Body"
+          "pairWith": "body"
         }
       }
     },

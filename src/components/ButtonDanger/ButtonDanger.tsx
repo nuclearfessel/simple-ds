@@ -20,8 +20,8 @@ export {
 export type ButtonDangerProps = {
   children?: ReactNode
   label?: string
-  variant?: ButtonDangerVariant
-  size?: ButtonDangerSize
+  variant?: 'primary' | 'subtle'
+  size?: 'medium' | 'small'
   /** Figma `Has Icon Start` */
   hasIconStart?: boolean
   /** Figma `Has Icon End` */

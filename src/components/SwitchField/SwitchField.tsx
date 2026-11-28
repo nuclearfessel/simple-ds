@@ -6,6 +6,8 @@ export type SwitchFieldProps = {
   showLabel?: boolean
   description?: string
   showDescription?: boolean
+  /** Figma `valueType` axis */
+  valueType?: 'checked' | 'unchecked'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
 /** Switch Field - Figma `9762:1902` */
@@ -14,6 +16,7 @@ export function SwitchField({
   showLabel = true,
   description = 'Description',
   showDescription = true,
+  valueType,
   disabled = false,
   id,
   className,
@@ -23,6 +26,8 @@ export function SwitchField({
   const uid = useId()
   const fieldId = id ?? uid
   const descriptionId = `${fieldId}-description`
+  const resolvedChecked =
+    valueType !== undefined ? valueType === 'checked' : checked
 
   return (
     <label
@@ -40,7 +45,7 @@ export function SwitchField({
             role="switch"
             className="sds-switch-field__input"
             disabled={disabled}
-            checked={checked}
+            checked={resolvedChecked}
             aria-describedby={showDescription ? descriptionId : undefined}
             {...rest}
           />

@@ -12,12 +12,12 @@
     {
       "name": "variant",
       "values": ["primary", "neutral", "subtle"],
-      "bindings": { "figma": { "pairWith": "Variant" } }
+      "bindings": { "figma": { "pairWith": "variant" } }
     },
     {
       "name": "size",
       "values": ["medium", "small"],
-      "bindings": { "figma": { "pairWith": "Size" } }
+      "bindings": { "figma": { "pairWith": "size" } }
     },
     {
       "name": "disabled",
@@ -25,7 +25,7 @@
     },
     {
       "name": "iconName",
-      "bindings": { "figma": { "pairWith": "Icon" } }
+      "bindings": { "figma": { "pairWith": "iconName" } }
     },
     {
       "name": "icon",

@@ -14,7 +14,7 @@
       "values": ["primary", "neutral", "subtle"],
       "bindings": {
         "figma": {
-          "pairWith": "Variant"
+          "pairWith": "variant"
         }
       }
     },
@@ -23,7 +23,7 @@
       "values": ["medium", "small"],
       "bindings": {
         "figma": {
-          "pairWith": "Size"
+          "pairWith": "size"
         }
       }
     },
@@ -39,7 +39,7 @@
       "name": "label",
       "bindings": {
         "figma": {
-          "pairWith": "Label"
+          "pairWith": "label"
         }
       }
     },
@@ -47,7 +47,7 @@
       "name": "hasIconStart",
       "bindings": {
         "figma": {
-          "pairWith": "Has Icon Start"
+          "pairWith": "hasIconStart"
         }
       }
     },
@@ -55,7 +55,7 @@
       "name": "hasIconEnd",
       "bindings": {
         "figma": {
-          "pairWith": "Has Icon End"
+          "pairWith": "hasIconEnd"
         }
       }
     },
@@ -63,7 +63,7 @@
       "name": "iconStartName",
       "bindings": {
         "figma": {
-          "pairWith": "Icon Start"
+          "pairWith": "iconStartName"
         }
       }
     },
@@ -71,7 +71,7 @@
       "name": "iconEndName",
       "bindings": {
         "figma": {
-          "pairWith": "Icon End"
+          "pairWith": "iconEndName"
         }
       }
     },

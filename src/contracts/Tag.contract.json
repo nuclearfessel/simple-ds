@@ -20,7 +20,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Scheme"
+          "pairWith": "scheme"
         }
       }
     },
@@ -32,7 +32,7 @@
       ],
       "bindings": {
         "figma": {
-          "pairWith": "Variant"
+          "pairWith": "variant"
         }
       }
     },
@@ -48,7 +48,7 @@
       "name": "label",
       "bindings": {
         "figma": {
-          "pairWith": "Label"
+          "pairWith": "label"
         }
       }
     },

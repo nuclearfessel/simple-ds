@@ -29,11 +29,29 @@ Do not substitute a partial subset unless the user named a specific `check:*` sc
 
 Desktop Bridge must be available; **Simple DS - Components** (`c4gC14LDU788zhrMOZQk35`) and **Simple DS - Foundations** (`tb6xrgqtemqZobLxnZw1Dd`) open when possible.
 
-1. Enable required toolsets first: `figma_enable_toolsets` with at least `["inspect","components","parity","docs","extraction","variables"]` (add `debug` when diagnosing failures).
-2. Confirm connection with `figma_get_status` / `figma_list_open_files`. If Bridge or files are not connected, say so, finish section A, and list which Figma steps were skipped - do not pretend they passed.
-3. Run `npm run check:figma` to print the contract node checklist.
-4. Run `npm run check:figma-rest` when `FIGMA_ACCESS_TOKEN` is available (skip with a one-line note if unset). REST is a companion only — it does not replace Console MCP.
-5. Execute the **full** Figma Console MCP gate below. Prefer Console MCP tools over REST alone. Use `figma_execute` / deep extract / screenshots whenever lint or parity is insufficient to verify foundations. After a Components library republish, re-verify with Console MCP (`figma_get_library_components`, `figma_check_library_parity`, contract lint, Forms/Sections) — not regular Figma MCP.
+#### B0. Console MCP version + capability refresh (mandatory each Check!)
+
+Every Check! starts by refreshing what this installed Console MCP can do — do not reuse an older session’s mental tool list.
+
+1. Call `figma_diagnose` (and/or `figma_list_open_files`) and record **plugin + MCP server versions** in the Check! report.
+2. Call `figma_enable_toolsets` with at least `["inspect","components","parity","docs","extraction","variables","assets"]` (add `debug` when diagnosing failures).
+3. Discover the live tool catalog (`GetDynamicTools` / namespace inspect) **after** enabling toolsets. Prefer gate-relevant tools that exist in the installed version even if this rule predates them.
+4. **Required when present** (Console MCP 2.1+ / 2.3+ class features — use all that the catalog exposes):
+   - `figma_execute_across_files` for the same structural check on Components + Foundations in parallel (prefer over navigate-then-`figma_execute` loops)
+   - `figma_audit_design_system` **and** `figma_audit_design_system_report` on Foundations
+   - `figma_check_library_parity` after Components publishes / when verifying consumer sync
+   - `figma_get_design_system_summary` / `figma_get_design_system_kit` for orientation before deep lint
+   - `figma_capture_screenshot` for visual verification (Bridge live state); do not fall back to official Figma MCP screenshots
+   - Local Mode `fileKey` on tools that support it so Foundations work does not steal the Components tip when both are open
+5. If plugin and server versions disagree, or an upgrade is advertised (`upgradeAvailable` / `updateCommand` on `figma_list_open_files`), note it in the report and still use the newest tools both sides share.
+
+Confirm connection with `figma_get_status` / `figma_list_open_files`. If Bridge or files are not connected, say so, finish section A, and list which Figma steps were skipped - do not pretend they passed.
+
+Then:
+
+1. Run `npm run check:figma` to print the contract node checklist.
+2. Run `npm run check:figma-rest` when `FIGMA_ACCESS_TOKEN` is available (skip with a one-line note if unset). REST is a companion only — it does not replace Console MCP.
+3. Execute the **full** Figma Console MCP gate below. Prefer Console MCP tools over REST alone. Use `figma_execute` / `figma_execute_across_files` / deep extract / screenshots whenever lint or parity is insufficient to verify foundations. After a Components library republish, re-verify with Console MCP (`figma_get_library_components`, `figma_check_library_parity`, contract lint, Forms/Sections) — not regular Figma MCP.
 
 #### B1. Lint (WCAG + design-system + layout)
 
@@ -48,8 +66,10 @@ Treat **critical** WCAG / design-system findings on contract components as gate 
 
 #### B2. Foundations token architecture
 
-- `figma_audit_design_system_report` on **Foundations** (`tb6xrgqtemqZobLxnZw1Dd`) for token architecture (not Components - Components consumes the Foundations library and will false-fail “no variables”)
-- Optionally `figma_browse_tokens` / `figma_get_token_values` when verifying a specific token mismatch
+- Pin or Local-Mode target **Foundations** (`tb6xrgqtemqZobLxnZw1Dd`)
+- `figma_audit_design_system` (scored dashboard) **and** `figma_audit_design_system_report` for token architecture (not Components - Components consumes the Foundations library and will false-fail “no variables”)
+- Optionally `figma_browse_tokens` / `figma_get_token_values` / `token_browser_refresh` when verifying a specific token mismatch
+- **Tokens-only file:** Foundations is not a component library. Do **not** fail Check! on Coverage “core component presence”, Component Metadata (descriptions/variants/props), or Accessibility “state variants” / contrast-pair discovery that require components. Gate Foundations on **Naming & Semantics**, **Token Architecture**, and **Consistency** (fix real off-scale token bugs; intentional 1px stroke/depth, `Radius/Full`, device widths, and non-integer scales are allowed). Component UI lives in **Components**.
 
 #### B3. Design ↔ code adherence (expanded foundations)
 
@@ -57,9 +77,9 @@ For each in-scope contract component (default: **all** contracts with a `figma.n
 
 1. `figma_analyze_component_set` (or equivalent) for variant axes / state machine
 2. `figma_get_component_for_development_deep` on the default (and divergent) variants with `css: true` when layout or chrome is in question
-3. `figma_check_design_parity` and/or `figma_audit_code_adherence` against local source under `src/components/`
+3. `figma_check_design_parity` and/or `figma_audit_code_adherence` against local source under `src/components/`. When reading `figma_check_library_parity`, **ignore `figmaOnly` entries that live on the Icons page** (per-glyph catalog; code uses `Icons` / `CatalogIcon`). Do not treat those as missing React components.
 4. `figma_capture_screenshot` (or `figma_take_screenshot`) of key variants; visually compare to Storybook when adherence is unclear
-5. `figma_audit_component_accessibility` / `figma_scan_code_accessibility` when a11y states (focus, disabled, error) are part of the component
+5. `figma_audit_component_accessibility` / `figma_scan_code_accessibility` when a11y states (focus, disabled, error) are part of the component. Missing error/active/loading variants are **not** failures when the component description/a11y notes document those states as N/A (e.g. Menu Item).
 
 **Foundations to verify (not typography/layout alone):**
 
@@ -97,7 +117,7 @@ Value-type, variant, checked/unchecked/indeterminate, open/closed, and similar a
 
 - **Fix everything found**, regardless of severity (critical / warning / info), in Figma and/or code before closing the Check!. Document each finding: what failed, which lane/tool, what you changed, and any intentional deferrals with a clear blocker.
 - Gate still fails on unfixed criticals or on warnings/info you could not fix this pass.
-- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Forms/Sections) + fix log.
+- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Forms/Sections) + Console MCP version + fix log.
 
 ## Matching
 

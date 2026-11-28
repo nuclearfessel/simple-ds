@@ -10,6 +10,8 @@ export type SelectFieldProps = {
   error?: string
   showError?: boolean
   children?: ReactNode
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>
 
 /** Select Field - Figma `2136:2336` */

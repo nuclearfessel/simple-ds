@@ -20,6 +20,8 @@ export type DatePickerFieldProps = {
   error?: string
   showError?: boolean
   placeholder?: string
+  /** Figma `valueType` preview axis */
+  valueType?: 'placeholder' | 'filled'
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>
 
 /** Date Picker Field - Figma `4300:6892` */

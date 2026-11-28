@@ -62,6 +62,14 @@ export { Flex, type FlexProps, type FlexGrid } from './Flex'
 export { FlexItem, type FlexItemProps, type FlexItemSpan } from './FlexItem'
 export { Image, type ImageProps, type ImageAspect } from './Image'
 export {
+  Icons,
+  CatalogIcon,
+  ICON_NAMES,
+  resolveIconName,
+  type IconName,
+  type CatalogIconProps,
+} from './icons/Icons'
+export {
   Card,
   CARD_ICON_NAMES,
   DEFAULT_CARD_ICON,

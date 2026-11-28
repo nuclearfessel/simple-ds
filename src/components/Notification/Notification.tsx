@@ -17,7 +17,7 @@ export {
 } from '../icons/CatalogIcon'
 
 export type NotificationProps = {
-  variant?: NotificationVariant
+  variant?: 'message' | 'alert'
   dismissible?: boolean
   hasIcon?: boolean
   hasButton?: boolean

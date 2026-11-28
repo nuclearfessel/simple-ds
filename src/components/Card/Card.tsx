@@ -21,11 +21,11 @@ export type CardProps = {
   heading?: string
   body?: string
   /** Figma `Asset Type` */
-  assetType?: CardAssetType
+  assetType?: 'icon' | 'image'
   /** Figma `Variant` — Stroke has fill + border; Default is bare */
-  variant?: CardVariant
+  variant?: 'stroke' | 'default'
   /** Figma `Direction` */
-  direction?: CardDirection
+  direction?: 'horizontal' | 'vertical'
   /**
    * Figma `IconTrue` — show/hide the icon when Asset Type is Icon.
    * Ignored for Asset Type=Image.
