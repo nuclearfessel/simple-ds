@@ -44,7 +44,16 @@ export { Search, type SearchProps } from './Search'
 export { Flex, type FlexProps, type FlexGrid } from './Flex'
 export { FlexItem, type FlexItemProps, type FlexItemSpan } from './FlexItem'
 export { Image, type ImageProps, type ImageAspect } from './Image'
-export { Card, type CardProps } from './Card'
+export {
+  Card,
+  CARD_ICON_NAMES,
+  DEFAULT_CARD_ICON,
+  type CardProps,
+  type CardAssetType,
+  type CardVariant,
+  type CardDirection,
+  type CardIconName,
+} from './Card'
 export { SliderField, type SliderFieldProps } from './SliderField'
 export { DateInputField, type DateInputFieldProps } from './DateInputField'
 export { DatePickerField, type DatePickerFieldProps } from './DatePickerField'

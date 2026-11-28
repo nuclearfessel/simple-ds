@@ -1,8 +1,8 @@
 {
   "name": "Card",
   "figma": {
-    "source": "code",
-    "fileKey": "c4gC14LDU788zhrMOZQk35"
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2142:11380"
   },
   "storybook": {
     "title": "Components/Card"
@@ -21,6 +21,86 @@
       "bindings": {
         "figma": {
           "pairWith": "Body"
+        }
+      }
+    },
+    {
+      "name": "assetType",
+      "bindings": {
+        "figma": {
+          "pairWith": "Asset Type"
+        }
+      }
+    },
+    {
+      "name": "variant",
+      "bindings": {
+        "figma": {
+          "pairWith": "Variant"
+        }
+      }
+    },
+    {
+      "name": "direction",
+      "bindings": {
+        "figma": {
+          "pairWith": "Direction"
+        }
+      }
+    },
+    {
+      "name": "iconTrue",
+      "bindings": {
+        "figma": {
+          "pairWith": "IconTrue"
+        }
+      }
+    },
+    {
+      "name": "iconName",
+      "bindings": {
+        "figma": {
+          "pairWith": "Icon"
+        }
+      }
+    },
+    {
+      "name": "showButton",
+      "bindings": {
+        "figma": {
+          "pairWith": "Button"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "image",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "buttonLabel",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "secondaryButtonLabel",
+      "bindings": {
+        "figma": {
+          "omit": true
         }
       }
     },
