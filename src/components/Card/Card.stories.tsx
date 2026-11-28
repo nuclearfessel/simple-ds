@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Card, CARD_ICON_NAMES, DEFAULT_CARD_ICON } from './Card'
 
+/**
+ * Controls must be explicit: Card spreads HTMLAttributes, so autodocs otherwise
+ * floods the panel and `iconTrue` / `iconName` never show as usable Figma controls.
+ */
 const meta = {
   title: 'Components/Card',
   component: Card,
@@ -9,35 +13,73 @@ const meta = {
     docs: {
       description: {
         component:
-          'Card — Figma `2142:11380`. Axes: Asset Type × Variant × Direction. `iconTrue` toggles the icon; `iconName` picks from the Icons catalog (INSTANCE_SWAP).',
+          'Card — Figma `2142:11380`. Use **iconTrue** to show/hide the icon and **iconName** to pick from the Icons catalog (same list as Figma INSTANCE_SWAP).',
       },
+    },
+    controls: {
+      include: [
+        'heading',
+        'body',
+        'assetType',
+        'variant',
+        'direction',
+        'iconTrue',
+        'iconName',
+        'showButton',
+        'buttonLabel',
+        'secondaryButtonLabel',
+      ],
     },
   },
   args: {
     heading: 'Title',
     body: 'Body text for whatever you’d like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.',
-    assetType: 'icon',
-    variant: 'stroke',
-    direction: 'horizontal',
+    assetType: 'icon' as const,
+    variant: 'stroke' as const,
+    direction: 'horizontal' as const,
     iconTrue: true,
     iconName: DEFAULT_CARD_ICON,
     showButton: true,
     buttonLabel: 'Button',
+    secondaryButtonLabel: undefined,
   },
   argTypes: {
-    assetType: { control: 'select', options: ['icon', 'image'] },
-    variant: { control: 'select', options: ['stroke', 'default'] },
-    direction: { control: 'select', options: ['horizontal', 'vertical'] },
-    iconTrue: { control: 'boolean', name: 'iconTrue' },
-    iconName: {
-      control: 'select',
-      options: [...CARD_ICON_NAMES],
-      if: { arg: 'iconTrue', truthy: true },
+    heading: { control: 'text' },
+    body: { control: 'text' },
+    assetType: {
+      control: { type: 'select' },
+      options: ['icon', 'image'],
     },
-    showButton: { control: 'boolean' },
-    icon: { control: false },
-    image: { control: false },
-    children: { control: false },
+    variant: {
+      control: { type: 'select' },
+      options: ['stroke', 'default'],
+    },
+    direction: {
+      control: { type: 'select' },
+      options: ['horizontal', 'vertical'],
+    },
+    iconTrue: {
+      name: 'iconTrue',
+      description: 'Figma IconTrue — turn the icon on or off',
+      control: { type: 'boolean' },
+      table: { category: 'Icon' },
+    },
+    iconName: {
+      name: 'iconName',
+      description: 'Figma Icon — Icons catalog (INSTANCE_SWAP)',
+      control: { type: 'select' },
+      options: [...CARD_ICON_NAMES],
+      table: { category: 'Icon' },
+    },
+    showButton: {
+      control: { type: 'boolean' },
+    },
+    buttonLabel: { control: 'text' },
+    secondaryButtonLabel: { control: 'text' },
+    icon: { table: { disable: true }, control: false },
+    image: { table: { disable: true }, control: false },
+    children: { table: { disable: true }, control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof Card>
 
