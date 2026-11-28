@@ -1,0 +1,16 @@
+---
+description: All code changes start on a branch, including plan implementation
+alwaysApply: true
+---
+
+# Work on a branch
+
+Every change starts on a branch. This includes plan implementation, bug fixes, docs, token exports, and small edits. Planning mode does not waive it.
+
+Before the first edit in a task:
+
+1. Check the current branch with `git branch --show-current`.
+2. If it is `main` or `master`, create a branch and switch to it before editing. Use a short name for the change, such as `feat/export-tokens`. When the user says **New!**, use `updates-fixes` instead, as described in the New! and Go! rule.
+3. Leave `master` for merging a finished branch. Do not commit the work directly on `master`.
+
+If the working tree already has unrelated uncommitted files, leave those files unstaged. Do not move or rewrite existing commits on `master` unless the user asks.
