@@ -25,21 +25,22 @@ Do not substitute a partial subset unless the user named a specific `check:*` sc
 
 ### B. Figma Console MCP (deterministic flows)
 
-Then run the local Figma companion and the **deterministic** Figma Console MCP checks (Desktop Bridge / Components file must be available):
+Then run the local Figma companion and the **deterministic** Figma Console MCP checks (Desktop Bridge must be available; Foundations + Components files open when possible):
 
 1. Run `npm run check:figma` to print the contract node checklist.
 2. Run `npm run check:figma-rest` when `FIGMA_ACCESS_TOKEN` is available (skip with a one-line note if unset).
 3. Via Figma Console MCP, execute the baked-in deterministic checks — at minimum:
    - `figma_lint_design` on Forms (`370:5433`) with rules `["wcag","design-system"]`
-   - `figma_lint_design` on each contract component `nodeId` from `src/contracts/` (same rules), or a clear batch if the tool allows
-   - `figma_audit_design_system_report` on the open Components file (deterministic DS health report)
-   - `figma_audit_adherence` on Forms (`370:5433`) when the tool is available
+   - `figma_lint_design` on each contract component `nodeId` from `src/contracts/` (same rules)
+   - `figma_audit_design_system_report` on **Simple DS — Foundations** (`tb6xrgqtemqZobLxnZw1Dd`) for token architecture (not Components — Components consumes the Foundations library and will false-fail “no variables”)
+   - `figma_audit_adherence` on a **composed instance frame** when available; do **not** fail the gate solely because Forms page defines pattern components (`Form Register`, etc.) — those are library definitions, not off-system one-offs. Still report hardcoded fills/strokes on the page.
 4. Enable any required toolsets first (`figma_enable_toolsets`) if those tools are not loaded.
-5. If the Desktop Bridge / Components file is not connected, say so, finish section A, and list which Figma steps were skipped — do not pretend they passed.
+5. If the Desktop Bridge / files are not connected, say so, finish section A, and list which Figma steps were skipped — do not pretend they passed.
 
 ### Reporting
 
 - If anything fails, report **which lane or MCP tool** failed and the first actionable error. Fix only if the user asked you to fix (or the same message clearly includes a fix request).
+- Treat **critical** WCAG / design-system lint findings on contract components as gate failures. Warnings (e.g. disabled-tooltip annotations) should be reported but do not block unless the user asked for zero warnings.
 - If everything in scope passed, confirm briefly: offline `npm run check` + Figma Console MCP gates.
 
 ## Matching
