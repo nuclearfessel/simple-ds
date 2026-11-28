@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/RadioField',
   component: RadioField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Radio field from Figma `9762:1412`. Group options with a shared `name`; selection is the field value in product code.',
+      },
+    },
+  },
   args: {
     label: 'Label',
     description: 'Description',
@@ -22,7 +30,7 @@ export const Group: Story = {
   render: function Render(args) {
     const [value, setValue] = useState('a')
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="sds-stack">
         <RadioField
           {...args}
           label="Option A"

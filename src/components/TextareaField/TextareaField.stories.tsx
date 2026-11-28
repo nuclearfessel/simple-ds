@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/TextareaField',
   component: TextareaField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Multi-line field from Figma `9762:3088`. Shares label / description / error patterns with InputField.',
+      },
+    },
+  },
   args: {
     label: 'Label',
     showLabel: true,

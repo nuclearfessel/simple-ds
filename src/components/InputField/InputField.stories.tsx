@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/InputField',
   component: InputField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Text input field from Figma `2136:2263`. Optional label, description, and error. Default / Error / Disabled map to field chrome tokens.',
+      },
+    },
+  },
   args: {
     label: 'Label',
     showLabel: true,

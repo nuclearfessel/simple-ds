@@ -12,15 +12,30 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    docs: {
+      toc: true,
+    },
     options: {
       storySort: {
         order: [
           'Introduction',
+          'Foundations',
+          [
+            'Overview',
+            'Color primitives',
+            'Semantic color',
+            'Spacing',
+            'Radius',
+            'Typography',
+            'Stroke & icon',
+          ],
           'Components',
           [
+            'Overview',
             'Button',
             'IconButton',
             'ButtonDanger',
+            'ButtonGroup',
             'InputField',
             'TextareaField',
             'SelectField',
@@ -28,7 +43,12 @@ const preview: Preview = {
             'RadioField',
             'SwitchField',
             'Tag',
+            'TextLink',
           ],
+          'Forms',
+          ['Overview', 'Register', 'Log In', 'Newsletter', 'Contact', 'Shipping', 'Forgot Password'],
+          'Sections',
+          ['Overview', 'Heroes', 'Pages', 'Card grids', 'Panels', 'Chrome'],
         ],
       },
     },

@@ -1,0 +1,35 @@
+/**
+ * Shared foundation-backed primitives for components, forms, sections, and docs.
+ * Prefer tokens from src/styles/generated/tokens.css — do not invent raw values here
+ * unless derived (calc) from those tokens.
+ */
+
+.sds-font-sans {
+  font-family: var(--family-sans), system-ui, sans-serif;
+}
+
+.sds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.sds-stack--200 {
+  gap: var(--space-200);
+}
+
+.sds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.sds-row--200 {
+  gap: var(--space-200);
+}
+
+.sds-demo-frame {
+  width: calc(var(--space-4000) * 2); /* 320 — Forms page width */
+  max-width: 100%;
+}

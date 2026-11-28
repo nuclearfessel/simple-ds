@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/SelectField',
   component: SelectField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Select field from Figma `2136:2336`. Native `<select>` with SDS field chrome and chevron affordance.',
+      },
+    },
+  },
   args: {
     label: 'Label',
     showLabel: true,

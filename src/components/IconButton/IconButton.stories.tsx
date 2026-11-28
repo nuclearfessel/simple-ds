@@ -7,6 +7,14 @@ const meta = {
   title: 'Components/IconButton',
   component: IconButton,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Icon-only button from Figma `11:11508`. Same variants/sizes as Button. Always pass a meaningful `aria-label`.',
+      },
+    },
+  },
   args: {
     'aria-label': 'Add',
     icon: <PlusIcon />,

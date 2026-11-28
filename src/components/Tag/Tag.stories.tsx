@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/Tag',
   component: Tag,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Tag / chip from Figma `56:8830`. Schemes Brand / Neutral / Positive / Danger / Warning × Primary / Secondary. Optional removable control.',
+      },
+    },
+  },
   args: {
     label: 'Tag',
     scheme: 'brand',
@@ -36,7 +44,7 @@ export const NotRemovable: Story = { args: { removable: false } }
 
 export const AllSchemes: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+    <div className="sds-row sds-row--200">
       {(['brand', 'neutral', 'positive', 'danger', 'warning'] as const).map((scheme) => (
         <Tag key={scheme} scheme={scheme} label={scheme} removable />
       ))}

@@ -1,4 +1,4 @@
-.sds-radio-field__box {
+﻿.sds-radio-field__box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -12,8 +12,8 @@
 }
 
 .sds-radio-field__dot {
-  width: 0.625rem;
-  height: 0.625rem;
+  width: calc(var(--space-200) + var(--space-050));
+  height: calc(var(--space-200) + var(--space-050));
   border-radius: var(--radius-full);
   background-color: transparent;
 }
@@ -29,7 +29,7 @@
 
 .sds-radio-field .sds-choice__input:focus-visible + .sds-radio-field__box {
   outline: var(--stroke-focus-ring) solid var(--border-brand-default);
-  outline-offset: 2px;
+  outline-offset: var(--space-050);
 }
 
 .sds-radio-field .sds-choice__input:disabled + .sds-radio-field__box {

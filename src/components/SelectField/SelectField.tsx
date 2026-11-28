@@ -53,16 +53,18 @@ export function SelectField({
           {description}
         </p>
       ) : null}
-      <select
-        id={fieldId}
-        className="sds-field__control sds-select-field__control"
-        disabled={disabled}
-        aria-invalid={showError || undefined}
-        aria-describedby={describedBy || undefined}
-        {...rest}
-      >
-        {children}
-      </select>
+      <div className="sds-select-field__control-wrap">
+        <select
+          id={fieldId}
+          className="sds-field__control sds-select-field__control"
+          disabled={disabled}
+          aria-invalid={showError || undefined}
+          aria-describedby={describedBy || undefined}
+          {...rest}
+        >
+          {children}
+        </select>
+      </div>
       {showError ? (
         <p className="sds-field__error" id={errorId} role="alert">
           {error}
