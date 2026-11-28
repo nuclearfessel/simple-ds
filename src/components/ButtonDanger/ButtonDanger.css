@@ -1,0 +1,88 @@
+.sds-button-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  box-sizing: border-box;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: var(--radius-200);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--sds-button-danger-stroke, transparent);
+  background-color: transparent;
+  background-clip: padding-box;
+  overflow: hidden;
+  transform: translateZ(0);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    color 120ms ease;
+}
+
+.sds-button-danger:focus-visible {
+  outline: var(--stroke-focus-ring) solid var(--border-danger-default);
+  outline-offset: 2px;
+}
+
+.sds-button-danger--medium {
+  min-height: 2.5rem;
+  padding: calc(var(--space-300) + var(--stroke-border));
+}
+
+.sds-button-danger--small {
+  min-height: 2rem;
+  padding: calc(var(--space-200) + var(--stroke-border));
+}
+
+.sds-button-danger__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sds-button-danger__icon {
+  display: inline-flex;
+  width: var(--icon-small);
+  height: var(--icon-small);
+  flex-shrink: 0;
+}
+
+.sds-button-danger__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sds-button-danger--primary {
+  --sds-button-danger-stroke: transparent;
+  background-color: var(--background-danger-default);
+  color: var(--text-danger-on-danger);
+}
+
+.sds-button-danger--primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--background-danger-hover);
+}
+
+.sds-button-danger--subtle {
+  --sds-button-danger-stroke: transparent;
+  background-color: transparent;
+  color: var(--text-danger-default);
+}
+
+.sds-button-danger--subtle:hover:not(:disabled):not([aria-disabled='true']) {
+  --sds-button-danger-stroke: var(--border-danger-default);
+  background-color: var(--background-danger-tertiary);
+}
+
+.sds-button-danger:disabled,
+.sds-button-danger[aria-disabled='true'] {
+  --sds-button-danger-stroke: var(--border-disabled-default);
+  background-color: var(--background-disabled-default);
+  color: var(--text-disabled-on-disabled);
+  cursor: not-allowed;
+}
