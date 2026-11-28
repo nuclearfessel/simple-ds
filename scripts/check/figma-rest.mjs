@@ -16,7 +16,18 @@ if (!token) {
 }
 
 const contracts = loadContracts()
-const ids = [...new Set(contracts.map((c) => c.figma.nodeId))]
+const figmaBacked = contracts.filter((c) => c.figma?.source !== 'code' && c.figma?.nodeId)
+const codeOnly = contracts.filter((c) => c.figma?.source === 'code')
+for (const c of codeOnly) {
+  ok(`${c.name}: code-source (skip REST node check)`)
+}
+
+if (figmaBacked.length === 0) {
+  ok('No Figma-backed contracts to verify')
+  process.exit(0)
+}
+
+const ids = [...new Set(figmaBacked.map((c) => c.figma.nodeId))]
 const idsParam = ids.join(',')
 
 const url = `https://api.figma.com/v1/files/${COMPONENTS_FILE_KEY}/nodes?ids=${encodeURIComponent(idsParam)}`
@@ -34,7 +45,7 @@ if (!res.ok) {
 const data = await res.json()
 let failed = 0
 
-for (const contract of contracts) {
+for (const contract of figmaBacked) {
   const nodeId = contract.figma.nodeId
   const entry = data.nodes?.[nodeId]
   if (!entry || entry.err || !entry.document) {
@@ -50,4 +61,4 @@ if (failed) {
   process.exit(1)
 }
 
-ok(`Verified ${contracts.length} contract nodes in file ${COMPONENTS_FILE_KEY}`)
+ok(`Verified ${figmaBacked.length} Figma-backed contract nodes in file ${COMPONENTS_FILE_KEY}`)

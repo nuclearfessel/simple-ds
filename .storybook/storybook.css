@@ -309,6 +309,28 @@ body {
   margin: 0 0 var(--space-800) !important;
 }
 
+/* Docs ArgTypes selects sit on the light preview canvas. Force light
+   color-scheme so native option menus don’t inherit manager dark text. */
+.sbdocs .docblock-argstable select,
+.sbdocs .docblock-argstable select:hover,
+.sbdocs .docblock-argstable select:focus,
+.sbdocs .docblock-argstable select:active,
+.sbdocs .docblock-argstable textarea,
+.sbdocs .docblock-argstable input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+  color-scheme: light;
+  color: var(--text-default-default, #111111) !important;
+  background-color: var(--background-default-default, #ffffff) !important;
+  -webkit-text-fill-color: var(--text-default-default, #111111);
+}
+
+.sbdocs .docblock-argstable select option,
+.sbdocs .docblock-argstable select optgroup {
+  color-scheme: light;
+  color: var(--text-default-default, #111111) !important;
+  background-color: var(--background-default-default, #ffffff) !important;
+  -webkit-text-fill-color: var(--text-default-default, #111111);
+}
+
 /* ── Doc page composition helpers ────────────────────────────── */
 
 /* Shared hero shell - Introduction and Get started use the same layout */
@@ -535,6 +557,7 @@ body {
 .sbdocs .sds-docs-nav a.sds-docs-card:link,
 .sbdocs .sds-docs-nav a.sds-docs-card:visited,
 .sbdocs .sds-docs-nav a.sds-docs-card:not([class*='sb-']) {
+  box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
@@ -544,31 +567,29 @@ body {
   min-height: 0 !important;
   margin: 0 !important;
   padding: var(--space-400) !important;
-  border: var(--stroke-border) solid var(--border-default-default) !important;
-  border-radius: var(--radius-200) !important;
-  background: var(--background-default-default) !important;
-  box-shadow: 0 var(--space-050) var(--space-100) color-mix(in srgb, var(--gray-1000) 4%, transparent);
-  color: var(--text-default-default) !important;
+  /* Fallbacks keep a visible edge even if semantic theme tokens are unset. */
+  border: var(--stroke-border, 1px) solid var(--border-default-default, var(--gray-400, #b3b3b3)) !important;
+  border-radius: var(--radius-200, 8px) !important;
+  background: var(--background-default-secondary, var(--gray-100, #f5f5f5)) !important;
+  box-shadow: none;
+  color: var(--text-default-default, var(--gray-1000, #111111)) !important;
   text-decoration: none !important;
   text-decoration-color: transparent !important;
   transition:
     border-color 140ms ease,
-    background-color 140ms ease,
-    box-shadow 140ms ease;
+    background-color 140ms ease;
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card:hover,
 .sbdocs .sds-docs-nav a.sds-docs-card:hover {
-  border-color: var(--gray-400) !important;
-  background: var(--background-default-secondary) !important;
-  box-shadow: 0 var(--space-200) var(--space-600) color-mix(in srgb, var(--gray-1000) 8%, transparent);
+  border-color: var(--gray-500, #757575) !important;
+  background: var(--background-default-default, #ffffff) !important;
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card:active,
 .sbdocs .sds-docs-nav a.sds-docs-card:active {
-  background: var(--gray-200) !important;
-  border-color: var(--gray-400) !important;
-  box-shadow: 0 var(--space-050) var(--space-100) color-mix(in srgb, var(--gray-1000) 6%, transparent);
+  background: var(--gray-200, #e6e6e6) !important;
+  border-color: var(--gray-500, #757575) !important;
 }
 
 .sbdocs .sds-docs-nav .sds-docs-card:focus-visible,

@@ -30,28 +30,31 @@ export function RadioField({
         .join(' ')}
       htmlFor={fieldId}
     >
-      <span className="sds-choice__control">
-        <input
-          id={fieldId}
-          type="radio"
-          className="sds-choice__input"
-          disabled={disabled}
-          checked={checked}
-          aria-describedby={showDescription ? descriptionId : undefined}
-          {...rest}
-        />
-        <span className="sds-radio-field__box" aria-hidden="true">
-          <span className="sds-radio-field__dot" />
+      <span className="sds-choice__row">
+        <span className="sds-choice__control">
+          <input
+            id={fieldId}
+            type="radio"
+            className="sds-choice__input"
+            disabled={disabled}
+            checked={checked}
+            aria-describedby={showDescription ? descriptionId : undefined}
+            {...rest}
+          />
+          <span className="sds-radio-field__box" aria-hidden="true">
+            <span className="sds-radio-field__dot" />
+          </span>
         </span>
-      </span>
-      <span className="sds-choice__copy">
         <span className="sds-choice__label">{label}</span>
-        {showDescription ? (
+      </span>
+      {showDescription ? (
+        <span className="sds-choice__row">
+          <span className="sds-choice__spacer" aria-hidden="true" />
           <span className="sds-choice__description" id={descriptionId}>
             {description}
           </span>
-        ) : null}
-      </span>
+        </span>
+      ) : null}
     </label>
   )
 }

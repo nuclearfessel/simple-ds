@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState, type ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { CheckboxField, type CheckboxValue } from './CheckboxField'
@@ -33,17 +33,24 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+function ControlledCheckbox(args: ComponentProps<typeof CheckboxField>) {
+  const [value, setValue] = useState<CheckboxValue>(args.valueType ?? 'checked')
+  // Keep Controls in sync — useState only seeds on mount
+  useEffect(() => {
+    setValue(args.valueType ?? 'checked')
+  }, [args.valueType])
+
+  return (
+    <CheckboxField
+      {...args}
+      valueType={value}
+      onChange={(e) => setValue(e.target.checked ? 'checked' : 'unchecked')}
+    />
+  )
+}
+
 export const Checked: Story = {
-  render: function Render(args) {
-    const [value, setValue] = useState<CheckboxValue>(args.valueType ?? 'checked')
-    return (
-      <CheckboxField
-        {...args}
-        valueType={value}
-        onChange={(e) => setValue(e.target.checked ? 'checked' : 'unchecked')}
-      />
-    )
-  },
+  render: (args) => <ControlledCheckbox {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const box = canvas.getByRole('checkbox', { name: /Label/i })
@@ -59,6 +66,7 @@ export const Unchecked: Story = {
 }
 
 export const Indeterminate: Story = {
+  render: (args) => <ControlledCheckbox {...args} />,
   args: { valueType: 'indeterminate' },
 }
 

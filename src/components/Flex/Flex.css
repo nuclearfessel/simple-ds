@@ -1,0 +1,38 @@
+.sds-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.sds-flex > * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sds-flex--auto > * {
+  flex: 1 1 auto;
+}
+
+.sds-flex--quarter > * {
+  flex: 1 1 25%;
+  max-width: 25%;
+}
+
+.sds-flex--third > * {
+  flex: 1 1 33.33%;
+  max-width: 33.33%;
+}
+
+.sds-flex--half > * {
+  flex: 1 1 50%;
+  max-width: 50%;
+}
+
+@media (max-width: 720px) {
+  .sds-flex > * {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}

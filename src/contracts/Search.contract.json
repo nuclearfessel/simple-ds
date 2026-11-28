@@ -1,0 +1,97 @@
+{
+  "name": "Search",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2236:14989"
+  },
+  "storybook": {
+    "title": "Components/Search"
+  },
+  "props": [
+    {
+      "name": "disabled",
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
+    },
+    {
+      "name": "placeholder",
+      "bindings": {
+        "figma": {
+          "pairWith": "Value"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "defaultValue",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onClear",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "name",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "id",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "type",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "disabled",
+    "focus-visible"
+  ]
+}

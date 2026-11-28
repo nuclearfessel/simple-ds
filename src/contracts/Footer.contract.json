@@ -1,0 +1,38 @@
+{
+  "name": "Footer",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "7717:4142"
+  },
+  "storybook": {
+    "title": "Components/Footer"
+  },
+  "props": [
+    {
+      "name": "brand",
+      "bindings": {
+        "figma": {
+          "pairWith": "Brand"
+        }
+      }
+    },
+    {
+      "name": "columns",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

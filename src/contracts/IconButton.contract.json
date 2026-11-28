@@ -1,6 +1,7 @@
 {
   "name": "IconButton",
   "figma": {
+    "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
     "nodeId": "11:11508"
   },
@@ -10,19 +11,73 @@
   "props": [
     {
       "name": "variant",
-      "values": ["primary", "neutral", "subtle"],
-      "bindings": { "figma": { "pairWith": "Variant" } }
+      "values": [
+        "primary",
+        "neutral",
+        "subtle"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Variant"
+        }
+      }
     },
     {
       "name": "size",
-      "values": ["medium", "small"],
-      "bindings": { "figma": { "pairWith": "Size" } }
+      "values": [
+        "medium",
+        "small"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Size"
+        }
+      }
     },
-    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
-    { "name": "icon", "bindings": { "figma": { "pairWith": "Icon" } } },
-    { "name": "aria-label", "bindings": { "figma": { "omit": true } } },
-    { "name": "className", "bindings": { "figma": { "omit": true } } },
-    { "name": "type", "bindings": { "figma": { "omit": true } } }
+    {
+      "name": "disabled",
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "bindings": {
+        "figma": {
+          "pairWith": "Icon"
+        }
+      }
+    },
+    {
+      "name": "aria-label",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "type",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
   ],
-  "behaviors": ["disabled", "focus-visible", "hover"]
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
 }

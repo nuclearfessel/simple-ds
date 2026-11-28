@@ -1,0 +1,33 @@
+{
+  "name": "Menu",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "9762:720"
+  },
+  "storybook": {
+    "title": "Components/Menu"
+  },
+  "props": [
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible",
+    "hover"
+  ]
+}

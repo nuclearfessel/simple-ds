@@ -1,0 +1,43 @@
+{
+  "name": "Flex",
+  "figma": {
+    "source": "code",
+    "fileKey": "c4gC14LDU788zhrMOZQk35"
+  },
+  "storybook": {
+    "title": "Components/Flex"
+  },
+  "props": [
+    {
+      "name": "grid",
+      "values": [
+        "auto",
+        "quarter",
+        "third",
+        "half"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Grid"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

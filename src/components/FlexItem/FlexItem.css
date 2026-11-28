@@ -1,0 +1,35 @@
+.sds-flex-item {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sds-flex-item--minor {
+  flex: 1 1 25%;
+  max-width: 25%;
+}
+
+.sds-flex-item--major {
+  flex: 2 1 50%;
+  max-width: 66.66%;
+}
+
+.sds-flex-item--half {
+  flex: 1 1 50%;
+  max-width: 50%;
+}
+
+.sds-flex-item--full {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .sds-flex-item,
+  .sds-flex-item--minor,
+  .sds-flex-item--major,
+  .sds-flex-item--half,
+  .sds-flex-item--full {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}

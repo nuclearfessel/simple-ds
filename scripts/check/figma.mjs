@@ -24,7 +24,11 @@ formsPage: 370:5433
 components:`)
 
 for (const c of contracts) {
-  console.log(`  - ${c.name}: ${c.figma.nodeId}  (${c.storybook.title})`)
+  if (c.figma?.source === 'code') {
+    console.log(`  - ${c.name}: code-only  (${c.storybook.title})`)
+  } else {
+    console.log(`  - ${c.name}: ${c.figma.nodeId}  (${c.storybook.title})`)
+  }
 }
 
 console.log(`

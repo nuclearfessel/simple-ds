@@ -1,0 +1,70 @@
+{
+  "name": "Tooltip",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "315:32700"
+  },
+  "storybook": {
+    "title": "Components/Tooltip"
+  },
+  "props": [
+    {
+      "name": "placement",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Placement"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "bindings": {
+        "figma": {
+          "pairWith": "Title"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "bindings": {
+        "figma": {
+          "pairWith": "Body"
+        }
+      }
+    },
+    {
+      "name": "hasBody",
+      "bindings": {
+        "figma": {
+          "pairWith": "Has Body"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "hover"
+  ]
+}

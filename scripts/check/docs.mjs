@@ -57,18 +57,33 @@ function main() {
   )
 
   for (const contract of contracts) {
-    const nodeId = contract.figma.nodeId
-    if (!overviewIds.has(nodeId)) {
-      fail(`Components Overview missing Figma id ${nodeId} for ${contract.name}`)
-      failed++
-    }
-
+    const source = contract.figma?.source ?? 'figma'
+    const nodeId = contract.figma?.nodeId
     const story = findStoryFile(contract.storybook.title)
     if (!story) {
       fail(`${contract.name}: no story file for ${contract.storybook.title}`)
       failed++
       continue
     }
+
+    if (source === 'code') {
+      const mentionsCode =
+        /code-only|Composition guide|\bcode\b/i.test(story.src) ||
+        overview.includes(`[${contract.name}]`)
+      if (!mentionsCode) {
+        fail(
+          `${contract.name}: code-only contract missing Composition/code mention (${path.relative(ROOT, story.file)})`,
+        )
+        failed++
+      }
+      continue
+    }
+
+    if (!nodeId || !overviewIds.has(nodeId)) {
+      fail(`Components Overview missing Figma id ${nodeId} for ${contract.name}`)
+      failed++
+    }
+
     if (!story.src.includes(nodeId) && !story.src.includes(nodeId.replace(':', '-'))) {
       fail(
         `${contract.name}: story description missing Figma nodeId ${nodeId} (${path.relative(ROOT, story.file)})`,

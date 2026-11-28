@@ -1,0 +1,109 @@
+{
+  "name": "Notification",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "124:8256"
+  },
+  "storybook": {
+    "title": "Components/Notification"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "values": [
+        "message",
+        "alert"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Variant"
+        }
+      }
+    },
+    {
+      "name": "dismissible",
+      "bindings": {
+        "figma": {
+          "pairWith": "Dismissible"
+        }
+      }
+    },
+    {
+      "name": "hasIcon",
+      "bindings": {
+        "figma": {
+          "pairWith": "Has Icon"
+        }
+      }
+    },
+    {
+      "name": "hasButton",
+      "bindings": {
+        "figma": {
+          "pairWith": "Has Button"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "bindings": {
+        "figma": {
+          "pairWith": "Title"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "bindings": {
+        "figma": {
+          "pairWith": "Body"
+        }
+      }
+    },
+    {
+      "name": "buttonLabel",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onDismiss",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onButtonClick",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible",
+    "hover"
+  ]
+}

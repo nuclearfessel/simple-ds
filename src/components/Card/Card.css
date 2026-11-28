@@ -1,0 +1,36 @@
+.sds-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-600);
+  border-radius: var(--radius-200);
+  background: var(--background-default-secondary);
+  color: var(--text-default-default);
+  font-family: var(--family-sans), system-ui, sans-serif;
+}
+
+.sds-card__heading {
+  margin: 0;
+  font-size: var(--scale-04);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-normal);
+}
+
+.sds-card__body {
+  margin: 0;
+  color: var(--text-default-secondary);
+  font-size: var(--scale-02);
+  line-height: var(--line-height-relaxed);
+}
+
+.sds-card__slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300);
+  width: 100%;
+}

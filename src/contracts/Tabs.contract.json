@@ -1,0 +1,72 @@
+{
+  "name": "Tabs",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "3729:13362"
+  },
+  "storybook": {
+    "title": "Components/Tabs"
+  },
+  "props": [
+    {
+      "name": "label",
+      "bindings": {
+        "figma": {
+          "pairWith": "Label"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "selectedIndex",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "defaultSelectedIndex",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onSelectedIndexChange",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible"
+  ]
+}

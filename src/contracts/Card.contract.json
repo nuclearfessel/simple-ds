@@ -1,0 +1,45 @@
+{
+  "name": "Card",
+  "figma": {
+    "source": "code",
+    "fileKey": "c4gC14LDU788zhrMOZQk35"
+  },
+  "storybook": {
+    "title": "Components/Card"
+  },
+  "props": [
+    {
+      "name": "heading",
+      "bindings": {
+        "figma": {
+          "pairWith": "Heading"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "bindings": {
+        "figma": {
+          "pairWith": "Body"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

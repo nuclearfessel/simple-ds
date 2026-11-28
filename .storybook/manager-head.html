@@ -7,6 +7,24 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <title>Simple DS</title>
 <style>
+  /* Light Storybook chrome — keep native controls on a single color-scheme. */
+  html,
+  body {
+    color-scheme: light;
+  }
+
+  select,
+  select:hover,
+  select:focus,
+  select:focus-visible,
+  select:active,
+  select option,
+  select optgroup,
+  textarea,
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']) {
+    color-scheme: light;
+  }
+
   .sidebar-header {
     padding-top: 12px !important;
     padding-bottom: 8px !important;
@@ -23,7 +41,6 @@
     margin: 2px 0 2px 4px;
   }
 
-  /* Soften the default Storybook chrome against the brand charcoal */
   [data-item-id] svg[data-chromatic='ignore'] {
     opacity: 0.85;
   }

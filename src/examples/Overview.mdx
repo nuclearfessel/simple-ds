@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Examples/Overview" />
+
+# Examples
+
+Full-page compositions from the Figma **Examples** page in Simple DS - Components. Each example has Desktop and Mobile variants in Figma; Storybook stories compose shipped components, Forms, and Sections the same way.
+
+## Intent
+
+Examples are not new primitives. They validate contracts and composition rules from the [Composition](?path=/docs/guidelines-composition--docs) guide: Flex grids, parent-owned spacing, and semantic tokens.
+
+## Catalog (Figma)
+
+| Example | Notes |
+| --- | --- |
+| Home Page | Marketing home |
+| About | Long-form about |
+| Contact Us | Contact + form |
+| Pricing | Pricing bands |
+| Waitlist | Capture |
+| Landing Page | Campaign landing |
+| Article | Editorial |
+| Shop | Product listing |
+| Product Detail Page | PDP |
+| Portfolio | Case studies |
+| Slot | Composition placeholder |
+
+Build stories incrementally as compositions stabilize. Prefer reusing Header, Footer, Card, Button, and section patterns over one-off markup.

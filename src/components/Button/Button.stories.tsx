@@ -32,6 +32,7 @@ const meta = {
     variant: 'primary',
     size: 'medium',
     disabled: false,
+    type: 'button',
     onClick: fn(),
   },
   argTypes: {
@@ -42,6 +43,10 @@ const meta = {
     size: {
       control: 'select',
       options: ['medium', 'small'],
+    },
+    type: {
+      control: 'select',
+      options: ['button', 'submit', 'reset'],
     },
     iconStart: { control: false },
     iconEnd: { control: false },
