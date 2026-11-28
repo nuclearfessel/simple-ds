@@ -3,14 +3,14 @@ import { ColorGrid, DocsSection, DocsShell } from './TokenGallery'
 import { paletteToSwatches, primitivePalettes } from './tokenData'
 
 const meta = {
-  title: 'Foundations/Color primitives',
+  title: 'Foundations/Color/Primitives',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
     docs: {
       description: {
         component:
-          'Raw palette ramps (brand, gray, slate, feedback hues). Use them to define semantic tokens - prefer Semantic color in product UI.',
+          'Raw palette ramps (brand, gray, slate, feedback hues). Use them to define semantic tokens - prefer Color / Semantic in product UI.',
       },
     },
   },
