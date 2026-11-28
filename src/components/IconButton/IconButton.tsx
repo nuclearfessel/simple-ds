@@ -1,13 +1,27 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import {
+  CatalogIcon,
+  DEFAULT_BUTTON_ICON_START,
+  resolveIconName,
+  type IconName,
+} from '../icons/CatalogIcon'
 import './IconButton.css'
 
 export type IconButtonVariant = 'primary' | 'neutral' | 'subtle'
 export type IconButtonSize = 'medium' | 'small'
+export type { IconName as IconButtonIconName }
+export {
+  ICON_NAMES as ICON_BUTTON_ICON_NAMES,
+  DEFAULT_BUTTON_ICON_START as DEFAULT_ICON_BUTTON_ICON,
+} from '../icons/CatalogIcon'
 
 export type IconButtonProps = {
   /** Accessible name - required because there is no visible label */
   'aria-label': string
-  icon: ReactNode
+  /** Figma `Icon` INSTANCE_SWAP — Icons catalog */
+  iconName?: IconName
+  /** Escape hatch; overrides `iconName` when provided */
+  icon?: ReactNode
   variant?: IconButtonVariant
   size?: IconButtonSize
   disabled?: boolean
@@ -16,6 +30,7 @@ export type IconButtonProps = {
 /** Icon Button - Figma `11:11508` (Primary|Neutral|Subtle × Medium|Small) */
 export function IconButton({
   icon,
+  iconName = DEFAULT_BUTTON_ICON_START,
   variant = 'primary',
   size = 'medium',
   disabled = false,
@@ -32,6 +47,11 @@ export function IconButton({
     .filter(Boolean)
     .join(' ')
 
+  const glyph =
+    icon ?? (
+      <CatalogIcon name={resolveIconName(iconName, DEFAULT_BUTTON_ICON_START)} size={16} />
+    )
+
   return (
     <button
       type={type}
@@ -40,7 +60,7 @@ export function IconButton({
       aria-disabled={disabled || undefined}
       {...rest}
     >
-      <span className="sds-icon-button__icon">{icon}</span>
+      <span className="sds-icon-button__icon">{glyph}</span>
     </button>
   )
 }

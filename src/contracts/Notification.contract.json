@@ -38,6 +38,22 @@
       }
     },
     {
+      "name": "iconName",
+      "bindings": {
+        "figma": {
+          "pairWith": "Icon"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
       "name": "hasButton",
       "bindings": {
         "figma": {

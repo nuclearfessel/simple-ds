@@ -10,8 +10,20 @@ const meta = {
     docs: {
       description: {
         component:
-          'Choose one option from a short list. Native `<select>` with SDS field chrome. Figma `2136:2336`.',
+          'Choose one option from a short list. Native `<select>` with SDS field chrome. Figma `Open` is browser-native (no prop). Figma `2136:2336`.',
       },
+    },
+    controls: {
+      include: [
+        'label',
+        'showLabel',
+        'description',
+        'showDescription',
+        'error',
+        'showError',
+        'defaultValue',
+        'disabled',
+      ],
     },
   },
   args: {
@@ -33,7 +45,16 @@ const meta = {
     ),
   },
   argTypes: {
+    label: { control: { type: 'text' } },
+    showLabel: { control: { type: 'boolean' }, description: 'Figma Has Label' },
+    description: { control: { type: 'text' } },
+    showDescription: { control: { type: 'boolean' }, description: 'Figma Has Description' },
+    error: { control: { type: 'text' } },
+    showError: { control: { type: 'boolean' }, description: 'Figma Has Error' },
+    defaultValue: { control: { type: 'text' }, description: 'Figma Value' },
+    disabled: { control: { type: 'boolean' } },
     children: { control: false },
+    onChange: { control: false },
   },
 } satisfies Meta<typeof SelectField>
 

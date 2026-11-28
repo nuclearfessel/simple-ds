@@ -11,56 +11,44 @@
   "props": [
     {
       "name": "label",
-      "bindings": {
-        "figma": {
-          "pairWith": "Label"
-        }
-      }
+      "bindings": { "figma": { "pairWith": "Label" } }
     },
     {
       "name": "description",
-      "bindings": {
-        "figma": {
-          "pairWith": "Description"
-        }
-      }
+      "bindings": { "figma": { "pairWith": "Description" } }
+    },
+    {
+      "name": "hasDescription",
+      "bindings": { "figma": { "pairWith": "Has Description" } }
     },
     {
       "name": "shortcut",
-      "bindings": {
-        "figma": {
-          "pairWith": "Shortcut"
-        }
-      }
+      "bindings": { "figma": { "omit": true } }
+    },
+    {
+      "name": "hasShortcut",
+      "bindings": { "figma": { "pairWith": "Has Shortcut" } }
+    },
+    {
+      "name": "hasIcon",
+      "bindings": { "figma": { "pairWith": "Has Icon" } }
+    },
+    {
+      "name": "iconName",
+      "bindings": { "figma": { "pairWith": "Icon" } }
     },
     {
       "name": "icon",
-      "bindings": {
-        "figma": {
-          "pairWith": "Has Icon"
-        }
-      }
+      "bindings": { "figma": { "omit": true } }
     },
     {
       "name": "disabled",
-      "bindings": {
-        "figma": {
-          "pairWith": "State"
-        }
-      }
+      "bindings": { "figma": { "pairWith": "State" } }
     },
     {
       "name": "className",
-      "bindings": {
-        "figma": {
-          "omit": true
-        }
-      }
+      "bindings": { "figma": { "omit": true } }
     }
   ],
-  "behaviors": [
-    "disabled",
-    "focus-visible",
-    "hover"
-  ]
+  "behaviors": ["disabled", "focus-visible", "hover"]
 }

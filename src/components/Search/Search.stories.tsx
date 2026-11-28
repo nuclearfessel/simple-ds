@@ -10,18 +10,29 @@ const meta = {
     docs: {
       description: {
         component:
-          'Pill-shaped search field with trailing search icon or clear control. Figma `2236:14989`.',
+          'Pill-shaped search field. **defaultValue** maps to Figma Value; empty + placeholder maps to Value Type=Placeholder. Figma `2236:14989`.',
       },
     },
     layout: 'padded',
+    controls: {
+      include: ['defaultValue', 'placeholder', 'disabled'],
+    },
   },
   args: {
     placeholder: 'Search',
+    defaultValue: '',
     disabled: false,
   },
   argTypes: {
-    // Hardcoded to type="search" in the component.
+    defaultValue: {
+      name: 'defaultValue',
+      description: 'Figma Value (empty = Placeholder type)',
+      control: { type: 'text' },
+    },
+    placeholder: { control: { type: 'text' } },
+    disabled: { control: { type: 'boolean' } },
     type: { control: false },
+    className: { table: { disable: true }, control: false },
   },
   decorators: [
     (Story) => (

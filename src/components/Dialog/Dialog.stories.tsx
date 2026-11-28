@@ -108,23 +108,38 @@ const meta = {
       },
     },
     layout: 'padded',
+    controls: {
+      include: ['open', 'type', 'title', 'children', 'dismissible'],
+    },
   },
   args: {
     open: false,
-    type: 'card',
+    type: 'card' as const,
     title: 'Text Heading',
     dismissible: true,
     children: 'Body text',
   },
   argTypes: {
     type: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['card', 'bottomSheet'],
       labels: { card: 'Card (dialog)', bottomSheet: 'Bottom sheet (mobile)' },
     },
-    children: { control: 'text' },
+    title: {
+      name: 'title',
+      description: 'Figma Heading',
+      control: { type: 'text' },
+    },
+    children: {
+      name: 'children',
+      description: 'Figma Body',
+      control: { type: 'text' },
+    },
+    dismissible: { control: { type: 'boolean' } },
+    open: { control: { type: 'boolean' } },
     onClose: { control: false },
     contained: { control: false },
+    className: { table: { disable: true }, control: false },
   },
 } satisfies Meta<typeof Dialog>
 

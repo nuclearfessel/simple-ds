@@ -1,30 +1,36 @@
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 import { Button } from '../Button'
 import { ButtonDanger } from '../ButtonDanger'
+import {
+  CatalogIcon,
+  DEFAULT_CARD_ICON,
+  resolveIconName,
+  type IconName,
+} from '../icons/CatalogIcon'
 import './Notification.css'
 
 export type NotificationVariant = 'message' | 'alert'
+export type { IconName as NotificationIconName }
+export {
+  ICON_NAMES as NOTIFICATION_ICON_NAMES,
+  DEFAULT_CARD_ICON as DEFAULT_NOTIFICATION_ICON,
+} from '../icons/CatalogIcon'
 
 export type NotificationProps = {
   variant?: NotificationVariant
   dismissible?: boolean
   hasIcon?: boolean
   hasButton?: boolean
+  /** Figma `Icon` INSTANCE_SWAP */
+  iconName?: IconName
+  /** Escape hatch; overrides `iconName` when provided */
+  icon?: ReactNode
   title?: string
   body?: string
   buttonLabel?: string
   onDismiss?: () => void
   onButtonClick?: () => void
 } & Omit<HTMLAttributes<HTMLDivElement>, 'children'>
-
-function InfoIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10 9v5M10 7h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 function CloseIcon() {
   return (
@@ -45,6 +51,8 @@ export function Notification({
   dismissible = true,
   hasIcon = true,
   hasButton = true,
+  iconName = DEFAULT_CARD_ICON,
+  icon,
   title = 'Title',
   body = 'Body text.',
   buttonLabel = 'Button',
@@ -62,12 +70,18 @@ export function Notification({
     .filter(Boolean)
     .join(' ')
 
+  const glyph =
+    icon ??
+    (hasIcon ? (
+      <CatalogIcon name={resolveIconName(iconName, DEFAULT_CARD_ICON)} size={20} />
+    ) : null)
+
   return (
     <div className={classes} role={variant === 'alert' ? 'alert' : 'status'} {...rest}>
       <div className="sds-notification__main">
-        {hasIcon ? (
+        {glyph ? (
           <span className="sds-notification__icon" aria-hidden="true">
-            <InfoIcon />
+            {glyph}
           </span>
         ) : null}
         <div className="sds-notification__stack">
