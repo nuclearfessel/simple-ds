@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Switch / toggle from Figma `9762:1902`. Renders a checkbox with `role="switch"` plus optional label and description.',
+          'Immediate on/off settings. Prefer over Checkbox when the change applies right away. Figma `9762:1902`.',
       },
     },
   },

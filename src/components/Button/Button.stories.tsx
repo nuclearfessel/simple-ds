@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Primary actions mapped from Figma Button `4185:3778`. Variants Primary / Neutral / Subtle; sizes Medium / Small. Hover and disabled are CSS states. Uses Foundations semantic color, space, radius, and stroke tokens.',
+          'Primary product actions. Use Primary for the main next step, Neutral for secondary, Subtle for low-emphasis. Sizes Medium / Small. Figma `4185:3778`.',
       },
     },
   },

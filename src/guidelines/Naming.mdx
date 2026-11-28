@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Guidelines/Naming" />
+
+# Naming
+
+## Principle
+
+Names in Figma and names in code should point at the same thing. If a designer says “Semantic color / Text / Brand” and a developer says `--text-brand-default`, they are talking about one token. Prefer the form that already exists in code when you mint something new.
+
+## Tokens
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| CSS variables | Lowercase, words joined with dashes. No component prefix on shared Foundations tokens. | `--space-300`, `--radius-200`, `--background-brand-default` |
+| Semantic color | Role first (`background`, `text`, `border`), then intent, then state. | `--text-default-default`, `--border-danger-secondary` |
+| Primitives | Palette name + step. Use these to *define* semantics, not in product UI. | `--sds-color-blue-500`, gray / brand scales |
+| Space & radius | Shared numeric scale from Foundations. | `--space-100` … `--space-1600`, `--radius-100` … |
+| Type | Family / scale / weight tokens, not hard-coded font stacks in components. | `--family-sans`, `--scale-03`, `--weight-semibold` |
+
+## Components
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| Component names | PascalCase, matching the React export. | `Button`, `InputField`, `ButtonDanger` |
+| Variants | Props and variant values — not a new component per style. | `variant="primary"`, `size="small"` |
+| Field components | `*Field` when the control includes label / description / error chrome. | `SelectField`, `CheckboxField` |
+| Pattern libraries | Group by product job: Forms and Sections, not by Figma page alone. | `Forms/Register`, `Sections/Heroes` |
+
+## Stories and docs
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| Story titles | `Section/Name` so the sidebar roots stay clear. | `Foundations/Spacing`, `Components/Tag` |
+| Overview docs | One Overview per root, listed first. | `Forms/Overview`, `Sections/Overview` |
+| Story names | Sentence case, human labels. | `Log In`, `Forgot Password`, `Hero Actions` |
+
+## Keeping Figma and code aligned
+
+Regenerate Foundations from the Figma library into `src/styles/generated/`. Do not rename generated token files by hand. When a component ships, its Storybook title and export name should match the Figma component name unless the code name is already established (then update Figma to match).

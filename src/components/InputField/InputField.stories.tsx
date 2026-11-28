@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Text input field from Figma `2136:2263`. Optional label, description, and error. Default / Error / Disabled map to field chrome tokens.',
+          'Single-line text with label, description, and error chrome. Use for email, name, and short values. Figma `2136:2263`.',
       },
     },
   },

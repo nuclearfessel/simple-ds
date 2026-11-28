@@ -8,7 +8,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'Text Link from Figma `2087:8483`. Used in form patterns such as Log In.',
+        component:
+          'Inline text actions and quiet navigation (e.g. “Forgot password?”). Prefer sentence-case destinations over “click here”. Figma `2087:8483`.',
       },
     },
   },

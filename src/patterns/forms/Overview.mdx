@@ -4,19 +4,25 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Forms
 
-Composed form patterns from the **Forms** page in Simple DS — Components.
+Composed form patterns from the **Forms** page in Simple DS — Components. Each pattern assembles field-level components (Input, Select, Textarea, Checkbox, Button Group, Text Link) into a layout you can drop into a product flow.
 
-These assemble field-level components (Input, Select, Textarea, Checkbox, Button Group, Text Link) into product-ready layouts.
+Use these when you need a known job done (register, sign in, contact). Build new flows from the same fields when nothing here fits — keep [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs) and [Writing style](?path=/docs/guidelines-writing-style--docs) in mind.
 
 ## Patterns
 
-| Pattern | Figma | Composition |
+| Pattern | Job | Composition |
 | --- | --- | --- |
-| [Register](?path=/docs/forms-register--docs) | `197:19742` | Email, Password, Checkbox, Button Group |
-| [Log In](?path=/docs/forms-log-in--docs) | `197:19740` | Email, Password, Button Group, Text Link |
-| [Newsletter](?path=/docs/forms-newsletter--docs) | `197:19743` | Inline email + Submit |
-| [Contact](?path=/docs/forms-contact--docs) | `197:19741` | Name, Surname, Email, Message, Button Group |
-| [Shipping](?path=/docs/forms-shipping--docs) | `197:23153` | Legend, Name, Location, Note, Terms, actions |
-| [Forgot Password](?path=/docs/forms-forgot-password--docs) | `197:19744` | Email + Button Group |
+| [Register](?path=/story/forms-register--register) | Create an account | Email, Password, terms Checkbox, Button Group |
+| [Log In](?path=/story/forms-log-in--log-in) | Authenticate | Email, Password, Button Group, Text Link |
+| [Newsletter](?path=/story/forms-newsletter--newsletter) | Capture an email inline | Email + Submit |
+| [Contact](?path=/story/forms-contact--contact) | Send a message | Name, Surname, Email, Message, Button Group |
+| [Shipping](?path=/story/forms-shipping--shipping) | Collect delivery details | Legend, Name, Location, Note, Terms, actions |
+| [Forgot Password](?path=/story/forms-forgot-password--forgot-password) | Start a reset | Email + Button Group |
+
+## Working with the stories
+
+- Submit to exercise validation; use Controls to change labels and seed values.
+- Prefer editing labels through Controls rather than forking the pattern for copy tweaks.
+- Figma node ids for each pattern are listed on the story Docs when you need to compare with design.
 
 `Form (Slot)` from Figma is a composition placeholder and is not published as a coded pattern.

@@ -9,7 +9,8 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'Border and focus stroke widths, plus icon box sizes used by buttons and fields.',
+        component:
+          'Border and focus stroke widths, plus icon box sizes for buttons and fields. Keep hairlines and icons on these tokens.',
       },
     },
   },

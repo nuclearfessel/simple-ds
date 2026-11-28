@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Icon-only button from Figma `11:11508`. Same variants/sizes as Button. Always pass a meaningful `aria-label`.',
+          'Icon-only actions when a text label would clutter the layout. Same variants/sizes as Button; always pass `aria-label`. Figma `11:11508`.',
       },
     },
   },

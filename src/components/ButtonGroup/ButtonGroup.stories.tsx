@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Button Group from Figma `2072:9432`. Align Justify / Start / End / Center / Stack.',
+          'Aligns related actions in forms and dialogs (Justify / Start / End / Center / Stack). Prefer this over ad-hoc button margins. Figma `2072:9432`.',
       },
     },
   },

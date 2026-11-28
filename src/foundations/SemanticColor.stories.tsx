@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Theme-aware semantic colors. Values switch with data-theme="sds-light|sds-dark" (Storybook toolbar).',
+          'Background, text, and border roles for product UI. Values switch with data-theme="sds-light|sds-dark" (toolbar). Prefer these over primitives in components.',
       },
     },
   },

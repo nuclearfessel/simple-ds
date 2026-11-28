@@ -9,7 +9,8 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'Type families, modular scale, and numeric weights from Foundations.',
+        component:
+          'Families, modular scale, and weights. Compose type from these tokens instead of hard-coded font stacks or pixel sizes.',
       },
     },
   },

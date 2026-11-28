@@ -19,6 +19,8 @@ const preview: Preview = {
       storySort: {
         order: [
           'Introduction',
+          'Guidelines',
+          ['Naming', 'Spacing and rhythm', 'Writing style'],
           'Foundations',
           [
             'Overview',
@@ -46,7 +48,15 @@ const preview: Preview = {
             'TextLink',
           ],
           'Forms',
-          ['Overview', 'Register', 'Log In', 'Newsletter', 'Contact', 'Shipping', 'Forgot Password'],
+          [
+            'Overview',
+            'Register',
+            'Log In',
+            'Newsletter',
+            'Contact',
+            'Shipping',
+            'Forgot Password',
+          ],
           'Sections',
           ['Overview', 'Heroes', 'Pages', 'Card grids', 'Panels', 'Chrome'],
         ],

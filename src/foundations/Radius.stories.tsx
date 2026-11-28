@@ -9,7 +9,8 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'Corner radius tokens. Buttons, fields, and tags use radius-200 by default.',
+        component:
+          'Corner radius scale. Controls (buttons, fields, tags) typically use radius-200; larger surfaces step up the scale.',
       },
     },
   },

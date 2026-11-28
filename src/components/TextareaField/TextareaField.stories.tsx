@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Multi-line field from Figma `9762:3088`. Shares label / description / error patterns with InputField.',
+          'Multi-line text with the same label / description / error patterns as InputField. Use for messages and notes. Figma `9762:3088`.',
       },
     },
   },

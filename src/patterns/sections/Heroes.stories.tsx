@@ -14,20 +14,64 @@ const meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: 'Hero section patterns from the Figma Sections → Hero Sections group.',
+        component:
+          'Opening page bands (basic, actions, newsletter, form, image). Use Controls for copy and CTAs; keep defaults sentence case.',
       },
     },
   },
 } satisfies Meta
 
 export default meta
-type Story = StoryObj
 
-export const HeroBasicStory: Story = { name: 'Hero Basic', render: () => <HeroBasic /> }
-export const HeroActionsStory: Story = { name: 'Hero Actions', render: () => <HeroActions /> }
-export const HeroNewsletterStory: Story = {
-  name: 'Hero Newsletter',
-  render: () => <HeroNewsletter />,
+export const Basic: StoryObj<typeof HeroBasic> = {
+  name: 'Hero Basic',
+  render: (args) => <HeroBasic {...args} />,
+  args: {
+    title: 'Title',
+    subtitle: 'Subtitle',
+  },
 }
-export const HeroFormStory: Story = { name: 'Hero Form', render: () => <HeroForm /> }
-export const HeroImageStory: Story = { name: 'Hero Image', render: () => <HeroImage /> }
+
+export const Actions: StoryObj<typeof HeroActions> = {
+  name: 'Hero Actions',
+  render: (args) => <HeroActions {...args} />,
+  args: {
+    title: 'Title',
+    subtitle: 'Subtitle',
+    primaryLabel: 'Button',
+    secondaryLabel: 'Button',
+  },
+}
+
+export const Newsletter: StoryObj<typeof HeroNewsletter> = {
+  name: 'Hero Newsletter',
+  render: (args) => <HeroNewsletter {...args} />,
+  args: {
+    title: 'Title',
+    subtitle: 'Subtitle',
+    placeholder: 'you@example.com',
+    submitLabel: 'Submit',
+  },
+}
+
+export const Form: StoryObj<typeof HeroForm> = {
+  name: 'Hero Form',
+  render: (args) => <HeroForm {...args} />,
+  args: {
+    title: 'Title',
+    subtitle: 'Subtitle supporting the primary form action on this hero.',
+    submitLabel: 'Submit',
+  },
+}
+
+export const Image: StoryObj<typeof HeroImage> = {
+  name: 'Hero Image',
+  render: (args) => <HeroImage {...args} />,
+  args: {
+    title: 'Title',
+    subtitle: 'Subtitle',
+    primaryLabel: 'Button',
+    secondaryLabel: 'Button',
+    mediaLabel: 'Product preview',
+  },
+}

@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Checkbox field from Figma `9762:1441`. Supports checked, unchecked, and indeterminate (`aria-checked="mixed"`).',
+          'Binary or indeterminate choices (terms, multi-select lists). Supports mixed state via `aria-checked`. Figma `9762:1441`.',
       },
     },
   },

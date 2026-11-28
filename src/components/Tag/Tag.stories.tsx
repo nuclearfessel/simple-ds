@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Tag / chip from Figma `56:8830`. Schemes Brand / Neutral / Positive / Danger / Warning × Primary / Secondary. Optional removable control.',
+          'Compact status or category chips. Schemes Brand / Neutral / Positive / Danger / Warning × Primary / Secondary; optional remove. Figma `56:8830`.',
       },
     },
   },
