@@ -1,0 +1,49 @@
+---
+description: Check! runs offline lint–contract–docs–Storybook–interactions plus Figma Console MCP gates
+alwaysApply: true
+---
+
+# Check!
+
+These words are commands. Quoting them while defining or explaining the rule is not a command.
+
+## Check!
+
+When the user says **Check!**, run the full quality gate — code **and** Figma Console MCP — in one pass:
+
+### A. Offline repo gate
+
+From the repo root, run `npm run check` with **no lanes skipped**:
+
+1. **Contracts** — `check:contracts`
+2. **Token lint** — `check:lint-tokens`
+3. **Documentation checks** — `check:docs`
+4. **Storybook links / axes** — `check:storybook-links`
+5. **Interactions** — `check:interactions` (Playwright + a11y, including Get started / Introduction docs smoke)
+
+Do not substitute a partial subset unless the user named a specific `check:*` script.
+
+### B. Figma Console MCP (deterministic flows)
+
+Then run the local Figma companion and the **deterministic** Figma Console MCP checks (Desktop Bridge / Components file must be available):
+
+1. Run `npm run check:figma` to print the contract node checklist.
+2. Run `npm run check:figma-rest` when `FIGMA_ACCESS_TOKEN` is available (skip with a one-line note if unset).
+3. Via Figma Console MCP, execute the baked-in deterministic checks — at minimum:
+   - `figma_lint_design` on Forms (`370:5433`) with rules `["wcag","design-system"]`
+   - `figma_lint_design` on each contract component `nodeId` from `src/contracts/` (same rules), or a clear batch if the tool allows
+   - `figma_audit_design_system_report` on the open Components file (deterministic DS health report)
+   - `figma_audit_adherence` on Forms (`370:5433`) when the tool is available
+4. Enable any required toolsets first (`figma_enable_toolsets`) if those tools are not loaded.
+5. If the Desktop Bridge / Components file is not connected, say so, finish section A, and list which Figma steps were skipped — do not pretend they passed.
+
+### Reporting
+
+- If anything fails, report **which lane or MCP tool** failed and the first actionable error. Fix only if the user asked you to fix (or the same message clearly includes a fix request).
+- If everything in scope passed, confirm briefly: offline `npm run check` + Figma Console MCP gates.
+
+## Matching
+
+- Trigger on `Check!` / `check!` when they are the command (or the clear primary intent).
+- **Check!** does not commit, merge, push, or release. **Go!** still owns shipping.
+- If **Check!** appears with **Go!**, run **Check!** before the ship steps and stop the ship if the gate fails—unless the user ordered otherwise.
