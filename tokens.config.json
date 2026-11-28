@@ -1,0 +1,24 @@
+{
+  "$schema": "https://figma-console-mcp.southleft.com/schemas/tokens.config.v1.json",
+  "figmaFile": "tb6xrgqtemqZobLxnZw1Dd",
+  "source": {
+    "dir": "src/styles/tokens",
+    "canonical": "dtcg"
+  },
+  "generated": {
+    "dir": "src/styles/generated",
+    "formats": [
+      {
+        "format": "dtcg"
+      },
+      {
+        "format": "css-vars",
+        "splitByMode": false
+      },
+      {
+        "format": "ts-module"
+      }
+    ]
+  },
+  "conflictResolution": "ask"
+}
