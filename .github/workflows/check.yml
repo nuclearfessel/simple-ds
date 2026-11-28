@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: check-${{ github.ref }}
@@ -30,6 +31,9 @@ jobs:
 
       - name: Typecheck / app build
         run: npm run build
+
+      - name: Build publishable packages
+        run: npm run build:packages
 
       - name: Lint–contract–docs–interactions
         run: npm run check

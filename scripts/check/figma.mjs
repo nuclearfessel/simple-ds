@@ -30,6 +30,9 @@ for (const c of contracts) {
 console.log(`
 # Expected: 0 critical WCAG findings on Forms; component sets use Foundations
 # variables + text styles from Simple DS — Foundations.
+#
+# CI companion (no Desktop Bridge): npm run check:figma-rest
+# (needs FIGMA_ACCESS_TOKEN; verifies nodeIds exist via Figma REST API)
 `)
 
 ok(`${contracts.length} contract nodeIds listed for local Figma lint`)

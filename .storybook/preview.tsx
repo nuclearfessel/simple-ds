@@ -19,6 +19,7 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
+          'Get started',
           'Introduction',
           'Guidelines',
           ['Naming', 'Spacing and rhythm', 'Writing style'],

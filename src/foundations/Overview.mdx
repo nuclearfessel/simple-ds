@@ -32,7 +32,15 @@ Every component, form, and section should consume these tokens. Toggle **Light /
 
 ## Usage in code
 
+Prefer the published tokens package (works without React — same idea as Cedar’s token package):
+
+```bash
+npm install @nuclearfessel/simple-ds-tokens
+```
+
 ```css
+@import '@nuclearfessel/simple-ds-tokens/css';
+
 .button {
   background-color: var(--background-brand-default);
   color: var(--text-brand-on-brand);
@@ -45,8 +53,24 @@ Every component, form, and section should consume these tokens. Toggle **Light /
 ```
 
 ```ts
-import { tokens } from '../styles/generated/tokens'
+import { tokens } from '@nuclearfessel/simple-ds-tokens'
 ```
+
+SCSS / LESS mirrors of the same names:
+
+```scss
+@import '@nuclearfessel/simple-ds-tokens/scss';
+.button { color: $sds-text-default-default; }
+```
+
+```less
+@import '@nuclearfessel/simple-ds-tokens/less';
+.button { color: @sds-text-default-default; }
+```
+
+In this repo’s Storybook source you can still import `src/styles/generated/tokens` directly.
+
+See [Get started](?path=/docs/get-started--docs) for install and theme (`data-theme`) details.
 
 ## Source of truth
 

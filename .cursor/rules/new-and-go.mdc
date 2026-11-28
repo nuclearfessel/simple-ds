@@ -1,5 +1,5 @@
 ---
-description: New! starts updates-fixes; Go! commits, merges, pushes, and deletes other branches
+description: New! starts updates-fixes; Go! commits, merges, syncs packages, pushes, and deletes other branches
 alwaysApply: true
 ---
 
@@ -24,14 +24,18 @@ This name overrides the descriptive branch name in the work-on-branches rule. Le
 
 When the user says **Go!**, that is an explicit request to finish the current work:
 
-1. On the current feature branch (usually `updates-fixes`), commit the work for this session. Follow the repo commit protocol (status, diff, log, stage, HEREDOC message). Do not commit secrets or unrelated dirty files. Do not create an empty commit.
+1. On the current feature branch (usually `updates-fixes`), prepare the ship commit:
+   - If this session changed Foundations tokens, components, styles, or anything under `packages/`, run `npm run build:packages` (or the equivalent tokens + React package builds) and fix failures before committing. Published packages must not lag behind source.
+   - Include any needed package manifest / workspace updates in the same commit set (`packages/tokens`, `packages/react`, root workspaces). Do not leave package builds broken or stale relative to `src/`.
+   - Follow the repo commit protocol (status, diff, log, stage, HEREDOC message). Do not commit secrets, `node_modules`, or unrelated dirty files (e.g. `.tmp/`). Do not create an empty commit.
 2. Merge into `master` (prefer PR via `gh pr create` + merge when that fits; otherwise merge locally into `master` and push `master`). Do not force-push `master`.
 3. Push `master` if it is ahead of `origin/master`.
-4. After `master` is pushed, delete every local and remote branch except `master`. Do not delete `master` or any tags.
-5. Report: commit SHA, merge/push result, and which branches were deleted.
+4. **Release packages when the shipped work is meant for consumers** (token/component API changes, or the user asked to release): bump versions with `npm run release:version -- <semver>` (lockstep) or `npm run release:version -- --tokens <ver> --react <ver>` (independent), commit on `master` if needed, tag `v<react-or-lockstep-semver>`, and push the tag so the release workflow can publish `@nuclearfessel/simple-ds-tokens` and `@nuclearfessel/simple-ds` to npm and GitHub Packages and attach artifacts to the GitHub Release. Skip tagging when the session was docs/CI-only with no package consumer impact—unless the user asked to release anyway.
+5. After `master` is pushed, delete every local and remote branch except `master`. Do not delete `master` or any tags.
+6. Report: commit SHA(s), merge/push result, package build/version/tag status, and which branches were deleted.
 
 ## Matching
 
 - Trigger on `New!` / `new!` and `Go!` / `go!` when they are the command (or the clear primary intent).
 - If both appear, run **New!** only after finishing **Go!** unless the user ordered otherwise.
-- `Go!` overrides the usual “confirm before commit/push” preference **only** for the ship steps above. Downloads and other outward actions still need confirmation unless covered by `Go!`.
+- `Go!` overrides the usual “confirm before commit/push” preference **only** for the ship steps above (including release tagging when step 4 applies). Downloads and other outward actions still need confirmation unless covered by `Go!`.
