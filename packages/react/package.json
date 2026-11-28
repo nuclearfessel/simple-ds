@@ -1,0 +1,61 @@
+{
+  "name": "@nuclearfessel/simple-ds",
+  "version": "0.1.0",
+  "description": "Simple DS React components built on Foundations tokens",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/simple-ds.js",
+  "module": "./dist/simple-ds.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/simple-ds.js",
+      "default": "./dist/simple-ds.js"
+    },
+    "./styles.css": "./dist/simple-ds.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && node ./scripts/emit-types.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@nuclearfessel/simple-ds-tokens": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nuclearfessel/simple-ds.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "react",
+    "design-system",
+    "simple-ds",
+    "components"
+  ]
+}
