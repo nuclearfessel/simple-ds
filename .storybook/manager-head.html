@@ -4,10 +4,27 @@
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
   rel="stylesheet"
 />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <title>Simple DS</title>
 <style>
+  .sidebar-header {
+    padding-top: 12px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .sidebar-header a[href] {
+    display: flex;
+    align-items: center;
+  }
+
   .sidebar-header img {
-    max-height: 28px;
+    max-height: 32px;
     width: auto;
+    margin: 2px 0 2px 4px;
+  }
+
+  /* Soften the default Storybook chrome against the brand charcoal */
+  [data-item-id] svg[data-chromatic='ignore'] {
+    opacity: 0.85;
   }
 </style>

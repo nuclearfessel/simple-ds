@@ -1,38 +1,41 @@
 # Simple DS
 
 <p align="center">
-  <img src=".storybook/static/logo.svg" alt="Simple DS" width="200" />
-</p>
-
-<p align="center">
-  <strong>A design system built in Figma and React</strong><br />
-  Foundations tokens you can use from any stack — not only React.
+  <img src=".storybook/static/brand-banner.svg" alt="Simple DS — Contracts · Tokens · React · Figma" width="920" />
 </p>
 
 <p align="center">
   <a href="https://nuclearfessel.github.io/simple-ds/"><strong>Storybook</strong></a>
-  ·
+  &nbsp;·&nbsp;
   <a href="https://www.npmjs.com/package/@nuclearfessel/simple-ds">npm</a>
-  ·
+  &nbsp;·&nbsp;
   <a href="https://github.com/nuclearfessel/simple-ds/releases">Releases</a>
-  ·
+  &nbsp;·&nbsp;
   <a href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">Foundations</a>
-  ·
+  &nbsp;·&nbsp;
   <a href="https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components">Components</a>
 </p>
 
----
+<br />
 
-This repo turns the Figma libraries into CSS custom properties, a tokens
-package, and React components documented in Storybook. Contracts under
-`src/contracts/` keep Figma node ids, React props, and Storybook titles aligned.
+**Simple DS** is a design system with Foundations tokens you can use from any
+stack — not only React. The **source of truth** is the component contracts in
+`src/contracts/`: each file defines the React API, Storybook title, behaviors,
+and Figma bindings that every surface must match. Tokens, React packages, and
+Storybook docs are implementations; Figma Foundations and Components are design
+surfaces checked against those contracts.
 
-| Surface | Role |
+| | |
 | --- | --- |
-| **Figma** | Design source of truth (Foundations + Components) |
+| **Contracts** | Source of truth — `src/contracts/*.contract.json` |
 | **Tokens** | `@nuclearfessel/simple-ds-tokens` — CSS / JS / SCSS / LESS |
 | **React** | `@nuclearfessel/simple-ds` — components + styles |
 | **Storybook** | Docs, controls, accessibility, and visual review |
+| **Figma** | Foundations + Components — aligned to contracts |
+
+<p align="center">
+  <img src=".storybook/static/logo.svg" alt="Simple DS wordmark" width="220" />
+</p>
 
 ## Stack
 
@@ -144,9 +147,8 @@ import { tokens } from '@nuclearfessel/simple-ds-tokens'
 @import '@nuclearfessel/simple-ds-tokens/less';
 ```
 
-Storybook’s **Get started** page (first item in the sidebar) repeats these
-install paths with more detail. Foundations docs show the scales and semantic
-roles.
+Storybook’s **Get started** page repeats these install paths with more detail.
+Foundations docs show the scales and semantic roles.
 
 ### Developing Simple DS and a site together
 

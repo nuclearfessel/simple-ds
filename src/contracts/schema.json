@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://simple-ds.local/contracts/schema.json",
-  "title": "Simple DS component contract",
+  "title": "Simple DS component contract (source of truth)",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "figma", "storybook", "props", "behaviors"],
