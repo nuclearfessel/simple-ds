@@ -1,68 +1,154 @@
-# simple-ds
+# Simple DS
 
-Design system workspace: Foundations tokens, React components, and Storybook — mapped from the Simple DS Figma libraries.
+Simple DS is a design system built in Figma and React, with Foundations tokens you can use from any stack — not only React.
 
-## Consumer packages
+**See it in Storybook: [nuclearfessel.github.io/simple-ds](https://nuclearfessel.github.io/simple-ds/)**
 
-| Package | Registry | Purpose |
-| --- | --- | --- |
-| [`@nuclearfessel/simple-ds-tokens`](packages/tokens) | npm + GitHub Packages | Foundations CSS / JS / SCSS / LESS for **any** framework |
-| [`@nuclearfessel/simple-ds`](packages/react) | npm + GitHub Packages | React components |
+The design source of truth is the Figma libraries:
 
-```bash
-# React apps
-npm install @nuclearfessel/simple-ds @nuclearfessel/simple-ds-tokens
+- [Simple DS — Foundations](https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations)
+- [Simple DS — Components](https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components)
 
-# Tokens only (Vue, Svelte, plain CSS, …)
-npm install @nuclearfessel/simple-ds-tokens
+This repo turns those libraries into CSS custom properties, a tokens package, and React components documented in Storybook. Contracts under `src/contracts/` keep Figma node ids, React props, and Storybook titles aligned.
+
+## Stack
+
+- React and TypeScript, built with Vite
+- Storybook for development and documentation
+- CSS custom properties generated from Figma Foundations (plus SCSS/LESS mirrors in the tokens package)
+- npm workspaces that publish `@nuclearfessel/simple-ds-tokens` and `@nuclearfessel/simple-ds`
+
+## Using Simple DS in a project
+
+### React apps
+
+A React project installs two packages: components and Foundations tokens. React is a peer dependency — the project brings its own copy.
+
+#### Install
+
+Tagged releases and installable `.tgz` files are on the [Releases](https://github.com/nuclearfessel/simple-ds/releases) page. You can install from **npm** or **GitHub Packages** (same package names).
+
+```sh
+npm install @nuclearfessel/simple-ds @nuclearfessel/simple-ds-tokens react react-dom
 ```
 
-GitHub Packages `.npmrc`:
+For GitHub Packages, add an `.npmrc`:
 
 ```ini
 @nuclearfessel:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-Each tagged release also attaches `.tgz` files on the [Releases](https://github.com/nuclearfessel/simple-ds/releases) page.
+Then use the same `npm install` commands. To update, bump to a newer version (or a newer Release artifact) and install again.
 
-Storybook **Get started** (first nav item) has full install snippets.
+#### Import the styles once
 
-## Scripts
+```ts
+import '@nuclearfessel/simple-ds-tokens/css'
+import '@nuclearfessel/simple-ds/styles.css'
+```
+
+These are real CSS files, not styles injected by JavaScript, so the project’s build can emit normal `<link>` tags and paint with tokens before components run. The tokens stylesheet holds Foundations primitives and semantic roles (light and dark). The components stylesheet holds every shipped control’s styles.
+
+#### Use the components
+
+```tsx
+import { Button, InputField } from '@nuclearfessel/simple-ds'
+
+<div data-theme="sds-light">
+  <InputField label="Email" placeholder="you@example.com" />
+  <Button label="Continue" />
+</div>
+```
+
+Every component’s props ship with it, so the editor shows the same props as Storybook.
+
+#### Themes
+
+The theme is the `data-theme` attribute on a root element (often `<html>` or a layout wrapper):
+
+- **`sds-light`** — light semantic roles
+- **`sds-dark`** — dark semantic roles
+
+Storybook’s theme toolbar sets the same attribute on the preview document.
+
+### Tokens only (any framework)
+
+If the project is not on React — Vue, Svelte, Web Components, plain HTML/CSS — install **only** the tokens package and style your own components (same idea as REI Cedar’s token package):
+
+```sh
+npm install @nuclearfessel/simple-ds-tokens
+```
+
+```css
+@import '@nuclearfessel/simple-ds-tokens/css';
+
+.my-panel {
+  color: var(--text-default-default);
+  background: var(--background-default-default);
+  border: var(--stroke-border) solid var(--border-default-default);
+  border-radius: var(--radius-200);
+  padding: var(--space-400);
+  font-family: var(--family-sans);
+  font-size: var(--scale-03);
+  line-height: var(--line-height-normal);
+}
+```
+
+Also available:
+
+```ts
+import { tokens } from '@nuclearfessel/simple-ds-tokens'
+```
+
+```scss
+@import '@nuclearfessel/simple-ds-tokens/scss';
+```
+
+```less
+@import '@nuclearfessel/simple-ds-tokens/less';
+```
+
+Storybook’s **Get started** page (first item in the sidebar) repeats these install paths with more detail. Foundations docs show the scales and semantic roles.
+
+### Developing Simple DS and a site together
+
+While both are changing, the site can use this repo’s packages from disk instead of a published version:
+
+1. **Build the packages.** In Simple DS: `npm run build:packages`.
+2. **Link or path-install.** In the site: `npm install ../simple-ds/packages/react ../simple-ds/packages/tokens` (adjust the path), or use npm workspaces / `file:` dependencies.
+3. **Use one React.** If Storybook’s React and the site’s React both end up in the tree, add `resolve: { dedupe: ['react', 'react-dom'] }` in the site’s Vite config.
+4. **Rebuild on change.** Re-run `npm run build:packages` after token or component edits (or wire a watch later). Reload the site when `packages/*/dist` updates.
+5. **Switch back** to a published version before deploying the site.
+
+### Releasing a version
+
+1. **Ship the work** on `master` (PR merge / **Go!**). Rebuild packages when Foundations or components changed (`npm run build:packages`).
+2. **Bump versions** lockstep or independently:
+   - Lockstep: `npm run release:version -- 0.2.0`
+   - Independent: `npm run release:version -- --tokens 0.2.1 --react 0.3.0`  
+     When versions diverge, React depends on tokens with a caret range.
+3. **Commit** the version bump, then **tag** the React (or lockstep) version: `git tag v0.2.0`, and push commits + tag. Never move a tag that’s been pushed; release a new version instead.
+4. **GitHub Actions** (`.github/workflows/release.yml`) builds packages, publishes both to **npm** and **GitHub Packages** (needs `NPM_TOKEN` for npmjs), and attaches `.tgz` files to the GitHub Release.
+5. **Update consuming sites** to the new version.
+
+While the system is below 1.0, treat breaking consumer changes as a new minor when you’re on lockstep versions; otherwise bump the package that broke.
+
+## Working on this repo
+
+```sh
+npm install
+npm run storybook
+```
+
+Useful scripts:
 
 | Command | Purpose |
 | --- | --- |
 | `npm run storybook` | Local Storybook |
-| `npm run build` | Typecheck + Vite app build |
-| `npm run build:packages` | Build tokens + React publishable packages |
-| `npm run build-storybook` | Static Storybook build |
-| `npm run check` | Offline gate: contracts, token lint, docs, storybook axes, interactions |
-| `npm run check:figma` | Print local Figma Desktop Bridge lint checklist |
+| `npm run build:packages` | Build tokens + React packages into `packages/*/dist` |
+| `npm run check` | Contracts, token lint, docs links, Storybook axes, interactions |
+| `npm run check:figma` | Local Figma Desktop Bridge lint checklist |
 | `npm run check:figma-rest` | Verify contract node ids via Figma REST (`FIGMA_ACCESS_TOKEN`) |
-| `npm run release:version -- 0.2.0` | Lockstep version both packages |
-| `npm run release:version -- --tokens 0.2.1 --react 0.3.0` | Independent package versions |
 
-## Continuous checks
-
-See [docs/CONTRIBUTING-CHECKS.md](docs/CONTRIBUTING-CHECKS.md).
-
-- **Code:** PR + `master` push (+ manual **Check** workflow dispatch)  
-- **Design:** Figma publish → export tokens → PR → local `check:figma`; optional scheduled **Figma contracts** REST job  
-- **Release:** tag `v*` → publish both packages to npm + GitHub Packages + Release assets  
-
-Repo secrets: `NPM_TOKEN` (npm publish), `FIGMA_ACCESS_TOKEN` (REST node checks).
-
-## Check lanes
-
-1. **`check:contracts`** — Exports ↔ contracts ↔ props  
-2. **`check:lint-tokens`** — Component/pattern CSS uses Foundations vars  
-3. **`check:docs`** — Overview / story Figma ids and MDX links  
-4. **`check:storybook-links`** — Variant / Disabled / Error stories  
-5. **`check:interactions`** — Playwright + a11y on Components stories  
-
-## Local development
-
-```bash
-npm install
-npm run storybook
-```
+Continuous checks (code PRs, design export → PR, Figma REST job) are documented in [docs/CONTRIBUTING-CHECKS.md](docs/CONTRIBUTING-CHECKS.md). Repo secrets: `NPM_TOKEN` (npm publish), `FIGMA_ACCESS_TOKEN` (REST node checks).
