@@ -1,0 +1,20 @@
+﻿.sds-text-link {
+  color: var(--text-brand-default);
+  font-family: var(--family-sans), system-ui, sans-serif;
+  font-size: var(--scale-03);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.sds-text-link:hover {
+  color: var(--text-brand-secondary);
+}
+
+.sds-text-link:focus-visible {
+  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
+  outline-offset: var(--space-050);
+  border-radius: var(--radius-100);
+}

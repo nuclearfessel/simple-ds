@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/ButtonDanger',
   component: ButtonDanger,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Destructive action button from Figma `185:852`. Variants Primary / Subtle; sizes Medium / Small. Uses danger semantic tokens.',
+      },
+    },
+  },
   args: {
     label: 'Delete',
     variant: 'primary',

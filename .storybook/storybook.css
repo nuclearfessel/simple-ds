@@ -1,3 +1,5 @@
+@import '../src/styles/foundation-base.css';
+
 html,
 body,
 #storybook-root {
@@ -6,7 +8,9 @@ body,
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--family-sans), system-ui, sans-serif;
+  font-size: var(--scale-03);
+  font-weight: var(--weight-regular);
   background: var(--background-default-default);
   color: var(--text-default-default);
 }

@@ -1,4 +1,4 @@
-.sds-button-danger {
+﻿.sds-button-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,9 +14,9 @@
   background-clip: padding-box;
   overflow: hidden;
   transform: translateZ(0);
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
+  font-family: var(--family-sans), system-ui, sans-serif;
+  font-size: var(--scale-03);
+  font-weight: var(--weight-regular);
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
@@ -28,16 +28,16 @@
 
 .sds-button-danger:focus-visible {
   outline: var(--stroke-focus-ring) solid var(--border-danger-default);
-  outline-offset: 2px;
+  outline-offset: var(--space-050);
 }
 
 .sds-button-danger--medium {
-  min-height: 2.5rem;
+  min-height: var(--scale-07);
   padding: calc(var(--space-300) + var(--stroke-border));
 }
 
 .sds-button-danger--small {
-  min-height: 2rem;
+  min-height: var(--scale-06);
   padding: calc(var(--space-200) + var(--stroke-border));
 }
 

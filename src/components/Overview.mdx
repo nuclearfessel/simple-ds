@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Overview" />
+
+# Components
+
+React implementations of **Simple DS — Components**, styled with Foundations tokens.
+
+Toggle **Light / Dark** in the toolbar. Each component has Autodocs (props table + interactive controls) under its Docs tab.
+
+## Available
+
+| Component | Figma | Notes |
+| --- | --- | --- |
+| [Button](?path=/docs/components-button--docs) | `4185:3778` | Primary / Neutral / Subtle × Medium / Small |
+| [IconButton](?path=/docs/components-iconbutton--docs) | `11:11508` | Icon-only actions; requires `aria-label` |
+| [ButtonDanger](?path=/docs/components-buttondanger--docs) | `185:852` | Destructive Primary / Subtle |
+| [InputField](?path=/docs/components-inputfield--docs) | `2136:2263` | Label, description, error |
+| [TextareaField](?path=/docs/components-textareafield--docs) | `9762:3088` | Multi-line field |
+| [SelectField](?path=/docs/components-selectfield--docs) | `2136:2336` | Native select styling |
+| [CheckboxField](?path=/docs/components-checkboxfield--docs) | `9762:1441` | Checked / Unchecked / Indeterminate |
+| [RadioField](?path=/docs/components-radiofield--docs) | `9762:1412` | Group with shared `name` |
+| [SwitchField](?path=/docs/components-switchfield--docs) | `9762:1902` | Toggle (`role="switch"`) |
+| [Tag](?path=/docs/components-tag--docs) | `56:8830` | Schemes × Primary / Secondary |
+| [ButtonGroup](?path=/docs/components-buttongroup--docs) | `2072:9432` | Action alignment |
+| [TextLink](?path=/docs/components-textlink--docs) | `2087:8483` | Inline text action |
+
+Also see composed **[Forms](?path=/docs/forms-overview--docs)** and **[Sections](?path=/docs/sections-overview--docs)** pattern libraries.
+
+## Held for later
+
+- AI Chat / AI Chat Box / AI Chatbot  
+- Avatar / Avatar Group  
+
+## Still to implement
+
+Search, Notification, Tooltip, Tab, Menu, Accordion, Card, Dialog, Navigation, Pagination, Slider, Calendar/Date fields, Headers/Footers, and page compositions.
+
+## Local
+
+```bash
+npm run storybook
+```

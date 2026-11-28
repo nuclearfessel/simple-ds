@@ -1,4 +1,4 @@
-.sds-icon-button {
+﻿.sds-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -22,17 +22,17 @@
 
 .sds-icon-button:focus-visible {
   outline: var(--stroke-focus-ring) solid var(--border-brand-default);
-  outline-offset: 2px;
+  outline-offset: var(--space-050);
 }
 
 .sds-icon-button--medium {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--scale-07);
+  height: var(--scale-07);
 }
 
 .sds-icon-button--small {
-  width: 2rem;
-  height: 2rem;
+  width: var(--scale-06);
+  height: var(--scale-06);
 }
 
 .sds-icon-button__icon {

@@ -4,18 +4,38 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Simple DS
 
-React components for the Simple design system, wired to Foundations tokens.
+Design system playground for **Foundations** tokens and **Components**, deployed to GitHub Pages.
 
-Use the sidebar to browse components. Toggle **Light** / **Dark** from the toolbar to preview SDS themes (`data-theme="sds-light|sds-dark"`).
+## Start here
 
-**Held for later:** AI Chat, Avatar / Avatar Group.
+1. [Foundations overview](?path=/docs/foundations-overview--docs) — color, space, radius, type, stroke  
+2. [Components overview](?path=/docs/components-overview--docs) — implemented React components  
+3. [Forms overview](?path=/docs/forms-overview--docs) — composed form patterns  
+4. [Sections overview](?path=/docs/sections-overview--docs) — hero, page, panel, and chrome patterns  
+5. Use the sidebar + **Light / Dark** toolbar to explore
+
+## Themes
+
+Semantic tokens resolve under:
+
+- `data-theme="sds-light"`
+- `data-theme="sds-dark"`
+
+Storybook sets this from the theme toolbar control.
 
 ## Local development
 
 ```bash
+npm install
 npm run storybook
 ```
 
-## Tokens
+Build for Pages:
 
-Color, space, radius, and type tokens live in `src/styles/generated/` (exported from the Figma Foundations library).
+```bash
+npm run build-storybook
+```
+
+## Held for later
+
+AI Chat and Avatar components are intentionally deferred.

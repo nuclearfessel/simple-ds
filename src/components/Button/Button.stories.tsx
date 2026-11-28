@@ -19,6 +19,14 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Primary actions mapped from Figma Button `4185:3778`. Variants Primary / Neutral / Subtle; sizes Medium / Small. Hover and disabled are CSS states. Uses Foundations semantic color, space, radius, and stroke tokens.',
+      },
+    },
+  },
   args: {
     label: 'Button',
     variant: 'primary',
@@ -88,7 +96,7 @@ export const WithIcons: Story = {
 
 export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+    <div className="sds-row">
       <Button variant="primary">Primary</Button>
       <Button variant="neutral">Neutral</Button>
       <Button variant="subtle">Subtle</Button>

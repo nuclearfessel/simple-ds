@@ -1,14 +1,12 @@
-/* Shared field chrome — label / description / control / error */
-
-.sds-field {
+﻿.sds-field {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-200);
-  min-width: 7.5rem;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
+  min-width: calc(var(--space-800) * 3.75);
+  font-family: var(--family-sans), system-ui, sans-serif;
+  font-size: var(--scale-03);
+  font-weight: var(--weight-regular);
   line-height: 1.4;
   color: var(--text-default-default);
 }
@@ -61,7 +59,7 @@
 
 .sds-field__control:focus-visible {
   outline: var(--stroke-focus-ring) solid var(--border-brand-default);
-  outline-offset: 2px;
+  outline-offset: var(--space-050);
 }
 
 .sds-field--error .sds-field__control {

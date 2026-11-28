@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/CheckboxField',
   component: CheckboxField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Checkbox field from Figma `9762:1441`. Supports checked, unchecked, and indeterminate (`aria-checked="mixed"`).',
+      },
+    },
+  },
   args: {
     label: 'Label',
     description: 'Description',

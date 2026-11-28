@@ -6,6 +6,14 @@ const meta = {
   title: 'Components/SwitchField',
   component: SwitchField,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Switch / toggle from Figma `9762:1902`. Renders a checkbox with `role="switch"` plus optional label and description.',
+      },
+    },
+  },
   args: {
     label: 'Label',
     showLabel: true,

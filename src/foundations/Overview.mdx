@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Overview" />
+
+# Foundations
+
+Design tokens exported from the **Simple DS — Foundations** Figma library (`tb6xrgqtemqZobLxnZw1Dd`).
+
+Components consume these as CSS custom properties from `src/styles/generated/tokens.css`. Toggle **Light / Dark** in the toolbar to preview theme-aware semantic tokens.
+
+## What’s documented
+
+| Section | Contents |
+| --- | --- |
+| [Color primitives](?path=/docs/foundations-color-primitives--docs) | Brand, Gray, Slate, White, Black, Green, Red, Yellow, Blue, Pink |
+| [Semantic color](?path=/docs/foundations-semantic-color--docs) | Background, Text, Border (theme modes) |
+| [Spacing](?path=/docs/foundations-spacing--docs) | Space scale |
+| [Radius](?path=/docs/foundations-radius--docs) | Corner radii |
+| [Typography](?path=/docs/foundations-typography--docs) | Families, scale, weights |
+| [Stroke & icon](?path=/docs/foundations-stroke-icon--docs) | Border/focus strokes and icon sizes |
+
+## Usage in code
+
+All Components, Forms, and Sections styles consume these CSS variables (color, space, radius, type scale/weight/family, stroke, icon size). Prefer tokens over raw `px` / hex.
+
+```css
+.button {
+  background-color: var(--background-brand-default);
+  color: var(--text-brand-on-brand);
+  border-radius: var(--radius-200);
+  padding: var(--space-300);
+  font-family: var(--family-sans);
+  font-size: var(--scale-03);
+  font-weight: var(--weight-regular);
+}
+```
+
+```ts
+import { tokens } from '../styles/generated/tokens'
+```
+
+## Source of truth
+
+Regenerate tokens from Figma Console MCP (`figma_export_tokens`) into `src/styles/generated/`. Do not hand-edit generated files.

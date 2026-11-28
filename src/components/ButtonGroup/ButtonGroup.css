@@ -1,0 +1,35 @@
+.sds-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  width: 100%;
+}
+
+.sds-button-group--start {
+  justify-content: flex-start;
+}
+
+.sds-button-group--end {
+  justify-content: flex-end;
+}
+
+.sds-button-group--center {
+  justify-content: center;
+}
+
+.sds-button-group--justify {
+  justify-content: space-between;
+}
+
+.sds-button-group--justify > * {
+  flex: 1 1 auto;
+}
+
+.sds-button-group--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sds-button-group--stack > * {
+  width: 100%;
+}
