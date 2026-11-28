@@ -1,0 +1,59 @@
+import { useId, type InputHTMLAttributes } from 'react'
+import '../CheckboxField/CheckboxField.css'
+import './RadioField.css'
+
+export type RadioFieldProps = {
+  label?: string
+  description?: string
+  showDescription?: boolean
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
+
+/** Radio Field — Figma `9762:1412` */
+export function RadioField({
+  label = 'Label',
+  description = 'Description',
+  showDescription = true,
+  disabled = false,
+  id,
+  className,
+  checked,
+  ...rest
+}: RadioFieldProps) {
+  const uid = useId()
+  const fieldId = id ?? uid
+  const descriptionId = `${fieldId}-description`
+
+  return (
+    <label
+      className={['sds-choice', 'sds-radio-field', disabled && 'sds-choice--disabled', className]
+        .filter(Boolean)
+        .join(' ')}
+      htmlFor={fieldId}
+    >
+      <span className="sds-choice__control">
+        <input
+          id={fieldId}
+          type="radio"
+          className="sds-choice__input"
+          disabled={disabled}
+          checked={checked}
+          aria-describedby={showDescription ? descriptionId : undefined}
+          {...rest}
+        />
+        <span className="sds-radio-field__box" aria-hidden="true">
+          <span className="sds-radio-field__dot" />
+        </span>
+      </span>
+      <span className="sds-choice__copy">
+        <span className="sds-choice__label">{label}</span>
+        {showDescription ? (
+          <span className="sds-choice__description" id={descriptionId}>
+            {description}
+          </span>
+        ) : null}
+      </span>
+    </label>
+  )
+}
+
+export default RadioField

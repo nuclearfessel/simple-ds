@@ -1,0 +1,131 @@
+.sds-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  box-sizing: border-box;
+  padding: var(--space-200);
+  border-radius: var(--radius-200);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateZ(0);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.sds-tag__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sds-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sds-tag__remove svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sds-tag--brand.sds-tag--primary {
+  background-color: var(--background-brand-default);
+  color: var(--text-brand-on-brand);
+}
+
+.sds-tag--brand.sds-tag--primary:hover {
+  background-color: var(--background-brand-hover);
+}
+
+.sds-tag--brand.sds-tag--secondary {
+  background-color: var(--background-brand-tertiary);
+  color: var(--text-brand-default);
+}
+
+.sds-tag--brand.sds-tag--secondary:hover {
+  background-color: var(--background-brand-tertiary-hover);
+}
+
+.sds-tag--neutral.sds-tag--primary {
+  background-color: var(--background-neutral-default);
+  color: var(--text-neutral-on-neutral);
+}
+
+.sds-tag--neutral.sds-tag--primary:hover {
+  background-color: var(--background-neutral-hover);
+}
+
+.sds-tag--neutral.sds-tag--secondary {
+  background-color: var(--background-neutral-tertiary);
+  color: var(--text-neutral-default);
+}
+
+.sds-tag--neutral.sds-tag--secondary:hover {
+  background-color: var(--background-neutral-tertiary-hover);
+}
+
+.sds-tag--positive.sds-tag--primary {
+  background-color: var(--background-positive-default);
+  color: var(--text-positive-on-positive);
+}
+
+.sds-tag--positive.sds-tag--primary:hover {
+  background-color: var(--background-positive-hover);
+}
+
+.sds-tag--positive.sds-tag--secondary {
+  background-color: var(--background-positive-tertiary);
+  color: var(--text-positive-default);
+}
+
+.sds-tag--positive.sds-tag--secondary:hover {
+  background-color: var(--background-positive-tertiary-hover);
+}
+
+.sds-tag--danger.sds-tag--primary {
+  background-color: var(--background-danger-default);
+  color: var(--text-danger-on-danger);
+}
+
+.sds-tag--danger.sds-tag--primary:hover {
+  background-color: var(--background-danger-hover);
+}
+
+.sds-tag--danger.sds-tag--secondary {
+  background-color: var(--background-danger-tertiary);
+  color: var(--text-danger-default);
+}
+
+.sds-tag--danger.sds-tag--secondary:hover {
+  background-color: var(--background-danger-tertiary-hover);
+}
+
+.sds-tag--warning.sds-tag--primary {
+  background-color: var(--background-warning-default);
+  color: var(--text-warning-on-warning);
+}
+
+.sds-tag--warning.sds-tag--primary:hover {
+  background-color: var(--background-warning-hover);
+}
+
+.sds-tag--warning.sds-tag--secondary {
+  background-color: var(--background-warning-tertiary);
+  color: var(--text-warning-default);
+}
+
+.sds-tag--warning.sds-tag--secondary:hover {
+  background-color: var(--background-warning-tertiary-hover);
+}

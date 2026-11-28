@@ -14,7 +14,22 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Introduction', 'Components', ['Button']],
+        order: [
+          'Introduction',
+          'Components',
+          [
+            'Button',
+            'IconButton',
+            'ButtonDanger',
+            'InputField',
+            'TextareaField',
+            'SelectField',
+            'CheckboxField',
+            'RadioField',
+            'SwitchField',
+            'Tag',
+          ],
+        ],
       },
     },
     backgrounds: { disable: true },
