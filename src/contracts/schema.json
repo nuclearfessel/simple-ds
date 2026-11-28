@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simple-ds.local/contracts/schema.json",
+  "title": "Simple DS component contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "figma", "storybook", "props", "behaviors"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "React export name; must match a contract file basename and components/index export"
+    },
+    "figma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileKey", "nodeId"],
+      "properties": {
+        "fileKey": { "type": "string", "minLength": 1 },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+$",
+          "description": "Figma node id as colon form (e.g. 4185:3778)"
+        }
+      }
+    },
+    "storybook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "^Components/",
+          "description": "Storybook meta title"
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "bindings"],
+        "properties": {
+          "name": { "type": "string" },
+          "values": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "bindings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["figma"],
+            "properties": {
+              "figma": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "pairWith": { "type": "string" },
+                  "omit": { "type": "boolean", "const": true }
+                },
+                "oneOf": [
+                  { "required": ["pairWith"] },
+                  { "required": ["omit"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "focus-visible",
+          "hover",
+          "error",
+          "checked",
+          "indeterminate"
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}

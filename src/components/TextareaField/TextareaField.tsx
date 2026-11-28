@@ -9,7 +9,8 @@ export type TextareaFieldProps = {
   showDescription?: boolean
   error?: string
   showError?: boolean
-} & TextareaHTMLAttributes<HTMLTextAreaElement>
+  placeholder?: string
+} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'placeholder'>
 
 /** Textarea Field — Figma `9762:3088` */
 export function TextareaField({
@@ -19,6 +20,7 @@ export function TextareaField({
   showDescription = false,
   error = 'Hint',
   showError = false,
+  placeholder,
   disabled = false,
   id,
   className,
@@ -57,6 +59,7 @@ export function TextareaField({
         className="sds-field__control sds-textarea-field__control"
         disabled={disabled}
         rows={rows}
+        placeholder={placeholder}
         aria-invalid={showError || undefined}
         aria-describedby={describedBy || undefined}
         {...rest}

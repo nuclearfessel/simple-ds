@@ -1,0 +1,17 @@
+{
+  "name": "TextLink",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2087:8483"
+  },
+  "storybook": {
+    "title": "Components/TextLink"
+  },
+  "props": [
+    { "name": "label", "bindings": { "figma": { "pairWith": "Text" } } },
+    { "name": "children", "bindings": { "figma": { "omit": true } } },
+    { "name": "href", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["focus-visible", "hover"]
+}

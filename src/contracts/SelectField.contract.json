@@ -1,0 +1,27 @@
+{
+  "name": "SelectField",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2136:2336"
+  },
+  "storybook": {
+    "title": "Components/SelectField"
+  },
+  "props": [
+    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "showError", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
+    { "name": "description", "bindings": { "figma": { "pairWith": "Description" } } },
+    { "name": "error", "bindings": { "figma": { "pairWith": "Error" } } },
+    { "name": "children", "bindings": { "figma": { "omit": true } } },
+    { "name": "showLabel", "bindings": { "figma": { "omit": true } } },
+    { "name": "showDescription", "bindings": { "figma": { "omit": true } } },
+    { "name": "value", "bindings": { "figma": { "omit": true } } },
+    { "name": "defaultValue", "bindings": { "figma": { "omit": true } } },
+    { "name": "onChange", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } },
+    { "name": "name", "bindings": { "figma": { "omit": true } } },
+    { "name": "id", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["disabled", "focus-visible", "error"]
+}

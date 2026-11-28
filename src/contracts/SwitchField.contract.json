@@ -1,0 +1,23 @@
+{
+  "name": "SwitchField",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "9762:1902"
+  },
+  "storybook": {
+    "title": "Components/SwitchField"
+  },
+  "props": [
+    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
+    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
+    { "name": "description", "bindings": { "figma": { "pairWith": "Description" } } },
+    { "name": "showLabel", "bindings": { "figma": { "omit": true } } },
+    { "name": "showDescription", "bindings": { "figma": { "omit": true } } },
+    { "name": "checked", "bindings": { "figma": { "omit": true } } },
+    { "name": "onChange", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } },
+    { "name": "name", "bindings": { "figma": { "omit": true } } },
+    { "name": "id", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["disabled", "checked", "focus-visible"]
+}

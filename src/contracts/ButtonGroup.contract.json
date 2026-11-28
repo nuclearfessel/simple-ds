@@ -1,0 +1,20 @@
+{
+  "name": "ButtonGroup",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2072:9432"
+  },
+  "storybook": {
+    "title": "Components/ButtonGroup"
+  },
+  "props": [
+    {
+      "name": "align",
+      "values": ["justify", "start", "end", "center", "stack"],
+      "bindings": { "figma": { "pairWith": "Alignment" } }
+    },
+    { "name": "children", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": []
+}

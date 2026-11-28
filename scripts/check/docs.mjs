@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+import fs from 'node:fs'
+import path from 'node:path'
+import {
+  FOUNDATIONS_FILE_KEY,
+  ROOT,
+  fail,
+  findStoryFile,
+  loadContracts,
+  ok,
+  walkFiles,
+} from './_shared.mjs'
+
+function collectMdxLinks(src) {
+  return [...src.matchAll(/\?path=\/docs\/([a-z0-9-]+)--docs/g)].map((m) => m[1])
+}
+
+function storyTitleToDocsSlug(title) {
+  // Components/Button -> components-button
+  // Guidelines/Spacing and rhythm -> guidelines-spacing-and-rhythm
+  return title
+    .split('/')
+    .map((part) =>
+      part
+        .toLowerCase()
+        .replace(/&/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, ''),
+    )
+    .join('-')
+}
+
+function collectStoryTitles() {
+  const titles = new Set()
+  const files = walkFiles(path.join(ROOT, 'src'), (_f, name) => name.endsWith('.stories.tsx'))
+  for (const file of files) {
+    const src = fs.readFileSync(file, 'utf8')
+    const m = src.match(/title:\s*['"]([^'"]+)['"]/)
+    if (m) titles.add(m[1])
+  }
+  const mdxFiles = walkFiles(path.join(ROOT, 'src'), (_f, name) => name.endsWith('.mdx'))
+  for (const file of mdxFiles) {
+    const src = fs.readFileSync(file, 'utf8')
+    const m = src.match(/title=["']([^"']+)["']/)
+    if (m) titles.add(m[1])
+  }
+  return { titles, files }
+}
+
+function main() {
+  let failed = 0
+  const contracts = loadContracts()
+  const overviewPath = path.join(ROOT, 'src/components/Overview.mdx')
+  const overview = fs.readFileSync(overviewPath, 'utf8')
+  const overviewIds = new Set(
+    [...overview.matchAll(/`(\d+:\d+)`/g)].map((m) => m[1]),
+  )
+
+  for (const contract of contracts) {
+    const nodeId = contract.figma.nodeId
+    if (!overviewIds.has(nodeId)) {
+      fail(`Components Overview missing Figma id ${nodeId} for ${contract.name}`)
+      failed++
+    }
+
+    const story = findStoryFile(contract.storybook.title)
+    if (!story) {
+      fail(`${contract.name}: no story file for ${contract.storybook.title}`)
+      failed++
+      continue
+    }
+    if (!story.src.includes(nodeId) && !story.src.includes(nodeId.replace(':', '-'))) {
+      fail(
+        `${contract.name}: story description missing Figma nodeId ${nodeId} (${path.relative(ROOT, story.file)})`,
+      )
+      failed++
+    }
+  }
+
+  for (const id of overviewIds) {
+    if (!contracts.some((c) => c.figma.nodeId === id)) {
+      fail(`Components Overview Figma id ${id} has no contract`)
+      failed++
+    }
+  }
+
+  const { titles } = collectStoryTitles()
+  const knownSlugs = new Set([...titles].map(storyTitleToDocsSlug))
+  // Also accept Introduction and Guidelines docs from MDX Meta titles
+  const mdxFiles = walkFiles(path.join(ROOT, 'src'), (_f, name) => name.endsWith('.mdx'))
+  const allLinks = []
+  for (const file of mdxFiles) {
+    const src = fs.readFileSync(file, 'utf8')
+    for (const slug of collectMdxLinks(src)) {
+      allLinks.push({ file: path.relative(ROOT, file), slug })
+    }
+  }
+
+  for (const { file, slug } of allLinks) {
+    if (!knownSlugs.has(slug)) {
+      // Soft: Forms/Sections use roots Forms/Overview -> forms-overview
+      fail(`${file}: docs link ?path=/docs/${slug}--docs does not match a known story/MDX title`)
+      failed++
+    }
+  }
+
+  const foundationsOverview = fs.readFileSync(
+    path.join(ROOT, 'src/foundations/Overview.mdx'),
+    'utf8',
+  )
+  if (!foundationsOverview.includes('tokens.css')) {
+    fail('Foundations Overview must reference tokens.css')
+    failed++
+  }
+  if (!foundationsOverview.includes(FOUNDATIONS_FILE_KEY)) {
+    fail(`Foundations Overview must reference Foundations file key ${FOUNDATIONS_FILE_KEY}`)
+    failed++
+  }
+
+  if (failed === 0) {
+    ok(`docs cross-links and Figma ids aligned (${contracts.length} components)`)
+  } else {
+    console.error(`\ncheck:docs failed with ${failed} issue(s)`)
+    process.exit(1)
+  }
+}
+
+main()

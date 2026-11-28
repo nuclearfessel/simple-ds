@@ -1,11 +1,11 @@
-﻿.sds-choice {
+.sds-choice {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-200);
   font-family: var(--family-sans), system-ui, sans-serif;
   font-size: var(--scale-03);
   font-weight: var(--weight-regular);
-  line-height: 1.4;
+  line-height: var(--line-height-normal);
   color: var(--text-default-default);
   cursor: pointer;
 }

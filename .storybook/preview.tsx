@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react-vite'
 import { useEffect } from 'react'
 import '../src/styles/generated/tokens.css'
+import '../src/styles/type-rhythm.css'
 import './storybook.css'
 
 const preview: Preview = {

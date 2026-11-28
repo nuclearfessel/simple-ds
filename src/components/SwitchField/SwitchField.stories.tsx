@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
 import { SwitchField } from './SwitchField'
 
 const meta = {
@@ -33,6 +34,13 @@ export const Default: Story = {
       <SwitchField {...args} checked={on} onChange={(e) => setOn(e.target.checked)} />
     )
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const control = canvas.getByRole('switch', { name: /Label/i })
+    await expect(control).toBeChecked()
+    await userEvent.click(control)
+    await expect(control).not.toBeChecked()
+  },
 }
 
 export const Off: Story = {
@@ -46,4 +54,8 @@ export const Off: Story = {
 
 export const Disabled: Story = {
   args: { disabled: true, checked: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('switch', { name: /Label/i })).toBeDisabled()
+  },
 }

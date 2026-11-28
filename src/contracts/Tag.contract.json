@@ -1,0 +1,28 @@
+{
+  "name": "Tag",
+  "figma": {
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "56:8830"
+  },
+  "storybook": {
+    "title": "Components/Tag"
+  },
+  "props": [
+    {
+      "name": "scheme",
+      "values": ["brand", "neutral", "positive", "danger", "warning"],
+      "bindings": { "figma": { "pairWith": "Scheme" } }
+    },
+    {
+      "name": "variant",
+      "values": ["primary", "secondary"],
+      "bindings": { "figma": { "pairWith": "Variant" } }
+    },
+    { "name": "removable", "bindings": { "figma": { "omit": true } } },
+    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
+    { "name": "children", "bindings": { "figma": { "omit": true } } },
+    { "name": "className", "bindings": { "figma": { "omit": true } } },
+    { "name": "onRemove", "bindings": { "figma": { "omit": true } } }
+  ],
+  "behaviors": ["hover"]
+}

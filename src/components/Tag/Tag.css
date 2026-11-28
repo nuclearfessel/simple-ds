@@ -1,4 +1,4 @@
-﻿.sds-tag {
+.sds-tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -9,7 +9,7 @@
   font-family: var(--family-sans), system-ui, sans-serif;
   font-size: var(--scale-03);
   font-weight: var(--weight-regular);
-  line-height: 1;
+  line-height: var(--line-height-control);
   transform: translateZ(0);
   transition:
     background-color 120ms ease,

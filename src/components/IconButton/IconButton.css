@@ -8,7 +8,7 @@
   -webkit-appearance: none;
   border: none;
   border-radius: var(--radius-200);
-  box-shadow: inset 0 0 0 var(--stroke-border) var(--sds-icon-button-stroke, transparent);
+  box-shadow: inset 0 0 0 var(--stroke-border) transparent;
   background-color: transparent;
   background-clip: padding-box;
   overflow: hidden;
@@ -47,7 +47,6 @@
 }
 
 .sds-icon-button--primary {
-  --sds-icon-button-stroke: transparent;
   background-color: var(--background-brand-default);
   color: var(--text-brand-on-brand);
 }
@@ -57,7 +56,7 @@
 }
 
 .sds-icon-button--neutral {
-  --sds-icon-button-stroke: var(--border-neutral-secondary);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-neutral-secondary);
   background-color: var(--background-neutral-tertiary);
   color: var(--text-default-default);
 }
@@ -67,19 +66,18 @@
 }
 
 .sds-icon-button--subtle {
-  --sds-icon-button-stroke: transparent;
   background-color: transparent;
   color: var(--text-neutral-default);
 }
 
 .sds-icon-button--subtle:hover:not(:disabled):not([aria-disabled='true']) {
-  --sds-icon-button-stroke: var(--border-default-default);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-default-default);
   color: var(--text-default-default);
 }
 
 .sds-icon-button:disabled,
 .sds-icon-button[aria-disabled='true'] {
-  --sds-icon-button-stroke: var(--border-disabled-default);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-disabled-default);
   background-color: var(--background-disabled-default);
   color: var(--text-disabled-on-disabled);
   cursor: not-allowed;

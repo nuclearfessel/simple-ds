@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { InputField } from './InputField'
 
 const meta = {
@@ -31,8 +31,32 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: 'Label' })
+    await userEvent.clear(input)
+    await userEvent.type(input, 'hello')
+    await expect(input).toHaveValue('hello')
+  },
+}
 export const Placeholder: Story = { args: { defaultValue: '', placeholder: 'Placeholder' } }
 export const WithDescription: Story = { args: { showDescription: true } }
-export const Error: Story = { args: { showError: true, error: 'This field is required' } }
-export const Disabled: Story = { args: { disabled: true } }
+export const Error: Story = {
+  args: { showError: true, error: 'This field is required' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('alert')).toHaveTextContent('This field is required')
+    await expect(canvas.getByRole('textbox', { name: 'Label' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+  },
+}
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('textbox', { name: 'Label' })).toBeDisabled()
+  },
+}
