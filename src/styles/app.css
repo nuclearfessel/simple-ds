@@ -1,1 +1,7 @@
-/* App chrome lives in playground.css; keep this file for shared app-level hooks. */
+/* Vite app chrome — Storybook uses .storybook/storybook.css */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--background-default-default);
+  color: var(--text-default-default);
+}

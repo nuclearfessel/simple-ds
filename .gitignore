@@ -12,3 +12,6 @@ build-*.js
 rematch-*.js
 foundations-export.json
 import-*.json
+
+*storybook.log
+storybook-static
