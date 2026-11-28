@@ -1,0 +1,62 @@
+{
+  "name": "Header",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "7717:3642"
+  },
+  "storybook": {
+    "title": "Components/Header"
+  },
+  "props": [
+    {
+      "name": "brand",
+      "bindings": {
+        "figma": {
+          "pairWith": "Brand"
+        }
+      }
+    },
+    {
+      "name": "signInLabel",
+      "bindings": {
+        "figma": {
+          "pairWith": "Sign in"
+        }
+      }
+    },
+    {
+      "name": "signUpLabel",
+      "bindings": {
+        "figma": {
+          "pairWith": "Sign up"
+        }
+      }
+    },
+    {
+      "name": "navItems",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "defaultOpen",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

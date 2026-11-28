@@ -1,6 +1,7 @@
+/* Textarea — Figma `9762:3088`: control frame ~80px tall, pad 12/16. */
 .sds-textarea-field__control {
-  min-height: calc(var(--space-800) * 3);
-  padding: var(--space-300) var(--space-400);
+  min-height: calc(var(--space-400) * 5);
+  align-items: flex-start;
   line-height: var(--line-height-normal);
   resize: vertical;
 }

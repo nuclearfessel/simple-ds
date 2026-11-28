@@ -19,11 +19,16 @@ const meta = {
     variant: 'primary',
     size: 'medium',
     disabled: false,
+    type: 'button',
     onClick: fn(),
   },
   argTypes: {
     variant: { control: 'select', options: ['primary', 'subtle'] },
     size: { control: 'select', options: ['medium', 'small'] },
+    type: {
+      control: 'select',
+      options: ['button', 'submit', 'reset'],
+    },
     iconStart: { control: false },
     iconEnd: { control: false },
     children: { control: false },

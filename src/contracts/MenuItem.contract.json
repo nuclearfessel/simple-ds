@@ -1,0 +1,66 @@
+{
+  "name": "MenuItem",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "9762:743"
+  },
+  "storybook": {
+    "title": "Components/MenuItem"
+  },
+  "props": [
+    {
+      "name": "label",
+      "bindings": {
+        "figma": {
+          "pairWith": "Label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "bindings": {
+        "figma": {
+          "pairWith": "Description"
+        }
+      }
+    },
+    {
+      "name": "shortcut",
+      "bindings": {
+        "figma": {
+          "pairWith": "Shortcut"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "bindings": {
+        "figma": {
+          "pairWith": "Has Icon"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
+}

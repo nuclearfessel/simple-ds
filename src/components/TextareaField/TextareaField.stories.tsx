@@ -21,9 +21,14 @@ const meta = {
     showDescription: false,
     error: 'Hint',
     showError: false,
+    placeholder: '',
     defaultValue: 'Value',
     disabled: false,
+    rows: 4,
     onChange: fn(),
+  },
+  argTypes: {
+    rows: { control: 'number' },
   },
 } satisfies Meta<typeof TextareaField>
 

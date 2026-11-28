@@ -1,7 +1,9 @@
-import { useId, useState } from 'react'
+import { Accordion } from '../../components/Accordion'
 import { Button } from '../../components/Button'
 import { ButtonGroup } from '../../components/ButtonGroup'
-import { IconButton } from '../../components/IconButton'
+import { Card } from '../../components/Card'
+import { Footer, type FooterProps } from '../../components/Footer'
+import { Header, type HeaderProps } from '../../components/Header'
 import { FormContact, FormNewsletter } from '../forms/FormPatterns'
 import '../patterns.css'
 
@@ -11,32 +13,6 @@ function InfoIcon() {
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
       <path
         d="M12 10.5v6M12 7.5h.01"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4 7h16M4 12h16M4 17h16"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M6 6l12 12M18 6L6 18"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -245,53 +221,20 @@ const defaultFaqItems: AccordionItem[] = [
   },
 ]
 
-/** Page Accordion - Figma `348:13173` */
+/** Page Accordion - Figma `348:13173` (composes Components/Accordion) */
 export function PageAccordion({
   title = 'FAQs',
   subtitle = 'Answers to common questions',
   items = defaultFaqItems,
   allowMultiple = false,
 }: PageAccordionProps) {
-  const [open, setOpen] = useState<Set<number>>(() => new Set([0]))
-
-  function toggle(index: number) {
-    setOpen((prev) => {
-      const next = new Set(allowMultiple ? prev : [])
-      if (prev.has(index)) next.delete(index)
-      else next.add(index)
-      return next
-    })
-  }
-
   return (
     <section className="sds-section sds-section--page">
       <SectionHeading title={title} subtitle={subtitle} align="center" />
-      <div className="sds-section-accordion">
-        {items.map((item, index) => {
-          const isOpen = open.has(index)
-          return (
-            <div
-              key={item.question}
-              className={['sds-section-accordion__item', isOpen && 'sds-section-accordion__item--open']
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <button
-                type="button"
-                className="sds-section-accordion__summary"
-                aria-expanded={isOpen}
-                onClick={() => toggle(index)}
-              >
-                <span>{item.question}</span>
-                <span className="sds-section-accordion__chevron" aria-hidden="true" />
-              </button>
-              {isOpen ? (
-                <p className="sds-section__body sds-section-accordion__body">{item.answer}</p>
-              ) : null}
-            </div>
-          )
-        })}
-      </div>
+      <Accordion
+        allowMultiple={allowMultiple}
+        items={items.map((item) => ({ title: item.question, content: item.answer }))}
+      />
     </section>
   )
 }
@@ -361,14 +304,13 @@ export function CardGridIcon({
       <SectionHeading title={title} subtitle={subtitle} />
       <div className="sds-section__grid">
         {cards.map((card) => (
-          <article key={card.title} className="sds-section-card">
-            <div className="sds-section-card__top">
+          <Card key={card.title} body={card.body}>
+            <div className="sds-section-card__lead">
               <div className="sds-section-card__icon" aria-hidden="true">
                 <InfoIcon />
               </div>
-              <h3 className="sds-section-card__title">{card.title}</h3>
+              <h3 className="sds-card__heading">{card.title}</h3>
             </div>
-            <p className="sds-section-card__body">{card.body}</p>
             <ButtonGroup align="start">
               <Button size="small" variant="neutral">
                 {card.primaryLabel ?? 'Button'}
@@ -379,7 +321,7 @@ export function CardGridIcon({
                 </Button>
               ) : null}
             </ButtonGroup>
-          </article>
+          </Card>
         ))}
       </div>
     </section>
@@ -435,128 +377,12 @@ export function PanelImageContentReverse(props: Omit<PanelImageContentProps, 're
   return <PanelImageContent {...props} reverse />
 }
 
-export type HeaderPatternProps = {
-  brand?: string
-  navItems?: string[]
-  signInLabel?: string
-  signUpLabel?: string
-  defaultOpen?: boolean
-}
+export type HeaderPatternProps = HeaderProps
 
-/** Header - Figma `2287:22651` */
-export function HeaderPattern({
-  brand = 'Simple DS',
-  navItems = ['Products', 'Solutions', 'Community', 'Resources', 'Pricing', 'Contact'],
-  signInLabel = 'Sign in',
-  signUpLabel = 'Sign up',
-  defaultOpen = false,
-}: HeaderPatternProps) {
-  const [open, setOpen] = useState(defaultOpen)
-  const [active, setActive] = useState(navItems[0] ?? '')
-  const navId = useId()
+/** @deprecated Use `Header` from components — Figma `7717:3642` */
+export const HeaderPattern = Header
 
-  return (
-    <header className={['sds-header', open && 'sds-header--open'].filter(Boolean).join(' ')}>
-      <div className="sds-header__bar">
-        <p className="sds-header__brand">{brand}</p>
-        <nav className="sds-header__nav sds-header__nav--desktop" aria-label="Primary">
-          <ul>
-            {navItems.map((item) => (
-              <li key={item}>
-                <a
-                  href={`#${item.toLowerCase()}`}
-                  className={active === item ? 'is-active' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setActive(item)
-                  }}
-                >
-                  {item}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="sds-header__actions">
-          <Button size="small" variant="subtle">
-            {signInLabel}
-          </Button>
-          <Button size="small" variant="primary">
-            {signUpLabel}
-          </Button>
-          <IconButton
-            className="sds-header__menu-toggle"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls={navId}
-            variant="subtle"
-            icon={open ? <CloseIcon /> : <MenuIcon />}
-            onClick={() => setOpen((v) => !v)}
-          />
-        </div>
-      </div>
-      <nav id={navId} className="sds-header__nav sds-header__nav--mobile" aria-label="Mobile">
-        <ul>
-          {navItems.map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item.toLowerCase()}`}
-                className={active === item ? 'is-active' : undefined}
-                onClick={(e) => {
-                  e.preventDefault()
-                  setActive(item)
-                  setOpen(false)
-                }}
-              >
-                {item}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
-  )
-}
+export type FooterPatternProps = FooterProps
 
-export type FooterPatternProps = {
-  brand?: string
-  columns?: Array<{ title: string; links: string[] }>
-}
-
-const defaultFooterColumns = [
-  { title: 'Use cases', links: ['UI design', 'UX design', 'Wireframing', 'Diagramming'] },
-  { title: 'Explore', links: ['Design', 'Prototyping', 'Development', 'Design systems'] },
-  { title: 'Resources', links: ['Blog', 'Best practices', 'Colors', 'Color wheel'] },
-  { title: 'Company', links: ['About us', 'Careers', 'Newsroom', 'Contact'] },
-]
-
-/** Footer - Figma `321:11357` */
-export function FooterPattern({
-  brand = 'Simple DS',
-  columns = defaultFooterColumns,
-}: FooterPatternProps) {
-  return (
-    <footer className="sds-footer">
-      <div className="sds-footer__brand">
-        <p className="sds-footer__brand-name">{brand}</p>
-        <p className="sds-footer__brand-body">Token-driven components and patterns for product UI.</p>
-      </div>
-      <div className="sds-footer__columns">
-        {columns.map((col) => (
-          <div key={col.title} className="sds-footer__col">
-            <p className="sds-footer__title">{col.title}</p>
-            {col.links.map((link) => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
-                onClick={(e) => e.preventDefault()}
-              >
-                {link}
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
-    </footer>
-  )
-}
+/** @deprecated Use `Footer` from components — Figma `7717:4142` */
+export const FooterPattern = Footer

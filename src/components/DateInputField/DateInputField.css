@@ -1,0 +1,10 @@
+/* Date Input — Figma `4302:7505`: label/description regular weight, body medium. */
+.sds-date-input-field .sds-field__label,
+.sds-date-input-field .sds-field__description {
+  font-size: var(--body-size-medium);
+  font-weight: var(--weight-regular);
+}
+
+.sds-date-input-field__control {
+  min-height: var(--scale-07);
+}

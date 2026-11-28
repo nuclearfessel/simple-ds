@@ -13,15 +13,30 @@
     "figma": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fileKey", "nodeId"],
+      "required": ["fileKey", "source"],
       "properties": {
-        "fileKey": { "type": "string", "minLength": 1 },
+        "source": {
+          "type": "string",
+          "enum": ["figma", "code"],
+          "description": "figma = Components library node; code = Composition-guide / code-only primitive"
+        },
+        "fileKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Components file key, or composition-guide for code-only"
+        },
         "nodeId": {
           "type": "string",
           "pattern": "^[0-9]+:[0-9]+$",
-          "description": "Figma node id as colon form (e.g. 4185:3778)"
+          "description": "Figma node id as colon form (e.g. 4185:3778). Required when source is figma."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "figma" } } },
+          "then": { "required": ["nodeId"] }
+        }
+      ]
     },
     "storybook": {
       "type": "object",

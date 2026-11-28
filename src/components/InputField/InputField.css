@@ -1,5 +1,3 @@
 ﻿.sds-input-field__control {
   min-height: var(--scale-07);
-  padding: var(--space-300) var(--space-400);
-  min-width: calc(var(--space-800) * 3.75);
 }

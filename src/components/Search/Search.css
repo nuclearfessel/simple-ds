@@ -1,0 +1,73 @@
+/* Search — Figma `2236:14989`: pill control, 16px trailing icon, pad 12/16. */
+.sds-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-width: calc(var(--space-800) * 3.75);
+  box-sizing: border-box;
+}
+
+.sds-search__control {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: var(--scale-07);
+  /* Reserve trailing icon slot (16) + right pad (16) */
+  padding: var(--space-300) calc(var(--space-400) + var(--space-400)) var(--space-300)
+    var(--space-400);
+  border-radius: var(--radius-full);
+  width: 100%;
+}
+
+.sds-search__icon,
+.sds-search__clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-400);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--space-400);
+  height: var(--space-400);
+  min-width: var(--space-400);
+  min-height: var(--space-400);
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.sds-search__icon {
+  color: var(--text-default-secondary);
+  pointer-events: none;
+}
+
+.sds-search__clear {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-default-secondary);
+  cursor: pointer;
+}
+
+.sds-search__clear:focus-visible {
+  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
+  outline-offset: var(--space-050);
+}
+
+.sds-search__clear svg,
+.sds-search__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sds-search--disabled .sds-search__control {
+  background-color: var(--background-disabled-default);
+  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-disabled-default);
+  color: var(--text-disabled-on-disabled);
+  cursor: not-allowed;
+}
+
+.sds-search--disabled .sds-search__icon {
+  color: var(--text-disabled-on-disabled);
+}

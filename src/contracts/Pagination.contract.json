@@ -1,0 +1,50 @@
+{
+  "name": "Pagination",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "9762:899"
+  },
+  "storybook": {
+    "title": "Components/Pagination"
+  },
+  "props": [
+    {
+      "name": "current",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "total",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
+}

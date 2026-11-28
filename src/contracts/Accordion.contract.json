@@ -1,0 +1,72 @@
+{
+  "name": "Accordion",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "7753:4779"
+  },
+  "storybook": {
+    "title": "Components/Accordion"
+  },
+  "props": [
+    {
+      "name": "title",
+      "bindings": {
+        "figma": {
+          "pairWith": "Title"
+        }
+      }
+    },
+    {
+      "name": "content",
+      "bindings": {
+        "figma": {
+          "pairWith": "Content"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "allowMultiple",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "defaultOpenIndexes",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible"
+  ]
+}

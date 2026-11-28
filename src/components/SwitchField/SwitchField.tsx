@@ -31,29 +31,27 @@ export function SwitchField({
         .join(' ')}
       htmlFor={fieldId}
     >
-      <span className="sds-switch-field__control">
-        <input
-          id={fieldId}
-          type="checkbox"
-          role="switch"
-          className="sds-switch-field__input"
-          disabled={disabled}
-          checked={checked}
-          aria-describedby={showDescription ? descriptionId : undefined}
-          {...rest}
-        />
-        <span className="sds-switch-field__track" aria-hidden="true">
-          <span className="sds-switch-field__thumb" />
+      <span className="sds-switch-field__row">
+        {showLabel ? <span className="sds-switch-field__label">{label}</span> : null}
+        <span className="sds-switch-field__control">
+          <input
+            id={fieldId}
+            type="checkbox"
+            role="switch"
+            className="sds-switch-field__input"
+            disabled={disabled}
+            checked={checked}
+            aria-describedby={showDescription ? descriptionId : undefined}
+            {...rest}
+          />
+          <span className="sds-switch-field__track" aria-hidden="true">
+            <span className="sds-switch-field__thumb" />
+          </span>
         </span>
       </span>
-      {showLabel || showDescription ? (
-        <span className="sds-switch-field__copy">
-          {showLabel ? <span className="sds-switch-field__label">{label}</span> : null}
-          {showDescription ? (
-            <span className="sds-switch-field__description" id={descriptionId}>
-              {description}
-            </span>
-          ) : null}
+      {showDescription ? (
+        <span className="sds-switch-field__description" id={descriptionId}>
+          {description}
         </span>
       ) : null}
     </label>

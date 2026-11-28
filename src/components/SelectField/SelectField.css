@@ -1,12 +1,16 @@
+/* Select Field control — Figma `2136:2336`: pad 12/16, fixed chevron slot (no shift). */
 .sds-select-field__control-wrap {
   position: relative;
-  display: flex;
+  display: block;
+  align-self: stretch;
   width: 100%;
+  min-height: var(--scale-07);
 }
 
 .sds-select-field__control {
   min-height: var(--scale-07);
-  padding: var(--space-300) var(--space-800) var(--space-300) var(--space-400);
+  padding: var(--space-300) calc(var(--space-400) + var(--space-400)) var(--space-300)
+    var(--space-400);
   background-image: none;
 }
 
@@ -15,10 +19,16 @@
   position: absolute;
   top: 50%;
   right: var(--space-400);
+  box-sizing: border-box;
   width: var(--space-200);
   height: var(--space-200);
+  margin-top: calc(var(--space-050) * -1);
   border-right: var(--stroke-border) solid var(--text-default-secondary);
   border-bottom: var(--stroke-border) solid var(--text-default-secondary);
-  transform: translateY(-70%) rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
   pointer-events: none;
+}
+
+.sds-select-field__control-wrap:has(.sds-select-field__control:disabled)::after {
+  border-color: var(--text-disabled-on-disabled);
 }

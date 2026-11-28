@@ -1,0 +1,33 @@
+.sds-image {
+  display: block;
+  box-sizing: border-box;
+}
+
+.sds-image--1-1 {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.sds-image--16-9 {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sds-image--4-3 {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.sds-image--fill {
+  width: 100%;
+  object-fit: cover;
+}
+
+.sds-image--natural {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}

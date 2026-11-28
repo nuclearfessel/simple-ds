@@ -1,6 +1,7 @@
 {
   "name": "CheckboxField",
   "figma": {
+    "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
     "nodeId": "9762:1441"
   },
@@ -8,19 +9,88 @@
     "title": "Components/CheckboxField"
   },
   "props": [
-    { "name": "disabled", "bindings": { "figma": { "pairWith": "State" } } },
+    {
+      "name": "disabled",
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
+    },
     {
       "name": "valueType",
-      "values": ["unchecked", "checked", "indeterminate"],
-      "bindings": { "figma": { "pairWith": "Value Type" } }
+      "values": [
+        "unchecked",
+        "checked",
+        "indeterminate"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Value Type"
+        }
+      }
     },
-    { "name": "label", "bindings": { "figma": { "pairWith": "Label" } } },
-    { "name": "description", "bindings": { "figma": { "pairWith": "Description" } } },
-    { "name": "showDescription", "bindings": { "figma": { "omit": true } } },
-    { "name": "onChange", "bindings": { "figma": { "omit": true } } },
-    { "name": "className", "bindings": { "figma": { "omit": true } } },
-    { "name": "name", "bindings": { "figma": { "omit": true } } },
-    { "name": "id", "bindings": { "figma": { "omit": true } } }
+    {
+      "name": "label",
+      "bindings": {
+        "figma": {
+          "pairWith": "Label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "bindings": {
+        "figma": {
+          "pairWith": "Description"
+        }
+      }
+    },
+    {
+      "name": "showDescription",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "name",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "id",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
   ],
-  "behaviors": ["disabled", "checked", "indeterminate", "focus-visible"]
+  "behaviors": [
+    "disabled",
+    "checked",
+    "indeterminate",
+    "focus-visible"
+  ]
 }

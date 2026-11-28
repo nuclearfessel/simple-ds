@@ -10,6 +10,28 @@ export type CheckboxFieldProps = {
   valueType?: CheckboxValue
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'checked' | 'defaultChecked'>
 
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 11 7" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M1 3.5l3 3L10 1"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function MinusIcon() {
+  return (
+    <svg viewBox="0 0 10 2" fill="none" aria-hidden="true" focusable="false">
+      <path d="M1 1h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 /** Checkbox Field - Figma `9762:1441` */
 export function CheckboxField({
   label = 'Label',
@@ -35,53 +57,45 @@ export function CheckboxField({
         .join(' ')}
       htmlFor={fieldId}
     >
-      <span className="sds-choice__control">
-        <input
-          id={fieldId}
-          type="checkbox"
-          className="sds-choice__input"
-          disabled={disabled}
-          checked={checked || indeterminate}
-          aria-checked={indeterminate ? 'mixed' : checked}
-          aria-describedby={showDescription ? descriptionId : undefined}
-          ref={(el) => {
-            if (el) el.indeterminate = indeterminate
-          }}
-          onChange={onChange}
-          {...rest}
-        />
-        <span className="sds-choice__box" aria-hidden="true">
-          {valueType === 'checked' ? (
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M5 12.5l5 5L19 7"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          ) : null}
-          {valueType === 'indeterminate' ? (
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M6 12h12"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : null}
+      <span className="sds-choice__row">
+        <span className="sds-choice__control">
+          <input
+            id={fieldId}
+            type="checkbox"
+            className="sds-choice__input"
+            disabled={disabled}
+            checked={checked || indeterminate}
+            aria-checked={indeterminate ? 'mixed' : checked}
+            aria-describedby={showDescription ? descriptionId : undefined}
+            ref={(el) => {
+              if (el) el.indeterminate = indeterminate
+            }}
+            onChange={onChange}
+            {...rest}
+          />
+          <span className="sds-choice__box" aria-hidden="true">
+            {valueType === 'checked' ? (
+              <span className="sds-choice__icon sds-choice__icon--check">
+                <CheckIcon />
+              </span>
+            ) : null}
+            {valueType === 'indeterminate' ? (
+              <span className="sds-choice__icon sds-choice__icon--minus">
+                <MinusIcon />
+              </span>
+            ) : null}
+          </span>
         </span>
-      </span>
-      <span className="sds-choice__copy">
         <span className="sds-choice__label">{label}</span>
-        {showDescription ? (
+      </span>
+      {showDescription ? (
+        <span className="sds-choice__row">
+          <span className="sds-choice__spacer" aria-hidden="true" />
           <span className="sds-choice__description" id={descriptionId}>
             {description}
           </span>
-        ) : null}
-      </span>
+        </span>
+      ) : null}
     </label>
   )
 }

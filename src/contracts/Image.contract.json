@@ -1,0 +1,52 @@
+{
+  "name": "Image",
+  "figma": {
+    "source": "code",
+    "fileKey": "c4gC14LDU788zhrMOZQk35"
+  },
+  "storybook": {
+    "title": "Components/Image"
+  },
+  "props": [
+    {
+      "name": "aspect",
+      "values": [
+        "1-1",
+        "16-9",
+        "4-3",
+        "fill",
+        "natural"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Aspect"
+        }
+      }
+    },
+    {
+      "name": "alt",
+      "bindings": {
+        "figma": {
+          "pairWith": "Alt"
+        }
+      }
+    },
+    {
+      "name": "src",
+      "bindings": {
+        "figma": {
+          "pairWith": "Src"
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

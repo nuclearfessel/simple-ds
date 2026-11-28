@@ -1,0 +1,130 @@
+.sds-tooltip {
+  /* Figma: 8×8 rotated 45° → absolute bounds 8√2 */
+  --sds-tooltip-beak-box: calc(var(--space-200) * 1.41421356237);
+  --sds-tooltip-beak-square: var(--space-200);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--space-200) var(--space-300);
+  border: var(--stroke-border) solid var(--border-neutral-secondary);
+  border-radius: var(--radius-200);
+  background-color: var(--background-default-default);
+  font-family: var(--family-sans), system-ui, sans-serif;
+  color: var(--text-default-default);
+  overflow: visible;
+  /*
+   * Figma Drop Shadow/200 resolved on Tooltip:
+   * 0 1px 4px rgba(12,12,13,0.05) + 0 1px 4px rgba(12,12,13,0.10)
+   * Use filter so the shadow follows the beak silhouette (box-shadow cannot).
+   */
+  filter:
+    drop-shadow(0 var(--depth-025) var(--depth-100) rgb(12 12 13 / 0.05))
+    drop-shadow(0 var(--depth-025) var(--depth-100) rgb(12 12 13 / 0.1));
+}
+
+.sds-tooltip__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  text-align: center;
+}
+
+.sds-tooltip__title {
+  margin: 0;
+  font-size: var(--scale-03);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-normal);
+}
+
+.sds-tooltip__body {
+  margin: 0;
+  font-size: var(--scale-02);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-normal);
+}
+
+/* Wrapper sized to the rotated paint box (~11.31×11.31) */
+.sds-tooltip__beak {
+  position: absolute;
+  z-index: 0;
+  width: var(--sds-tooltip-beak-box);
+  height: var(--sds-tooltip-beak-box);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sds-tooltip__beak-stroke,
+.sds-tooltip__beak-fill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sds-tooltip-beak-square);
+  height: var(--sds-tooltip-beak-square);
+  margin: calc(var(--sds-tooltip-beak-square) / -2) 0 0
+    calc(var(--sds-tooltip-beak-square) / -2);
+  box-sizing: border-box;
+  transform: rotate(45deg);
+}
+
+.sds-tooltip__beak-stroke {
+  background-color: var(--border-neutral-secondary);
+}
+
+.sds-tooltip__beak-fill {
+  background-color: var(--background-default-default);
+}
+
+/*
+ * Center diamond on the bubble edge (Figma: ~5.36px tip outside, ~5.95px overlap).
+ * Nudge fill toward the bubble so the outer tip keeps a 1px stroke.
+ */
+.sds-tooltip--top .sds-tooltip__beak {
+  bottom: calc(var(--sds-tooltip-beak-box) / -2);
+  left: 50%;
+  margin-left: calc(var(--sds-tooltip-beak-box) / -2);
+}
+
+.sds-tooltip--top .sds-tooltip__beak-fill {
+  transform: rotate(45deg) translate(calc(var(--stroke-border) * -1), calc(var(--stroke-border) * -1));
+}
+
+.sds-tooltip--bottom .sds-tooltip__beak {
+  top: calc(var(--sds-tooltip-beak-box) / -2);
+  left: 50%;
+  margin-left: calc(var(--sds-tooltip-beak-box) / -2);
+}
+
+.sds-tooltip--bottom .sds-tooltip__beak-fill {
+  transform: rotate(45deg) translate(var(--stroke-border), var(--stroke-border));
+}
+
+.sds-tooltip--left .sds-tooltip__beak {
+  right: calc(var(--sds-tooltip-beak-box) / -2);
+  top: 50%;
+  margin-top: calc(var(--sds-tooltip-beak-box) / -2);
+}
+
+.sds-tooltip--left .sds-tooltip__beak-fill {
+  transform: rotate(45deg) translate(calc(var(--stroke-border) * -1), var(--stroke-border));
+}
+
+.sds-tooltip--right .sds-tooltip__beak {
+  left: calc(var(--sds-tooltip-beak-box) / -2);
+  top: 50%;
+  margin-top: calc(var(--sds-tooltip-beak-box) / -2);
+}
+
+.sds-tooltip--right .sds-tooltip__beak-fill {
+  transform: rotate(45deg) translate(var(--stroke-border), calc(var(--stroke-border) * -1));
+}
+
+.sds-tooltip--left .sds-tooltip__content,
+.sds-tooltip--right .sds-tooltip__content {
+  align-items: flex-start;
+  text-align: left;
+}

@@ -21,12 +21,17 @@ const meta = {
     variant: 'primary',
     size: 'medium',
     disabled: false,
+    type: 'button',
     onClick: fn(),
   },
   argTypes: {
     icon: { control: false },
     variant: { control: 'select', options: ['primary', 'neutral', 'subtle'] },
     size: { control: 'select', options: ['medium', 'small'] },
+    type: {
+      control: 'select',
+      options: ['button', 'submit', 'reset'],
+    },
   },
 } satisfies Meta<typeof IconButton>
 

@@ -1,0 +1,84 @@
+{
+  "name": "Dialog",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "192:31534"
+  },
+  "storybook": {
+    "title": "Components/Dialog"
+  },
+  "props": [
+    {
+      "name": "type",
+      "values": [
+        "card",
+        "bottomSheet"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Type"
+        }
+      }
+    },
+    {
+      "name": "open",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "title",
+      "bindings": {
+        "figma": {
+          "pairWith": "Heading"
+        }
+      }
+    },
+    {
+      "name": "dismissible",
+      "bindings": {
+        "figma": {
+          "pairWith": "Dismissible"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onClose",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "contained",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible"
+  ]
+}

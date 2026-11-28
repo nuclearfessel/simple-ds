@@ -24,7 +24,14 @@ const meta = {
     placeholder: 'Placeholder',
     defaultValue: 'Value',
     disabled: false,
+    type: 'text',
     onChange: fn(),
+  },
+  argTypes: {
+    type: {
+      control: 'select',
+      options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search'],
+    },
   },
 } satisfies Meta<typeof InputField>
 

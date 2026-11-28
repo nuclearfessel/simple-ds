@@ -1,0 +1,45 @@
+{
+  "name": "Navigation",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "2194:14984"
+  },
+  "storybook": {
+    "title": "Components/Navigation"
+  },
+  "props": [
+    {
+      "name": "direction",
+      "values": [
+        "row",
+        "column"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Direction"
+        }
+      }
+    },
+    {
+      "name": "links",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "focus-visible",
+    "hover"
+  ]
+}

@@ -15,9 +15,9 @@
   overflow: hidden;
   transform: translateZ(0);
   font-family: var(--family-sans), system-ui, sans-serif;
-  font-size: var(--scale-03);
-  font-weight: var(--weight-regular);
-  line-height: var(--line-height-control);
+  font-size: var(--body-size-medium);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-normal);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -32,15 +32,15 @@
   outline-offset: var(--space-050);
 }
 
-/* Padding absorbs former border so hit size matches Figma */
+/* Figma Button medium: pad 12, gap 8, icon 16 → ~46px tall */
 .sds-button--medium {
-  min-height: var(--scale-07);
-  padding: calc(var(--space-300) + var(--stroke-border));
+  min-height: calc(var(--space-300) * 2 + var(--body-size-medium) * 1.4);
+  padding: var(--space-300);
 }
 
 .sds-button--small {
-  min-height: var(--scale-06);
-  padding: calc(var(--space-200) + var(--stroke-border));
+  min-height: calc(var(--space-200) * 2 + var(--body-size-medium) * 1.4);
+  padding: var(--space-200);
 }
 
 .sds-button__label {
@@ -52,8 +52,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--icon-small);
-  height: var(--icon-small);
+  width: var(--space-400);
+  height: var(--space-400);
+  min-width: var(--space-400);
+  min-height: var(--space-400);
   flex-shrink: 0;
 }
 

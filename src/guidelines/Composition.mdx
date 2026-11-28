@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Guidelines/Composition" />
+
+# Composition
+
+Developer guidance from the **Composition guide** in Simple DS - Components. There are no grid styles in Figma - layouts use auto layout. These rules are represented in Storybook.
+
+## Flex layout
+
+SDS uses Flex for layout. Two components:
+
+1. **Flex** - container that snaps widths responsively. Must explicitly wrap.
+2. **FlexItem** - optional explicit child layout.
+
+By default any child of Flex is an item; use FlexItem when you need an explicit span.
+
+### Flex grid
+
+| Value | Role |
+| --- | --- |
+| Auto | Default flow |
+| Quarter | Four columns |
+| Third | Three columns |
+| Half | Two columns |
+
+### FlexItem span
+
+| Value | Role |
+| --- | --- |
+| Minor | Narrow span |
+| Major | Wide span |
+| Half | Half row |
+| Full | Full row |
+
+Spans change at breakpoints and become **full width on mobile**. On tablet, prefer quarter or thirds.
+
+Parents own spacing between bands. Components do not add outer margin.
+
+## Cards and accordion items
+
+Figma sets may show a fixed width (for example Card 440, Accordion Item 640). In product, **the parent auto layout owns width**.
+
+## Image (code)
+
+Images are not Figma components; they exist in code.
+
+- Size applies to max height.
+- Images scale to that height at the chosen aspect ratio, covering and centered.
+- Aspects: `1:1`, `16:9`, `4:3`, `fill`, `natural`.
+- **Fill** keeps aspect while scaling 100% horizontally.
+- **Natural** does not force scale; max-width 100%.
+
+## Text
+
+Prefer Foundations type variables for lasting styles. Use inline strong / emphasis / underline for body content, not for entire long strings.
+
+## Examples
+
+Full-page compositions live on the Figma **Examples** page (Desktop / Mobile). Storybook Examples compose shipped components and section patterns the same way - see the Examples backlog after core components ship.

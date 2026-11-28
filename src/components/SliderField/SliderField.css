@@ -1,0 +1,91 @@
+/* Slider Field — Figma `589:17676`: gap 12, label weight regular, track 8 / knobs 16. */
+.sds-slider-field {
+  gap: var(--space-300);
+  min-width: calc(var(--space-800) * 3.75);
+}
+
+.sds-slider-field .sds-field__label,
+.sds-slider-field .sds-field__description {
+  font-size: var(--body-size-medium);
+  font-weight: var(--weight-regular);
+}
+
+.sds-slider-field .sds-field__description {
+  color: var(--text-default-secondary);
+}
+
+.sds-slider-field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-100);
+  width: 100%;
+}
+
+.sds-slider-field__value {
+  margin: 0;
+  font-size: var(--body-size-small);
+  font-weight: var(--weight-regular);
+  color: var(--text-default-default);
+  line-height: var(--line-height-normal);
+}
+
+.sds-slider-field__control {
+  display: block;
+  width: 100%;
+  height: var(--space-400);
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sds-slider-field__control:focus-visible {
+  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
+  outline-offset: var(--space-100);
+}
+
+.sds-slider-field__control:disabled {
+  cursor: not-allowed;
+}
+
+.sds-slider-field__control::-webkit-slider-runnable-track {
+  height: var(--space-150);
+  border-radius: var(--radius-full);
+  background: var(--background-neutral-tertiary);
+}
+
+.sds-slider-field__control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--space-400);
+  height: var(--space-400);
+  margin-top: calc((var(--space-150) - var(--space-400)) / 2);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--background-neutral-default);
+  box-shadow: 0 0 0 var(--stroke-border) var(--border-default-default);
+}
+
+.sds-slider-field__control:disabled::-webkit-slider-thumb {
+  background: var(--background-disabled-default);
+  box-shadow: 0 0 0 var(--stroke-border) var(--border-disabled-default);
+}
+
+.sds-slider-field__control::-moz-range-track {
+  height: var(--space-150);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--background-neutral-tertiary);
+}
+
+.sds-slider-field__control::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--space-400);
+  height: var(--space-400);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--background-neutral-default);
+  box-shadow: 0 0 0 var(--stroke-border) var(--border-default-default);
+}

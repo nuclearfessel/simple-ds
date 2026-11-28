@@ -1,12 +1,28 @@
 import type { Preview } from '@storybook/react-vite'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import '../src/styles/generated/tokens.css'
 import '../src/styles/type-rhythm.css'
-import { BackToTop } from './BackToTop'
 import { DocsContainer } from './DocsContainer'
+import { simpleDsTheme } from './theme'
 import './storybook.css'
 
+// Semantic color tokens (including card borders) only resolve under data-theme.
+if (typeof document !== 'undefined' && !document.documentElement.getAttribute('data-theme')) {
+  document.documentElement.setAttribute('data-theme', 'sds-light')
+}
+
 const preview: Preview = {
+  // HTML-attribute booleans (e.g. InputHTMLAttributes.disabled) show as
+  // "Set boolean" until a value exists. Seed false + force the same toggle
+  // used on Button Primary / showLabel.
+  args: {
+    disabled: false,
+  },
+  argTypes: {
+    disabled: {
+      control: 'boolean',
+    },
+  },
   parameters: {
     layout: 'centered',
     controls: {
@@ -16,6 +32,7 @@ const preview: Preview = {
       },
     },
     docs: {
+      theme: simpleDsTheme,
       container: DocsContainer,
       toc: {
         headingSelector: 'h2, h3',
@@ -33,7 +50,7 @@ const preview: Preview = {
           'Introduction',
           'Get started',
           'Guidelines',
-          ['Naming', 'Spacing and rhythm', 'Writing style'],
+          ['Naming', 'Spacing and rhythm', 'Writing style', 'Composition'],
           'Foundations',
           [
             'Overview',
@@ -47,19 +64,40 @@ const preview: Preview = {
           'Components',
           [
             'Overview',
+            'Accordion',
             'Button',
             'ButtonDanger',
             'ButtonGroup',
+            'Card',
             'CheckboxField',
+            'DateInputField',
+            'DatePickerField',
+            'Dialog',
+            'Flex',
+            'FlexItem',
+            'Footer',
+            'Header',
             'IconButton',
+            'Image',
             'InputField',
+            'Menu',
+            'MenuItem',
+            'Navigation',
+            'Notification',
+            'Pagination',
             'RadioField',
+            'Search',
             'SelectField',
+            'SliderField',
             'SwitchField',
+            'Tabs',
             'Tag',
             'TextareaField',
             'TextLink',
+            'Tooltip',
           ],
+          'Examples',
+          ['Overview'],
           'Forms',
           [
             'Overview',
@@ -98,16 +136,11 @@ const preview: Preview = {
     (Story, context) => {
       const theme = (context.globals.theme as string) || 'sds-light'
 
-      useEffect(() => {
+      useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme)
       }, [theme])
 
-      return (
-        <>
-          <Story />
-          <BackToTop />
-        </>
-      )
+      return <Story />
     },
   ],
 }

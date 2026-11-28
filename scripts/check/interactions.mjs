@@ -206,10 +206,29 @@ async function main() {
     for (const story of stories) {
       pageErrors.length = 0
       const url = `http://${HOST}:${port}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`
-      await page.goto(url, { waitUntil: 'networkidle' })
-      await page.waitForSelector('#storybook-root', { timeout: 15000 })
-      // Allow play() to finish
-      await new Promise((r) => setTimeout(r, 400))
+      try {
+        await page.goto(url, { waitUntil: 'networkidle' })
+        // Storybook may keep the root attached but not "visible" while play/decorators settle.
+        await page.waitForSelector('#storybook-root', { state: 'attached', timeout: 15000 })
+        await page.waitForFunction(
+          () => {
+            const root = document.querySelector('#storybook-root')
+            const err = document.querySelector('.sb-show-errordisplay #error-message')
+            const errVisible =
+              err &&
+              window.getComputedStyle(err).display !== 'none' &&
+              (err.textContent || '').trim()
+            return Boolean(errVisible || (root && root.childElementCount > 0))
+          },
+          { timeout: 15000 },
+        )
+        // Allow play() to finish
+        await new Promise((r) => setTimeout(r, 400))
+      } catch (err) {
+        fail(`${story.id}: load - ${String(err.message || err).split('\n')[0]}`)
+        failed++
+        continue
+      }
 
       const status = await page.evaluate(() => {
         const root = document.querySelector('#storybook-root')

@@ -1,0 +1,43 @@
+{
+  "name": "FlexItem",
+  "figma": {
+    "source": "code",
+    "fileKey": "c4gC14LDU788zhrMOZQk35"
+  },
+  "storybook": {
+    "title": "Components/FlexItem"
+  },
+  "props": [
+    {
+      "name": "span",
+      "values": [
+        "minor",
+        "major",
+        "half",
+        "full"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "Span"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": []
+}

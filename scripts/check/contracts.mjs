@@ -26,15 +26,21 @@ function validateContractShape(contract, file) {
   if (!contract.name || typeof contract.name !== 'string') {
     errors.push(`${file}: missing name`)
   }
-  if (!contract.figma?.fileKey || !contract.figma?.nodeId) {
-    errors.push(`${file}: figma.fileKey and figma.nodeId required`)
-  } else {
+  const figmaSource = contract.figma?.source
+  if (figmaSource !== 'figma' && figmaSource !== 'code') {
+    errors.push(`${file}: figma.source must be "figma" or "code"`)
+  }
+  if (!contract.figma?.fileKey) {
+    errors.push(`${file}: figma.fileKey required`)
+  } else if (figmaSource === 'figma') {
     if (contract.figma.fileKey !== COMPONENTS_FILE_KEY) {
       errors.push(`${file}: unexpected figma.fileKey ${contract.figma.fileKey}`)
     }
-    if (!/^\d+:\d+$/.test(contract.figma.nodeId)) {
-      errors.push(`${file}: invalid figma.nodeId ${contract.figma.nodeId}`)
+    if (!contract.figma.nodeId || !/^\d+:\d+$/.test(contract.figma.nodeId)) {
+      errors.push(`${file}: figma.nodeId required for source figma`)
     }
+  } else if (figmaSource === 'code' && contract.figma.nodeId) {
+    errors.push(`${file}: code-source contracts must omit figma.nodeId`)
   }
   if (!contract.storybook?.title?.startsWith('Components/')) {
     errors.push(`${file}: storybook.title must start with Components/`)
