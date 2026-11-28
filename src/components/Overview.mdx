@@ -4,28 +4,31 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Components
 
-React implementations of **Simple DS — Components**, styled with Foundations tokens.
+React implementations of **Simple DS — Components**, styled only with Foundations tokens. Each component has Autodocs (props, Controls) and stories for key states. Toggle **Light / Dark** in the toolbar and open the Accessibility panel while you review.
 
-Toggle **Light / Dark** in the toolbar. Each component has Autodocs (props table + interactive controls) under its Docs tab.
+## How to use this library
+
+1. Pick the smallest component that fits the job (a `Button`, not a one-off `<button>` with local color).
+2. Prefer semantic tokens already wired into the component — override via props, not one-off CSS, when variants exist.
+3. Compose fields into [Forms](?path=/docs/forms-overview--docs) and page bands into [Sections](?path=/docs/sections-overview--docs) instead of re-spacing everything by hand.
+4. Follow [Naming](?path=/docs/guidelines-naming--docs) and [Writing style](?path=/docs/guidelines-writing-style--docs) for props, labels, and default copy.
 
 ## Available
 
-| Component | Figma | Notes |
+| Component | When to use | Figma |
 | --- | --- | --- |
-| [Button](?path=/docs/components-button--docs) | `4185:3778` | Primary / Neutral / Subtle × Medium / Small |
-| [IconButton](?path=/docs/components-iconbutton--docs) | `11:11508` | Icon-only actions; requires `aria-label` |
-| [ButtonDanger](?path=/docs/components-buttondanger--docs) | `185:852` | Destructive Primary / Subtle |
-| [InputField](?path=/docs/components-inputfield--docs) | `2136:2263` | Label, description, error |
-| [TextareaField](?path=/docs/components-textareafield--docs) | `9762:3088` | Multi-line field |
-| [SelectField](?path=/docs/components-selectfield--docs) | `2136:2336` | Native select styling |
-| [CheckboxField](?path=/docs/components-checkboxfield--docs) | `9762:1441` | Checked / Unchecked / Indeterminate |
-| [RadioField](?path=/docs/components-radiofield--docs) | `9762:1412` | Group with shared `name` |
-| [SwitchField](?path=/docs/components-switchfield--docs) | `9762:1902` | Toggle (`role="switch"`) |
-| [Tag](?path=/docs/components-tag--docs) | `56:8830` | Schemes × Primary / Secondary |
-| [ButtonGroup](?path=/docs/components-buttongroup--docs) | `2072:9432` | Action alignment |
-| [TextLink](?path=/docs/components-textlink--docs) | `2087:8483` | Inline text action |
-
-Also see composed **[Forms](?path=/docs/forms-overview--docs)** and **[Sections](?path=/docs/sections-overview--docs)** pattern libraries.
+| [Button](?path=/docs/components-button--docs) | Primary actions. Variants Primary / Neutral / Subtle; sizes Medium / Small. | `4185:3778` |
+| [IconButton](?path=/docs/components-iconbutton--docs) | Icon-only actions. Always pass an accessible name (`aria-label`). | `11:11508` |
+| [ButtonDanger](?path=/docs/components-buttondanger--docs) | Destructive confirms (delete, revoke). Use sparingly. | `185:852` |
+| [ButtonGroup](?path=/docs/components-buttongroup--docs) | Align primary / secondary actions in forms and dialogs. | `2072:9432` |
+| [InputField](?path=/docs/components-inputfield--docs) | Single-line text with label, description, and error. | `2136:2263` |
+| [TextareaField](?path=/docs/components-textareafield--docs) | Multi-line text with the same field chrome. | `9762:3088` |
+| [SelectField](?path=/docs/components-selectfield--docs) | Native select with SDS field styling. | `2136:2336` |
+| [CheckboxField](?path=/docs/components-checkboxfield--docs) | Binary or indeterminate choices with label. | `9762:1441` |
+| [RadioField](?path=/docs/components-radiofield--docs) | Exclusive choice in a group (shared `name`). | `9762:1412` |
+| [SwitchField](?path=/docs/components-switchfield--docs) | On/off settings (`role="switch"`). | `9762:1902` |
+| [Tag](?path=/docs/components-tag--docs) | Compact status or category chips. | `56:8830` |
+| [TextLink](?path=/docs/components-textlink--docs) | Inline text actions and navigation affordances. | `2087:8483` |
 
 ## Held for later
 
@@ -34,7 +37,7 @@ Also see composed **[Forms](?path=/docs/forms-overview--docs)** and **[Sections]
 
 ## Still to implement
 
-Search, Notification, Tooltip, Tab, Menu, Accordion, Card, Dialog, Navigation, Pagination, Slider, Calendar/Date fields, Headers/Footers, and page compositions.
+Search, Notification, Tooltip, Tab, Menu, Accordion, Card, Dialog, Navigation, Pagination, Slider, Calendar/Date fields, Headers/Footers as standalone components, and richer page compositions.
 
 ## Local
 

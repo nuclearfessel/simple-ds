@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Select field from Figma `2136:2336`. Native `<select>` with SDS field chrome and chevron affordance.',
+          'Choose one option from a short list. Native `<select>` with SDS field chrome. Figma `2136:2336`.',
       },
     },
   },

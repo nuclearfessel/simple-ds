@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Destructive action button from Figma `185:852`. Variants Primary / Subtle; sizes Medium / Small. Uses danger semantic tokens.',
+          'Destructive actions (delete, revoke). Prefer confirmation nearby; use Subtle when the danger action is secondary. Figma `185:852`.',
       },
     },
   },

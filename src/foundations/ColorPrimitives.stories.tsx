@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Primitive color ramps from Foundations. These feed semantic Background / Text / Border tokens.',
+          'Raw palette ramps (brand, gray, slate, feedback hues). Use them to define semantic tokens — prefer Semantic color in product UI.',
       },
     },
   },

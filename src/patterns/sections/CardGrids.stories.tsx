@@ -9,16 +9,24 @@ const meta = {
     docs: {
       description: {
         component:
-          'Card grid section patterns from Figma Sections → Card Grid Sections. Icon grid published first; image/pricing/testimonial grids can follow.',
+          'Feature / content grids. Icon grid published first — use for equal-weight cards under a short heading.',
       },
     },
   },
 } satisfies Meta
 
 export default meta
-type Story = StoryObj
 
-export const CardGridIconStory: Story = {
+export const Icon: StoryObj<typeof CardGridIcon> = {
   name: 'Card Grid Icon',
-  render: () => <CardGridIcon />,
+  render: (args) => <CardGridIcon {...args} />,
+  args: {
+    title: 'Heading',
+    subtitle: 'Subheading',
+    showSecondaryAction: true,
+  },
+  argTypes: {
+    showSecondaryAction: { control: 'boolean' },
+    cards: { control: 'object' },
+  },
 }

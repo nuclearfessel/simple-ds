@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Guidelines/Writing style" />
+
+# Writing style
+
+## Principle
+
+UI copy in Simple DS should be clear, specific, and short. Labels say what something is; buttons say what happens next. Default strings in components and patterns should already follow these rules so every new instance starts clean.
+
+## Capitalization
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| Headings | Sentence case. Capitalize the first word and proper names only. | `Shipping information`, `Forgot password` |
+| Buttons and links | Sentence case. Lead with a verb when it is an action. | `Sign in`, `Reset password`, `Save shipping information` |
+| Field labels | Sentence case nouns (or short noun phrases). | `Email`, `Full name`, `Delivery note` |
+| Errors and descriptions | Full sentences when they explain; no trailing period on fragments. | `Enter a valid email`, `We ship within 2 working days` |
+
+## Voice
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| Direct address | Prefer “you / your” for product UI, not “the user”. | `I agree to the terms` (checkbox the user affirms) |
+| Buttons | Name the outcome, not the control. | `Register`, not `Submit form` when the outcome is clear |
+| Links | Describe the destination. Never “click here”. | `Forgot password?` |
+| Placeholders | Hint at format or example, not a second label. | `you@example.com` |
+
+## Punctuation and length
+
+| What | Rule | Examples |
+| --- | --- | --- |
+| Periods | Use in helper and error sentences. Skip on labels, buttons, nav, and tags. | Button: `Sign in` — helper: `We ship within 2 working days.` |
+| Questions | Fine on links that ask a next step. | `Forgot password?` |
+| Length | Prefer fewer words. Cut filler (“please”, “kindly”) unless tone truly needs it. | `Save` over `Please save your changes` |
+| Ampersands | Write “and” in UI copy unless space is extremely tight. | `Stroke and icon` |
+
+## Defaults in code
+
+When a story or pattern ships with sample copy, write that copy to these rules. Controls that expose labels should keep examples realistic so designers and engineers see the intended voice in Storybook.

@@ -9,7 +9,8 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'Spacing scale used for padding, gaps, and layout rhythm.',
+        component:
+          'Shared space scale for padding and gaps. Parents own rhythm between siblings — see Guidelines → Spacing and rhythm.',
       },
     },
   },

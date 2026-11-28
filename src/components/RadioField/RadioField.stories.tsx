@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Radio field from Figma `9762:1412`. Group options with a shared `name`; selection is the field value in product code.',
+          'Exclusive choice in a small set. Group options with a shared `name`. Figma `9762:1412`.',
       },
     },
   },

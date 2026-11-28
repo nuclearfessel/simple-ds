@@ -8,20 +8,50 @@ const meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: 'Page section patterns from Figma Sections → Page Sections.',
+        component:
+          'Mid-page modules such as newsletter capture and FAQ accordion. Compose below a hero; parents own space between bands.',
       },
     },
   },
 } satisfies Meta
 
 export default meta
-type Story = StoryObj
 
-export const PageNewsletterStory: Story = {
+export const Newsletter: StoryObj<typeof PageNewsletter> = {
   name: 'Page Newsletter',
-  render: () => <PageNewsletter />,
+  render: (args) => <PageNewsletter {...args} />,
+  args: {
+    title: 'Follow the latest trends',
+    subtitle: 'With our daily newsletter',
+    placeholder: 'you@example.com',
+    submitLabel: 'Submit',
+  },
 }
-export const PageAccordionStory: Story = {
+
+export const Accordion: StoryObj<typeof PageAccordion> = {
   name: 'Page Accordion',
-  render: () => <PageAccordion />,
+  render: (args) => <PageAccordion {...args} />,
+  args: {
+    title: 'FAQs',
+    subtitle: 'Answers to common questions',
+    allowMultiple: false,
+    items: [
+      {
+        question: 'What is Simple DS?',
+        answer: 'A token-driven design system for product UI.',
+      },
+      {
+        question: 'How do themes work?',
+        answer: 'Semantic tokens switch under data-theme light/dark.',
+      },
+      {
+        question: 'Where are forms?',
+        answer: 'Composed patterns live under the Forms section in Storybook.',
+      },
+    ],
+  },
+  argTypes: {
+    allowMultiple: { control: 'boolean' },
+    items: { control: 'object' },
+  },
 }
