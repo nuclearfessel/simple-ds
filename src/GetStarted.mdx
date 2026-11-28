@@ -2,9 +2,27 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 <Meta title="Get started" />
 
-# Get started
-
-Install Simple DS for React apps, or pull **Foundations tokens only** if you are not on React.
+<div className="sds-docs-hero">
+  <p className="sds-docs-kicker">Install</p>
+  <h1>Get started</h1>
+  <p className="sds-docs-lede">
+    Install Simple DS for React apps, or pull Foundations tokens only if you are
+    not on React.
+  </p>
+  <ul className="sds-docs-meta">
+    <li>
+      <a href="https://www.npmjs.com/package/@nuclearfessel/simple-ds">npm</a>
+    </li>
+    <li>
+      <a href="https://github.com/nuclearfessel/simple-ds/packages">
+        GitHub Packages
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/nuclearfessel/simple-ds/releases">Releases</a>
+    </li>
+  </ul>
+</div>
 
 ## Install for React
 
@@ -39,11 +57,14 @@ If your org installs from GitHub Packages instead of (or in addition to) npmjs:
 # //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
 ```
 
-Then the same `npm install` commands work. Each GitHub Release also attaches `.tgz` artifacts you can download from the [Releases](https://github.com/nuclearfessel/simple-ds/releases) page.
+Then the same `npm install` commands work. Each GitHub Release also attaches
+`.tgz` artifacts you can download from the
+[Releases](https://github.com/nuclearfessel/simple-ds/releases) page.
 
 ## Use Foundations tokens (any stack)
 
-Not on React? Install **only** the tokens package and style your own components (Vue, Svelte, Web Components, plain CSS):
+Not on React? Install **only** the tokens package and style your own components
+(Vue, Svelte, Web Components, plain CSS):
 
 ```bash
 npm install @nuclearfessel/simple-ds-tokens
@@ -64,7 +85,8 @@ npm install @nuclearfessel/simple-ds-tokens
 }
 ```
 
-Theme with `data-theme="sds-light"` or `data-theme="sds-dark"` on a root element.
+Theme with `data-theme="sds-light"` or `data-theme="sds-dark"` on a root
+element.
 
 Also available:
 
@@ -74,7 +96,8 @@ Also available:
 | `@nuclearfessel/simple-ds-tokens/scss` | SCSS variables |
 | `@nuclearfessel/simple-ds-tokens/less` | LESS variables |
 
-Browse the scales in [Foundations](?path=/docs/foundations-overview--docs).
+Browse the scales in
+[Foundations](?path=/docs/foundations-overview--docs).
 
 ## When code or design changes
 
@@ -85,4 +108,5 @@ Browse the scales in [Foundations](?path=/docs/foundations-overview--docs).
 | Re-run checks without a PR | Actions → **Check** → Run workflow |
 | Ship consumer packages | `npm run release:version -- 0.2.0` → tag `v0.2.0` → push tag (publishes npm + GitHub Packages) |
 
-Details: [docs/CONTRIBUTING-CHECKS.md](https://github.com/nuclearfessel/simple-ds/blob/master/docs/CONTRIBUTING-CHECKS.md).
+Details:
+[docs/CONTRIBUTING-CHECKS.md](https://github.com/nuclearfessel/simple-ds/blob/master/docs/CONTRIBUTING-CHECKS.md).

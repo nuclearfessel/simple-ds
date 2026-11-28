@@ -26,8 +26,8 @@
   --green-200: #CFF7D3;
   --green-300: #AFF4C6;
   --green-400: #85E0A3;
-  --green-500: #14AE5C;
-  --green-600: #009951;
+  --green-500: #0F8044;
+  --green-600: #008748;
   --green-700: #008043;
   --green-800: #02542D;
   --green-900: #024023;
@@ -65,7 +65,7 @@
   --red-200: #FDD3D0;
   --red-300: #FCB3AD;
   --red-400: #F4776A;
-  --red-500: #EC221F;
+  --red-500: #DE201D;
   --red-600: #C00F0C;
   --red-700: #900B09;
   --red-800: #690807;
@@ -259,25 +259,25 @@
   --text-positive-default: var(--green-800);
   --text-positive-secondary: var(--green-600);
   --text-positive-tertiary: var(--green-500);
-  --text-positive-on-positive: var(--green-100);
+  --text-positive-on-positive: #FFFFFF;
   --text-positive-on-positive-secondary: var(--green-800);
   --text-positive-on-positive-tertiary: var(--green-800);
   --text-warning-default: var(--yellow-900);
   --text-warning-secondary: var(--yellow-700);
   --text-warning-tertiary: var(--yellow-600);
-  --text-warning-on-warning: var(--yellow-1000);
+  --text-warning-on-warning: var(--gray-900);
   --text-warning-on-warning-secondary: var(--yellow-800);
   --text-warning-on-warning-tertiary: var(--yellow-900);
   --text-danger-default: var(--red-700);
   --text-danger-secondary: var(--red-600);
   --text-danger-tertiary: var(--red-500);
-  --text-danger-on-danger: var(--red-100);
+  --text-danger-on-danger: #FFFFFF;
   --text-danger-on-danger-secondary: var(--red-700);
   --text-danger-on-danger-tertiary: var(--red-700);
-  --text-disabled-default: var(--gray-400);
+  --text-disabled-default: var(--gray-500);
   --text-utilities-text-on-overlay: var(--black-1000);
   --text-utilities-text-on-measurement: var(--pink-800);
-  --text-disabled-on-disabled: var(--gray-400);
+  --text-disabled-on-disabled: var(--gray-600);
   --border-default-default: var(--gray-500);
   --border-default-secondary: var(--gray-500);
   --border-default-tertiary: var(--gray-700);
@@ -296,7 +296,7 @@
   --border-danger-default: var(--red-700);
   --border-danger-secondary: var(--red-600);
   --border-danger-tertiary: var(--red-500);
-  --border-disabled-default: var(--gray-400);
+  --border-disabled-default: var(--gray-500);
   --border-utilities-measurement: var(--pink-400);
   --border-utilities-swatch: #0000003D;
   --icon-default-default: var(--gray-900);
@@ -317,25 +317,25 @@
   --icon-positive-default: var(--green-800);
   --icon-positive-secondary: var(--green-600);
   --icon-positive-tertiary: var(--green-500);
-  --icon-positive-on-positive: var(--green-100);
+  --icon-positive-on-positive: #FFFFFF;
   --icon-positive-on-positive-secondary: var(--green-800);
   --icon-positive-on-positive-tertiary: var(--green-900);
   --icon-warning-default: var(--yellow-900);
   --icon-warning-secondary: var(--yellow-700);
   --icon-warning-tertiary: var(--yellow-600);
-  --icon-warning-on-warning: var(--yellow-1000);
+  --icon-warning-on-warning: var(--gray-900);
   --icon-warning-on-warning-secondary: var(--yellow-800);
   --icon-warning-on-warning-tertiary: var(--yellow-900);
   --icon-danger-default: var(--red-700);
   --icon-danger-secondary: var(--red-600);
   --icon-danger-tertiary: var(--red-500);
-  --icon-danger-on-danger: var(--red-100);
+  --icon-danger-on-danger: #FFFFFF;
   --icon-danger-on-danger-secondary: var(--red-700);
   --icon-danger-on-danger-tertiary: var(--red-700);
-  --icon-disabled-default: var(--gray-400);
+  --icon-disabled-default: var(--gray-500);
   --icon-utilities-icon: var(--pink-600);
   --icon-utilities-icon-on-measurement: var(--pink-800);
-  --icon-disabled-on-disabled: var(--gray-400);
+  --icon-disabled-on-disabled: var(--gray-600);
 }
 
 [data-theme="sds-dark"] {
@@ -398,7 +398,7 @@
   --text-positive-default: var(--green-200);
   --text-positive-secondary: var(--green-400);
   --text-positive-tertiary: var(--green-600);
-  --text-positive-on-positive: var(--green-100);
+  --text-positive-on-positive: #FFFFFF;
   --text-positive-on-positive-secondary: var(--green-100);
   --text-positive-on-positive-tertiary: var(--green-100);
   --text-warning-default: var(--yellow-200);
@@ -410,13 +410,13 @@
   --text-danger-default: var(--red-200);
   --text-danger-secondary: var(--red-400);
   --text-danger-tertiary: var(--red-500);
-  --text-danger-on-danger: var(--red-100);
+  --text-danger-on-danger: #FFFFFF;
   --text-danger-on-danger-secondary: var(--red-100);
   --text-danger-on-danger-tertiary: var(--red-100);
-  --text-disabled-default: var(--gray-500);
+  --text-disabled-default: var(--gray-400);
   --text-utilities-text-on-overlay: var(--white-1000);
   --text-utilities-text-on-measurement: var(--pink-200);
-  --text-disabled-on-disabled: var(--gray-400);
+  --text-disabled-on-disabled: var(--gray-300);
   --border-default-default: var(--gray-600);
   --border-default-secondary: var(--gray-500);
   --border-default-tertiary: var(--gray-400);
@@ -435,7 +435,7 @@
   --border-danger-default: var(--red-200);
   --border-danger-secondary: var(--red-400);
   --border-danger-tertiary: var(--red-500);
-  --border-disabled-default: var(--gray-600);
+  --border-disabled-default: var(--gray-500);
   --border-utilities-measurement: var(--pink-600);
   --border-utilities-swatch: #FFFFFF3D;
   --icon-default-default: var(--white-1000);
@@ -456,7 +456,7 @@
   --icon-positive-default: var(--green-200);
   --icon-positive-secondary: var(--green-400);
   --icon-positive-tertiary: var(--green-600);
-  --icon-positive-on-positive: var(--green-100);
+  --icon-positive-on-positive: #FFFFFF;
   --icon-positive-on-positive-secondary: var(--green-100);
   --icon-positive-on-positive-tertiary: var(--green-100);
   --icon-warning-default: var(--yellow-200);
@@ -468,13 +468,13 @@
   --icon-danger-default: var(--red-200);
   --icon-danger-secondary: var(--red-400);
   --icon-danger-tertiary: var(--red-500);
-  --icon-danger-on-danger: var(--red-100);
+  --icon-danger-on-danger: #FFFFFF;
   --icon-danger-on-danger-secondary: var(--red-100);
   --icon-danger-on-danger-tertiary: var(--red-100);
-  --icon-disabled-default: var(--gray-500);
+  --icon-disabled-default: var(--gray-400);
   --icon-utilities-icon: var(--pink-400);
   --icon-utilities-icon-on-measurement: var(--pink-200);
-  --icon-disabled-on-disabled: var(--gray-400);
+  --icon-disabled-on-disabled: var(--gray-300);
 }
 
 [data-theme="mode-1"] {

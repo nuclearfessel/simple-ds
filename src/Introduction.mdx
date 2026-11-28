@@ -2,30 +2,95 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 <Meta title="Introduction" />
 
-# Simple DS
-
-Simple DS is a design system playground: Foundations tokens and React components mapped from the Simple DS Figma libraries, documented here in Storybook and published to GitHub Pages.
+<div className="sds-docs-hero">
+  <p className="sds-docs-kicker">Simple DS</p>
+  <h1>Design system playground</h1>
+  <p className="sds-docs-lede">
+    Foundations tokens and React components mapped from the Simple DS Figma
+    libraries — documented here in Storybook and published to GitHub Pages.
+  </p>
+  <ul className="sds-docs-meta">
+    <li>
+      <a href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">
+        Foundations in Figma
+      </a>
+    </li>
+    <li>
+      <a href="https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components">
+        Components in Figma
+      </a>
+    </li>
+    <li>
+      <a href="?path=/docs/get-started--docs">Install packages</a>
+    </li>
+  </ul>
+</div>
 
 ## Why it exists
 
-A design system is a shared set of rules — names, tokens, and components — so design and code stay aligned. Simple DS starts from Figma, lands in CSS variables and React, and uses this Storybook as the place to explore and verify both.
+A design system is a shared set of rules — names, tokens, and components — so
+design and code stay aligned. Simple DS starts from Figma, lands in CSS
+variables and React, and uses this Storybook as the place to explore and verify
+both.
 
 ## How to explore
 
-- **[Guidelines](?path=/docs/guidelines-naming--docs)** — Naming, spacing and rhythm, and writing style. Rules everything else follows.
-- **[Foundations](?path=/docs/foundations-overview--docs)** — Color, space, radius, type, stroke, and icon tokens. Toggle **Light / Dark** in the toolbar.
-- **[Components](?path=/docs/components-overview--docs)** — Building blocks with Docs pages, Controls, and accessibility checks.
-- **[Forms](?path=/docs/forms-overview--docs)** — Composed form patterns built from field components.
-- **[Sections](?path=/docs/sections-overview--docs)** — Heroes, page bands, panels, card grids, and chrome.
+<ul className="sds-docs-nav">
+  <li>
+    <a href="?path=/docs/guidelines-naming--docs">
+      <strong>Guidelines</strong>
+      <span>Naming, spacing, and writing style</span>
+    </a>
+  </li>
+  <li>
+    <a href="?path=/docs/foundations-overview--docs">
+      <strong>Foundations</strong>
+      <span>Color, space, type, and stroke tokens</span>
+    </a>
+  </li>
+  <li>
+    <a href="?path=/docs/components-overview--docs">
+      <strong>Components</strong>
+      <span>Controls with docs, props, and a11y</span>
+    </a>
+  </li>
+  <li>
+    <a href="?path=/docs/forms-overview--docs">
+      <strong>Forms</strong>
+      <span>Composed field patterns</span>
+    </a>
+  </li>
+  <li>
+    <a href="?path=/docs/sections-overview--docs">
+      <strong>Sections</strong>
+      <span>Heroes, panels, grids, and chrome</span>
+    </a>
+  </li>
+</ul>
+
+Use the **Light / Dark** toolbar control while you browse Foundations and
+components.
 
 ## Principles
 
-1. **Tokens first.** Colors, space, radius, type, and stroke come from Foundations — not hard-coded pixels or hex in component CSS.
-2. **Semantic color in UI.** Product surfaces use background / text / border roles so themes stay coherent. Primitives define those roles; they are not for one-off paints in components.
-3. **Parents own spacing.** Components do not add outer margin to push siblings. Forms and sections set rhythm between children. See [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs).
-4. **Accessible by default.** Interactive components expose the states people need (default, hover, focus, disabled) and ship with labels or `aria-*` where required. Use the Accessibility panel while you review stories.
-5. **Figma remains the design source.** Regenerate Foundations into `src/styles/generated/` instead of editing generated files by hand.
-6. **Contracts keep the three surfaces aligned.** Each component has a `src/contracts/*.contract.json` that links Figma node ids, React props, and Storybook titles. Run `npm run check` before a PR; when the Components file is open in Figma Desktop, run `npm run check:figma` for the live lint checklist.
+1. **Tokens first.** Colors, space, radius, type, and stroke come from
+   Foundations — not hard-coded pixels or hex in component CSS.
+2. **Semantic color in UI.** Product surfaces use background / text / border
+   roles so themes stay coherent. Primitives define those roles; they are not
+   for one-off paints in components.
+3. **Parents own spacing.** Components do not add outer margin to push siblings.
+   Forms and sections set rhythm between children. See
+   [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs).
+4. **Accessible by default.** Interactive components expose the states people
+   need (default, hover, focus, disabled) and ship with labels or `aria-*`
+   where required. Use the Accessibility panel while you review stories.
+5. **Figma remains the design source.** Regenerate Foundations into
+   `src/styles/generated/` instead of editing generated files by hand.
+6. **Contracts keep the three surfaces aligned.** Each component has a
+   `src/contracts/*.contract.json` that links Figma node ids, React props, and
+   Storybook titles. Run `npm run check` before a PR; when the Components file
+   is open in Figma Desktop, run `npm run check:figma` for the live lint
+   checklist.
 
 ## How it’s organized
 

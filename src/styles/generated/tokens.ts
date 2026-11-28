@@ -46,8 +46,8 @@ export const tokens = {
     "200": "#CFF7D3",
     "300": "#AFF4C6",
     "400": "#85E0A3",
-    "500": "#14AE5C",
-    "600": "#009951",
+    "500": "#0F8044",
+    "600": "#008748",
     "700": "#008043",
     "800": "#02542D",
     "900": "#024023",
@@ -82,7 +82,7 @@ export const tokens = {
     "200": "#FDD3D0",
     "300": "#FCB3AD",
     "400": "#F4776A",
-    "500": "#EC221F",
+    "500": "#DE201D",
     "600": "#C00F0C",
     "700": "#900B09",
     "800": "#690807",
@@ -231,9 +231,9 @@ export const tokens = {
     },
     Positive: {
       Default: { "SDS Light": "#02542D", "SDS Dark": "#CFF7D3" },
-      Secondary: { "SDS Light": "#009951", "SDS Dark": "#85E0A3" },
-      Tertiary: { "SDS Light": "#14AE5C", "SDS Dark": "#009951" },
-      "On Positive": { "SDS Light": "#EBFFEE", "SDS Dark": "#EBFFEE" },
+      Secondary: { "SDS Light": "#008748", "SDS Dark": "#85E0A3" },
+      Tertiary: { "SDS Light": "#0F8044", "SDS Dark": "#008748" },
+      "On Positive": { "SDS Light": "#FFFFFF", "SDS Dark": "#FFFFFF" },
       "On Positive Secondary": { "SDS Light": "#02542D", "SDS Dark": "#EBFFEE" },
       "On Positive Tertiary": { "SDS Light": "#024023", "SDS Dark": "#EBFFEE" },
     },
@@ -241,21 +241,21 @@ export const tokens = {
       Default: { "SDS Light": "#522504", "SDS Dark": "#FFF1C2" },
       Secondary: { "SDS Light": "#975102", "SDS Dark": "#E8B931" },
       Tertiary: { "SDS Light": "#BF6A02", "SDS Dark": "#BF6A02" },
-      "On Warning": { "SDS Light": "#401B01", "SDS Dark": "#401B01" },
+      "On Warning": { "SDS Light": "#1E1E1E", "SDS Dark": "#401B01" },
       "On Warning Secondary": { "SDS Light": "#682D03", "SDS Dark": "#FFFBEB" },
       "On Warning Tertiary": { "SDS Light": "#522504", "SDS Dark": "#FFFBEB" },
     },
     Danger: {
       Default: { "SDS Light": "#900B09", "SDS Dark": "#FDD3D0" },
       Secondary: { "SDS Light": "#C00F0C", "SDS Dark": "#F4776A" },
-      Tertiary: { "SDS Light": "#EC221F", "SDS Dark": "#EC221F" },
-      "On Danger": { "SDS Light": "#FEE9E7", "SDS Dark": "#FEE9E7" },
+      Tertiary: { "SDS Light": "#DE201D", "SDS Dark": "#DE201D" },
+      "On Danger": { "SDS Light": "#FFFFFF", "SDS Dark": "#FFFFFF" },
       "On Danger Secondary": { "SDS Light": "#900B09", "SDS Dark": "#FEE9E7" },
       "On Danger Tertiary": { "SDS Light": "#900B09", "SDS Dark": "#FEE9E7" },
     },
     Disabled: {
-      Default: { "SDS Light": "#B3B3B3", "SDS Dark": "#757575" },
-      "On Disabled": { "SDS Light": "#B3B3B3", "SDS Dark": "#B3B3B3" },
+      Default: { "SDS Light": "#757575", "SDS Dark": "#B3B3B3" },
+      "On Disabled": { "SDS Light": "#444444", "SDS Dark": "#D9D9D9" },
     },
     Utilities: {
       Icon: { "SDS Light": "#D732A8", "SDS Dark": "#F19EDC" },
@@ -292,8 +292,8 @@ export const tokens = {
       "Tertiary Hover": { "SDS Light": "#E6E6E6", "SDS Dark": "#2C2C2C" },
     },
     Positive: {
-      Default: { "SDS Light": "#14AE5C", "SDS Dark": "#008043" },
-      Hover: { "SDS Light": "#009951", "SDS Dark": "#02542D" },
+      Default: { "SDS Light": "#0F8044", "SDS Dark": "#008043" },
+      Hover: { "SDS Light": "#008748", "SDS Dark": "#02542D" },
       Secondary: { "SDS Light": "#CFF7D3", "SDS Dark": "#02542D" },
       "Secondary Hover": { "SDS Light": "#AFF4C6", "SDS Dark": "#024023" },
       Tertiary: { "SDS Light": "#EBFFEE", "SDS Dark": "#024023" },
@@ -308,7 +308,7 @@ export const tokens = {
       "Tertiary Hover": { "SDS Light": "#FFF1C2", "SDS Dark": "#401B01" },
     },
     Danger: {
-      Default: { "SDS Light": "#EC221F", "SDS Dark": "#C00F0C" },
+      Default: { "SDS Light": "#DE201D", "SDS Dark": "#C00F0C" },
       Hover: { "SDS Light": "#C00F0C", "SDS Dark": "#900B09" },
       Secondary: { "SDS Light": "#FDD3D0", "SDS Dark": "#690807" },
       "Secondary Hover": { "SDS Light": "#FCB3AD", "SDS Dark": "#4D0B0A" },
@@ -328,8 +328,8 @@ export const tokens = {
   Text: {
     Default: {
       Default: { "SDS Light": "#1E1E1E", "SDS Dark": "#FFFFFF" },
-      Secondary: { "SDS Light": "#757575", "SDS Dark": "#FFFFFFB2" },
-      Tertiary: { "SDS Light": "#B3B3B3", "SDS Dark": "#FFFFFF66" },
+      Secondary: { "SDS Light": "#444444", "SDS Dark": "#FFFFFFB2" },
+      Tertiary: { "SDS Light": "#757575", "SDS Dark": "#FFFFFF66" },
     },
     Neutral: {
       Default: { "SDS Light": "#303030", "SDS Dark": "#E3E3E3" },
@@ -349,9 +349,9 @@ export const tokens = {
     },
     Positive: {
       Default: { "SDS Light": "#02542D", "SDS Dark": "#CFF7D3" },
-      Secondary: { "SDS Light": "#009951", "SDS Dark": "#85E0A3" },
-      Tertiary: { "SDS Light": "#14AE5C", "SDS Dark": "#009951" },
-      "On Positive": { "SDS Light": "#EBFFEE", "SDS Dark": "#EBFFEE" },
+      Secondary: { "SDS Light": "#008748", "SDS Dark": "#85E0A3" },
+      Tertiary: { "SDS Light": "#0F8044", "SDS Dark": "#008748" },
+      "On Positive": { "SDS Light": "#FFFFFF", "SDS Dark": "#FFFFFF" },
       "On Positive Secondary": { "SDS Light": "#02542D", "SDS Dark": "#EBFFEE" },
       "On Positive Tertiary": { "SDS Light": "#02542D", "SDS Dark": "#EBFFEE" },
     },
@@ -359,21 +359,21 @@ export const tokens = {
       Default: { "SDS Light": "#522504", "SDS Dark": "#FFF1C2" },
       Secondary: { "SDS Light": "#975102", "SDS Dark": "#E8B931" },
       Tertiary: { "SDS Light": "#BF6A02", "SDS Dark": "#BF6A02" },
-      "On Warning": { "SDS Light": "#401B01", "SDS Dark": "#401B01" },
+      "On Warning": { "SDS Light": "#1E1E1E", "SDS Dark": "#401B01" },
       "On Warning Secondary": { "SDS Light": "#682D03", "SDS Dark": "#FFFBEB" },
       "On Warning Tertiary": { "SDS Light": "#522504", "SDS Dark": "#FFFBEB" },
     },
     Danger: {
       Default: { "SDS Light": "#900B09", "SDS Dark": "#FDD3D0" },
       Secondary: { "SDS Light": "#C00F0C", "SDS Dark": "#F4776A" },
-      Tertiary: { "SDS Light": "#EC221F", "SDS Dark": "#EC221F" },
-      "On Danger": { "SDS Light": "#FEE9E7", "SDS Dark": "#FEE9E7" },
+      Tertiary: { "SDS Light": "#DE201D", "SDS Dark": "#DE201D" },
+      "On Danger": { "SDS Light": "#FFFFFF", "SDS Dark": "#FFFFFF" },
       "On Danger Secondary": { "SDS Light": "#900B09", "SDS Dark": "#FEE9E7" },
       "On Danger Tertiary": { "SDS Light": "#900B09", "SDS Dark": "#FEE9E7" },
     },
     Disabled: {
-      Default: { "SDS Light": "#B3B3B3", "SDS Dark": "#757575" },
-      "On Disabled": { "SDS Light": "#B3B3B3", "SDS Dark": "#B3B3B3" },
+      Default: { "SDS Light": "#757575", "SDS Dark": "#B3B3B3" },
+      "On Disabled": { "SDS Light": "#444444", "SDS Dark": "#D9D9D9" },
     },
     Utilities: {
       "Text On Overlay": { "SDS Light": "#0C0C0D", "SDS Dark": "#FFFFFF" },
@@ -382,7 +382,7 @@ export const tokens = {
   },
   Border: {
     Default: {
-      Default: { "SDS Light": "#D9D9D9", "SDS Dark": "#444444" },
+      Default: { "SDS Light": "#757575", "SDS Dark": "#444444" },
       Secondary: { "SDS Light": "#757575", "SDS Dark": "#757575" },
       tertiary: { "SDS Light": "#383838", "SDS Dark": "#B3B3B3" },
     },
@@ -398,8 +398,8 @@ export const tokens = {
     },
     Positive: {
       Default: { "SDS Light": "#02542D", "SDS Dark": "#CFF7D3" },
-      Secondary: { "SDS Light": "#009951", "SDS Dark": "#85E0A3" },
-      tertiary: { "SDS Light": "#14AE5C", "SDS Dark": "#009951" },
+      Secondary: { "SDS Light": "#008748", "SDS Dark": "#85E0A3" },
+      tertiary: { "SDS Light": "#0F8044", "SDS Dark": "#008748" },
     },
     Warning: {
       Default: { "SDS Light": "#522504", "SDS Dark": "#FFF1C2" },
@@ -409,10 +409,10 @@ export const tokens = {
     Danger: {
       Default: { "SDS Light": "#900B09", "SDS Dark": "#FDD3D0" },
       Secondary: { "SDS Light": "#C00F0C", "SDS Dark": "#F4776A" },
-      Tertiary: { "SDS Light": "#EC221F", "SDS Dark": "#EC221F" },
+      Tertiary: { "SDS Light": "#DE201D", "SDS Dark": "#DE201D" },
     },
     Disabled: {
-      default: { "SDS Light": "#B3B3B3", "SDS Dark": "#444444" },
+      default: { "SDS Light": "#757575", "SDS Dark": "#757575" },
     },
     Utilities: {
       Measurement: { "SDS Light": "#F19EDC", "SDS Dark": "#D732A8" },
