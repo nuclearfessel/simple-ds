@@ -7,6 +7,8 @@ export type SliderFieldProps = {
   showLabel?: boolean
   description?: string
   showDescription?: boolean
+  /** Optional prefix before the live range output (Figma “Prefix”, e.g. `$`). */
+  prefix?: string
   value?: number
   min?: number
   max?: number
@@ -19,6 +21,7 @@ export function SliderField({
   showLabel = true,
   description = 'Description',
   showDescription = true,
+  prefix = '',
   value = 50,
   min = 0,
   max = 100,
@@ -43,7 +46,8 @@ export function SliderField({
             {label}
           </label>
           <output className="sds-slider-field__value" htmlFor={inputId}>
-            {value}
+            {prefix ? <span className="sds-slider-field__value-prefix">{prefix}</span> : null}
+            {value}-{max}
           </output>
         </div>
       ) : null}

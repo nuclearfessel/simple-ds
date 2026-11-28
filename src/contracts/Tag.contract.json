@@ -40,7 +40,7 @@
       "name": "removable",
       "bindings": {
         "figma": {
-          "omit": true
+          "pairWith": "Removable"
         }
       }
     },
