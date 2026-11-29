@@ -20,6 +20,7 @@ From the repo root, run `npm run check` with **no lanes skipped**:
 3. **Documentation checks** - `check:docs`
 4. **Storybook links / axes** - `check:storybook-links`
 5. **Interactions** - `check:interactions` (Playwright + a11y, including Get started / Introduction docs smoke)
+6. **System Status** - `check:system-status` (rewrites `src/system/system-status.snapshot.json` so the Storybook **System Status** page reflects this gate)
 
 Do not substitute a partial subset unless the user named a specific `check:*` script.
 
@@ -113,11 +114,26 @@ Confirm interactive Controls that should be toggles/selects are not “Set boole
 
 Value-type, variant, checked/unchecked/indeterminate, open/closed, and similar axes must **not** change the component’s outer box metrics (no X/Y jump on the canvas, in Storybook, or in product). Control chrome stays fixed size; state glyphs (checks, dots, thumbs, chevrons) are absolutely positioned or otherwise out of document flow so mounting them cannot reflow the row. Fail the gate if swapping Controls/`args` visibly shifts the component.
 
+### C. Refresh System Status (mandatory each Check!)
+
+After sections A and B finish (pass or with documented Figma skips):
+
+1. Write Figma Console outcomes to `.tmp/figma-system-status.json` when Bridge ran, for example:
+   - `foundationsLiveParity`: `Agree` | `Drift` | `Not checked`
+   - `formsCompositionParity` / `sectionsCompositionParity`: same
+   - optional `components`: `{ "Button": { "status": "Agree", "detail": "…" }, … }`
+   - `overall`: `pass` | `fail` | `partial`
+2. Run `npm run check:system-status` so `src/system/system-status.snapshot.json` updates **every** System Status surface (Foundations, Components, Forms, Sections, Guidelines).
+3. Confirm Storybook **System Status** no longer shows stale “Not checked” for lanes this Check! actually ran.
+4. Leave the updated snapshot in the working tree for the next commit / **Go!** — Check! still does not commit by itself.
+
+If Bridge was unavailable, still run `check:system-status` from the offline gate so token/docs/interaction lanes refresh; note Figma overlays as skipped.
+
 ### Reporting + fix-all
 
 - **Fix everything found**, regardless of severity (critical / warning / info), in Figma and/or code before closing the Check!. Document each finding: what failed, which lane/tool, what you changed, and any intentional deferrals with a clear blocker.
 - Gate still fails on unfixed criticals or on warnings/info you could not fix this pass.
-- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Forms/Sections) + Console MCP version + fix log.
+- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Forms/Sections) + Console MCP version + System Status snapshot refresh + fix log.
 
 ## Matching
 

@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { DocsNavLink } from './docs/DocsNavLink'
 
 <Meta title="Get started" />
 
@@ -11,12 +12,28 @@ import { Meta } from '@storybook/addon-docs/blocks'
     </div>
   </div>
   <p className="sds-docs-lede">Install for React apps, or pull Foundations tokens only if you are not on React.</p>
-  <div className="sds-docs-meta" role="list">
-    <a role="listitem" href="https://www.npmjs.com/package/@nuclearfessel/simple-ds" target="_blank" rel="noopener noreferrer">npm</a>
-    <a role="listitem" href="https://github.com/nuclearfessel/simple-ds/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a>
-    <a role="listitem" href="https://github.com/nuclearfessel/simple-ds/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-  </div>
 </div>
+
+<nav className="sds-docs-start" aria-label="Package links">
+  <ul className="sds-docs-link-list">
+    <li>
+      <a href="https://www.npmjs.com/package/@nuclearfessel/simple-ds" target="_blank" rel="noopener noreferrer">npm</a>
+      <span className="sds-docs-link-desc">Published packages on npmjs</span>
+    </li>
+    <li>
+      <a href="https://github.com/nuclearfessel/simple-ds/packages" target="_blank" rel="noopener noreferrer">GitHub Packages</a>
+      <span className="sds-docs-link-desc">Org registry alternative</span>
+    </li>
+    <li>
+      <a href="https://github.com/nuclearfessel/simple-ds/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <span className="sds-docs-link-desc">Notes and attachable artifacts</span>
+    </li>
+    <li>
+      <DocsNavLink href="?path=/docs/system-status--docs">System Status</DocsNavLink>
+      <span className="sds-docs-link-desc">Whole-system design ↔ code status</span>
+    </li>
+  </ul>
+</nav>
 
 ## Install for React
 
@@ -101,6 +118,9 @@ Browse the scales in
 | Figma Foundations / Components | Publish in Figma → export tokens into `src/styles/generated/` → PR (CI) → locally `npm run check:figma` with Components open |
 | Re-run checks without a PR | Actions → **Check** → Run workflow |
 | Ship consumer packages | `npm run release:version -- 0.2.0` → tag `v0.2.0` → push tag (publishes npm + GitHub Packages) |
+
+Track foundations, components, forms, sections, and guidelines on
+[System Status](?path=/docs/system-status--docs).
 
 Details:
 [docs/CONTRIBUTING-CHECKS.md](https://github.com/nuclearfessel/simple-ds/blob/master/docs/CONTRIBUTING-CHECKS.md).

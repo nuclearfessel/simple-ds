@@ -97,16 +97,35 @@
   border-radius: 0 !important;
 }
 
-/* Inline code — keep the compact chip, not a fence */
+/*
+ * Inline code — stay inside the paragraph line box.
+ * Vertical padding/border on `inline` paints across lines (doesn’t grow the
+ * strut), so keep chrome thin and type smaller than surrounding prose.
+ */
 .sbdocs .sds-docs-inline-code,
 .sbdocs :not(pre) > code.sds-docs-inline-code {
+  display: inline;
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
-  font-size: 0.92em;
-  padding: var(--space-050) var(--space-150);
+  font-size: 0.75em;
+  font-weight: var(--weight-regular, 400);
+  line-height: inherit;
+  padding: 0.1em 0.4em;
+  margin-inline: 0.15em;
   border-radius: var(--radius-100);
   background: var(--background-default-secondary);
   color: var(--text-default-default);
-  border: var(--stroke-border) solid var(--border-default-default);
+  /* Hairline instead of --stroke-border (2px) so stacked lines don’t collide */
+  border: 1px solid var(--border-default-default);
+  white-space: nowrap;
+  vertical-align: baseline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Extra gap when chips sit back-to-back with no prose between them */
+.sbdocs .sds-docs-inline-code + .sds-docs-inline-code,
+.sbdocs :not(pre) > code.sds-docs-inline-code + code.sds-docs-inline-code {
+  margin-left: var(--space-100);
 }
 
 /* Preview “Show code” stays on Storybook’s dark StyledSource; see storybook.css. */

@@ -12,12 +12,28 @@ import { DocsNavLink } from './docs/DocsNavLink'
     </div>
   </div>
   <p className="sds-docs-lede">Contracts define the system. Tokens, React, Storybook, and Figma implement them, documented here and published for any stack that needs a clear, shared system.</p>
-  <div className="sds-docs-meta" role="list">
-    <DocsNavLink role="listitem" href="?path=/docs/get-started--docs">Get started</DocsNavLink>
-    <DocsNavLink role="listitem" href="?path=/docs/foundations-overview--docs">Foundations</DocsNavLink>
-    <DocsNavLink role="listitem" href="?path=/docs/components-overview--docs">Components</DocsNavLink>
-  </div>
 </div>
+
+<nav className="sds-docs-start" aria-label="Start here">
+  <ul className="sds-docs-link-list">
+    <li>
+      <DocsNavLink href="?path=/docs/get-started--docs">Get started</DocsNavLink>
+      <span className="sds-docs-link-desc">Install React or tokens-only</span>
+    </li>
+    <li>
+      <DocsNavLink href="?path=/docs/system-status--docs">System Status</DocsNavLink>
+      <span className="sds-docs-link-desc">Foundations, components, forms, sections, guidelines</span>
+    </li>
+    <li>
+      <DocsNavLink href="?path=/docs/foundations-overview--docs">Foundations</DocsNavLink>
+      <span className="sds-docs-link-desc">Color, space, type, and stroke</span>
+    </li>
+    <li>
+      <DocsNavLink href="?path=/docs/components-overview--docs">Components</DocsNavLink>
+      <span className="sds-docs-link-desc">Controls with docs, props, and a11y</span>
+    </li>
+  </ul>
+</nav>
 
 ## Why it exists
 
@@ -28,13 +44,38 @@ surfaces that must match the contracts.
 
 ## How to explore
 
-<div className="sds-docs-nav" role="list">
-  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/guidelines-naming--docs"><span className="sds-docs-card-title">Guidelines</span><span className="sds-docs-card-desc">Naming, spacing, and writing style</span></DocsNavLink>
-  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/foundations-overview--docs"><span className="sds-docs-card-title">Foundations</span><span className="sds-docs-card-desc">Color, space, type, and stroke tokens</span></DocsNavLink>
-  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/components-overview--docs"><span className="sds-docs-card-title">Components</span><span className="sds-docs-card-desc">Controls with docs, props, and a11y</span></DocsNavLink>
-  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/forms-overview--docs"><span className="sds-docs-card-title">Forms</span><span className="sds-docs-card-desc">Composed field patterns</span></DocsNavLink>
-  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/sections-overview--docs"><span className="sds-docs-card-title">Sections</span><span className="sds-docs-card-desc">Heroes, panels, grids, and chrome</span></DocsNavLink>
-</div>
+<ol className="sds-docs-explore">
+  <li>
+    <DocsNavLink href="?path=/docs/guidelines-naming--docs">
+      <span className="sds-docs-explore-title">Guidelines</span>
+      <span className="sds-docs-explore-desc">Naming, spacing, and writing style</span>
+    </DocsNavLink>
+  </li>
+  <li>
+    <DocsNavLink href="?path=/docs/foundations-overview--docs">
+      <span className="sds-docs-explore-title">Foundations</span>
+      <span className="sds-docs-explore-desc">Color, space, type, and stroke tokens</span>
+    </DocsNavLink>
+  </li>
+  <li>
+    <DocsNavLink href="?path=/docs/components-overview--docs">
+      <span className="sds-docs-explore-title">Components</span>
+      <span className="sds-docs-explore-desc">Controls with docs, props, and a11y</span>
+    </DocsNavLink>
+  </li>
+  <li>
+    <DocsNavLink href="?path=/docs/forms-overview--docs">
+      <span className="sds-docs-explore-title">Forms</span>
+      <span className="sds-docs-explore-desc">Composed field patterns</span>
+    </DocsNavLink>
+  </li>
+  <li>
+    <DocsNavLink href="?path=/docs/sections-overview--docs">
+      <span className="sds-docs-explore-title">Sections</span>
+      <span className="sds-docs-explore-desc">Heroes, panels, grids, and chrome</span>
+    </DocsNavLink>
+  </li>
+</ol>
 
 Use the **Light / Dark** toolbar control while you browse Foundations and
 components.
@@ -57,7 +98,8 @@ components.
    behaviors, and Figma bindings. Change the contract first; then update Figma,
    React, and docs to match. Run `npm run check` before a PR; when the
    Components file is open in Figma Desktop, run `npm run check:figma` for the
-   live lint checklist.
+   live lint checklist. Track design ↔ code alignment for the whole system on
+   [System Status](?path=/docs/system-status--docs).
 6. **Do not hand-edit generated Foundations.** Regenerate into
    `src/styles/generated/` from the Foundations library instead of patching
    those files by hand.
@@ -71,6 +113,7 @@ components.
 | Components | Reusable React controls and fields |
 | Forms | Product-ready form layouts composed from fields |
 | Sections | Marketing / page section patterns and chrome |
+| System Status | Design ↔ code status for foundations, components, forms, sections, guidelines |
 
 ## Themes
 
@@ -93,4 +136,3 @@ Build for Pages:
 ```bash minimal
 npm run build-storybook
 ```
-

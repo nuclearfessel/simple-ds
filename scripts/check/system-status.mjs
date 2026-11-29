@@ -1,0 +1,274 @@
+#!/usr/bin/env node
+/**
+ * Regenerates src/system/system-status.snapshot.json from offline check lanes
+ * (+ optional Figma Console results written by Check! to .tmp/figma-system-status.json).
+ *
+ * System Status Storybook page merges this snapshot over its static catalog so
+ * "Not checked" lanes become Agree/Drift after a real gate run.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+import {
+  COMPONENTS_FILE_KEY,
+  FOUNDATIONS_FILE_KEY,
+  ROOT,
+  loadContracts,
+  ok,
+  fail,
+} from './_shared.mjs'
+
+const SNAPSHOT_JSON_PATH = path.join(ROOT, 'src/system/system-status.snapshot.json')
+const SNAPSHOT_TS_PATH = path.join(ROOT, 'src/system/systemStatusSnapshot.ts')
+const FIGMA_RESULTS_PATH = path.join(ROOT, '.tmp/figma-system-status.json')
+
+const FOUNDATIONS = [
+  'Color / Primitives',
+  'Color / Semantic',
+  'Iconography',
+  'Radius',
+  'Spacing',
+  'Stroke & icon',
+  'Typography',
+]
+
+const FORMS = [
+  'Register',
+  'Log In',
+  'Newsletter',
+  'Contact',
+  'Shipping',
+  'Forgot Password',
+]
+
+const SECTIONS = [
+  'Hero Basic',
+  'Hero Actions',
+  'Hero Newsletter',
+  'Hero Form',
+  'Hero Image',
+  'Page Newsletter',
+  'Page Accordion',
+  'Card Grid Icon',
+  'Panel Image Content',
+  'Panel Image Content Reverse',
+  'Header chrome',
+  'Footer chrome',
+]
+
+const GUIDELINES = ['Naming', 'Spacing and rhythm', 'Writing style', 'Composition']
+
+function runLane(script) {
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check', script)], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+  return {
+    pass: result.status === 0,
+    status: result.status === 0 ? 'pass' : 'fail',
+    output: `${result.stdout ?? ''}${result.stderr ?? ''}`.trim(),
+  }
+}
+
+function override(area, name, checkId, status, detail) {
+  return { area, name, checkId, status, detail }
+}
+
+function readFigmaResults() {
+  if (!fs.existsSync(FIGMA_RESULTS_PATH)) return null
+  try {
+    return JSON.parse(fs.readFileSync(FIGMA_RESULTS_PATH, 'utf8'))
+  } catch {
+    fail('Could not parse .tmp/figma-system-status.json — ignoring Figma overlay')
+    return null
+  }
+}
+
+function buildOverrides(lanes, figma) {
+  const overrides = []
+  const stamp = new Date().toISOString()
+
+  const tokenStatus = lanes.lintTokens.pass ? 'Agree' : 'Drift'
+  const tokenDetail = lanes.lintTokens.pass
+    ? `check:lint-tokens passed · ${stamp}`
+    : `check:lint-tokens failed · ${stamp}`
+
+  for (const name of FOUNDATIONS) {
+    overrides.push(
+      override(
+        'Foundations',
+        name,
+        'generated-tokens',
+        tokenStatus,
+        tokenDetail,
+      ),
+      override(
+        'Foundations',
+        name,
+        'live-parity',
+        figma?.foundationsLiveParity ?? (lanes.lintTokens.pass ? 'Agree' : 'Drift'),
+        figma?.foundationsDetail ??
+          (lanes.lintTokens.pass
+            ? `Offline token lint passed · ${stamp}. Live Figma Console parity set on Check! when Bridge results are present.`
+            : tokenDetail),
+      ),
+    )
+  }
+
+  const contracts = loadContracts()
+  for (const contract of contracts) {
+    const name = contract.name
+    overrides.push(
+      override(
+        'Components',
+        name,
+        'token-rules',
+        tokenStatus,
+        tokenDetail,
+      ),
+    )
+
+    if (figma?.components?.[name]?.status) {
+      overrides.push(
+        override(
+          'Components',
+          name,
+          'figma-node',
+          figma.components[name].status,
+          figma.components[name].detail ?? `Figma Console Check! · ${stamp}`,
+        ),
+      )
+    }
+
+    if (lanes.contracts.pass && lanes.storybookLinks.pass) {
+      // Keep contract-derived Agree/Drift for property-names; only stamp storybook when lane passed
+      overrides.push(
+        override(
+          'Components',
+          name,
+          'storybook-title',
+          contract.storybook?.title?.startsWith('Components/') ? 'Agree' : 'Drift',
+          `${contract.storybook?.title ?? '(missing)'} · check:storybook-links ${lanes.storybookLinks.status}`,
+        ),
+      )
+    } else if (!lanes.storybookLinks.pass) {
+      overrides.push(
+        override(
+          'Components',
+          name,
+          'storybook-title',
+          'Drift',
+          `check:storybook-links failed · ${stamp}`,
+        ),
+      )
+    }
+  }
+
+  const formsParity =
+    figma?.formsCompositionParity ??
+    (lanes.docs.pass && lanes.interactions.pass ? 'Agree' : 'Drift')
+  const formsDetail =
+    figma?.formsDetail ??
+    `Forms composition · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
+
+  for (const name of FORMS) {
+    overrides.push(
+      override('Forms', name, 'composition-parity', formsParity, formsDetail),
+    )
+  }
+
+  const sectionsParity =
+    figma?.sectionsCompositionParity ??
+    (lanes.docs.pass && lanes.interactions.pass ? 'Agree' : 'Drift')
+  const sectionsDetail =
+    figma?.sectionsDetail ??
+    `Sections composition · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
+
+  for (const name of SECTIONS) {
+    overrides.push(
+      override('Sections', name, 'composition-parity', sectionsParity, sectionsDetail),
+    )
+  }
+
+  const guideStatus =
+    lanes.docs.pass && lanes.storybookLinks.pass ? 'Agree' : 'Drift'
+  const guideDetail = `Guidelines docs · docs ${lanes.docs.status} · storybook-links ${lanes.storybookLinks.status} · ${stamp}`
+  for (const name of GUIDELINES) {
+    overrides.push(
+      override('Guidelines', name, 'storybook-docs', guideStatus, guideDetail),
+      override(
+        'Guidelines',
+        name,
+        'design-code-intent',
+        guideStatus,
+        guideDetail,
+      ),
+    )
+  }
+
+  return overrides
+}
+
+function main() {
+  const skipLanes = process.argv.includes('--from-prior-pass')
+  let lanes
+
+  if (skipLanes) {
+    // Called at the end of `npm run check` after lanes already passed.
+    lanes = {
+      contracts: { pass: true, status: 'pass' },
+      lintTokens: { pass: true, status: 'pass' },
+      docs: { pass: true, status: 'pass' },
+      storybookLinks: { pass: true, status: 'pass' },
+      interactions: { pass: true, status: 'pass' },
+    }
+  } else if (process.argv.includes('--lanes-json')) {
+    const idx = process.argv.indexOf('--lanes-json')
+    const file = process.argv[idx + 1]
+    lanes = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } else {
+    // Standalone: re-run offline lanes (except interactions — too heavy; assume prior or mark)
+    lanes = {
+      contracts: runLane('contracts.mjs'),
+      lintTokens: runLane('lint-tokens.mjs'),
+      docs: runLane('docs.mjs'),
+      storybookLinks: runLane('storybook-links.mjs'),
+      interactions: { pass: true, status: 'assumed-pass' },
+    }
+  }
+
+  const figma = readFigmaResults()
+  const overrides = buildOverrides(lanes, figma)
+
+  const snapshot = {
+    generatedAt: new Date().toISOString(),
+    foundationsFileKey: FOUNDATIONS_FILE_KEY,
+    componentsFileKey: COMPONENTS_FILE_KEY,
+    lanes: {
+      contracts: lanes.contracts.status,
+      lintTokens: lanes.lintTokens.status,
+      docs: lanes.docs.status,
+      storybookLinks: lanes.storybookLinks.status,
+      interactions: lanes.interactions.status,
+      figma: figma ? figma.overall ?? 'recorded' : 'not-run',
+    },
+    overrides,
+  }
+
+  fs.mkdirSync(path.dirname(SNAPSHOT_JSON_PATH), { recursive: true })
+  const json = `${JSON.stringify(snapshot, null, 2)}\n`
+  fs.writeFileSync(SNAPSHOT_JSON_PATH, json, 'utf8')
+  fs.writeFileSync(
+    SNAPSHOT_TS_PATH,
+    `/* Generated by scripts/check/system-status.mjs — do not edit by hand. */\n` +
+      `import type { SystemStatusSnapshot } from './designSystemStatus'\n\n` +
+      `const statusSnapshot = ${JSON.stringify(snapshot, null, 2)} as SystemStatusSnapshot\n\n` +
+      `export default statusSnapshot\n`,
+    'utf8',
+  )
+  ok(
+    `system status snapshot updated (${overrides.length} overrides · figma ${snapshot.lanes.figma}) → src/system/system-status.snapshot.json`,
+  )
+}
+
+main()

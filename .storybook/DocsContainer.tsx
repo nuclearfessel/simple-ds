@@ -31,8 +31,9 @@ function readSdsTheme(context: DocsContainerProps['context']) {
 }
 
 /**
- * Back to top only on Overview pages and top-level / Guidelines docs —
- * not on Components, Foundations, Forms, or Sections entry pages.
+ * Back to top on Overview pages, top-level docs (Introduction, Get started,
+ * System Status), and Guidelines — not on Components, Foundations, Forms, or
+ * Sections entry pages.
  */
 function shouldShowBackToTop(title?: string, storyId?: string) {
   if (title) {
@@ -45,7 +46,9 @@ function shouldShowBackToTop(title?: string, storyId?: string) {
   // Fallback when MDX has no attached CSF story title yet.
   const slug = (storyId || '').replace(/--.*$/, '')
   if (!slug) return false
-  if (slug === 'introduction' || slug === 'get-started') return true
+  if (slug === 'introduction' || slug === 'get-started' || slug === 'system-status') {
+    return true
+  }
   if (slug.startsWith('guidelines-')) return true
   if (slug.endsWith('-overview')) return true
   return false

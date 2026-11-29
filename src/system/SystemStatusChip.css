@@ -1,0 +1,63 @@
+/* One-off for System Status — smaller than Components/Tag (32px / 16px type). */
+.sds-dss-chip,
+.sbdocs .sds-dss-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 18px;
+  padding: var(--space-100) var(--space-150);
+  border-radius: var(--radius-100);
+  font-family: var(--family-sans), system-ui, sans-serif;
+  /* 12px; beat Storybook docs type. */
+  font-size: 12px !important;
+  font-weight: var(--weight-medium) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+/* Slightly muted vs full Tag primary fills; keep on-* text for contrast. */
+.sds-dss-chip--positive {
+  background-color: color-mix(
+    in srgb,
+    var(--background-positive-default) 72%,
+    var(--gray-500, #757575) 28%
+  );
+  color: var(--text-positive-on-positive);
+}
+
+.sds-dss-chip--danger {
+  background-color: color-mix(
+    in srgb,
+    var(--background-danger-default) 72%,
+    var(--gray-500, #757575) 28%
+  );
+  color: var(--text-danger-on-danger);
+}
+
+.sds-dss-chip--warning {
+  background-color: color-mix(
+    in srgb,
+    var(--background-warning-default) 72%,
+    var(--gray-500, #757575) 28%
+  );
+  color: var(--text-warning-on-warning);
+}
+
+.sds-dss-chip--brand {
+  background-color: color-mix(
+    in srgb,
+    var(--background-brand-default) 72%,
+    var(--gray-500, #757575) 28%
+  );
+  color: var(--text-brand-on-brand);
+}
+
+.sds-dss-chip--neutral {
+  background-color: color-mix(
+    in srgb,
+    var(--background-neutral-default) 72%,
+    var(--gray-500, #757575) 28%
+  );
+  color: var(--text-neutral-on-neutral);
+}

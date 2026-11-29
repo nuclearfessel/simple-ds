@@ -21,7 +21,8 @@
     "check:interactions": "node scripts/check/interactions.mjs",
     "check:figma": "node scripts/check/figma.mjs",
     "check:figma-rest": "node scripts/check/figma-rest.mjs",
-    "check": "npm run check:contracts && npm run check:lint-tokens && npm run check:docs && npm run check:storybook-links && npm run check:interactions",
+    "check:system-status": "node scripts/check/system-status.mjs --from-prior-pass",
+    "check": "npm run check:contracts && npm run check:lint-tokens && npm run check:docs && npm run check:storybook-links && npm run check:interactions && npm run check:system-status",
     "release:version": "node scripts/release/prepare.mjs"
   },
   "dependencies": {
