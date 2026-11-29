@@ -1,8 +1,11 @@
 .sds-button-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-200);
-  width: 100%;
+  gap: var(--space-400);
+  box-sizing: border-box;
+  /* Default aligns hug content (matches Figma HUG masters). */
+  width: max-content;
+  max-width: 100%;
 }
 
 .sds-button-group--start {
@@ -18,6 +21,7 @@
 }
 
 .sds-button-group--justify {
+  width: 100%;
   justify-content: space-between;
 }
 
@@ -26,6 +30,7 @@
 }
 
 .sds-button-group--stack {
+  width: 100%;
   flex-direction: column;
   align-items: stretch;
 }

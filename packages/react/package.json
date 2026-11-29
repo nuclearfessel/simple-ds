@@ -1,6 +1,6 @@
 {
   "name": "@nuclearfessel/simple-ds",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Simple DS React components built on Foundations tokens",
   "license": "MIT",
   "type": "module",

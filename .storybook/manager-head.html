@@ -29,6 +29,47 @@
   html[data-sds-manager-theme='sds-light']
     input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']) {
     color-scheme: light;
+    color: #111111;
+    background-color: #ffffff;
+    -webkit-text-fill-color: #111111;
+  }
+
+  /*
+   * Controls (and other manager selects) in SDS Dark: Windows/Chromium paints
+   * option:checked with a dark highlight + dark text when only color-scheme is
+   * set. Force light type on every option, including the selected row.
+   */
+  html[data-sds-manager-theme='sds-dark'] select,
+  html[data-sds-manager-theme='sds-dark'] select:hover,
+  html[data-sds-manager-theme='sds-dark'] select:focus,
+  html[data-sds-manager-theme='sds-dark'] select:focus-visible,
+  html[data-sds-manager-theme='sds-dark'] select:active,
+  html[data-sds-manager-theme='sds-dark'] select option,
+  html[data-sds-manager-theme='sds-dark'] select optgroup,
+  html[data-sds-manager-theme='sds-dark'] textarea,
+  html[data-sds-manager-theme='sds-dark']
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']) {
+    color-scheme: dark;
+    color: #f5f5f5;
+    background-color: #2c2c2c;
+    -webkit-text-fill-color: #f5f5f5;
+  }
+
+  /* Active/selected row: no hover chrome — same as the menu surface. */
+  html[data-sds-manager-theme='sds-dark'] select option:checked,
+  html[data-sds-manager-theme='sds-dark'] select option:checked:hover,
+  html[data-sds-manager-theme='sds-dark'] select option:checked:focus {
+    color: #f5f5f5;
+    background-color: #2c2c2c;
+    -webkit-text-fill-color: #f5f5f5;
+  }
+
+  /* Hover only on inactive options. */
+  html[data-sds-manager-theme='sds-dark'] select option:hover:not(:checked),
+  html[data-sds-manager-theme='sds-dark'] select option:focus:not(:checked) {
+    color: #111111;
+    background-color: #f5f5f5;
+    -webkit-text-fill-color: #111111;
   }
 
   .sidebar-header {

@@ -86,13 +86,13 @@ export const Subtle: Story = { args: { variant: 'subtle' } }
 export const Small: Story = { args: { size: 'small' } }
 export const Disabled: Story = { args: { disabled: true } }
 export const WithIconStart: Story = {
-  args: { hasIconStart: true, iconStartName: 'Alert triangle', label: 'Delete' },
+  args: { hasIconStart: true, iconStartName: 'AlertTriangle', label: 'Delete' },
 }
 export const WithIcons: Story = {
   args: {
     hasIconStart: true,
     hasIconEnd: true,
-    iconStartName: 'Alert triangle',
+    iconStartName: 'AlertTriangle',
     iconEndName: 'X',
   },
 }

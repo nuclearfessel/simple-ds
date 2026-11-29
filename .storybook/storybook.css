@@ -387,8 +387,9 @@ body {
   text-shadow: none;
 }
 
-/* Docs ArgTypes selects sit on the light preview canvas. Force light
-   color-scheme so native option menus don’t inherit manager dark text. */
+/* Docs ArgTypes + native selects follow SDS data-theme. In Dark, force a
+   light selected/hover option row — Windows/Chromium otherwise paints
+   option:checked as dark-on-dark (same bug as manager Controls). */
 .sbdocs .docblock-argstable select,
 .sbdocs .docblock-argstable select:hover,
 .sbdocs .docblock-argstable select:focus,
@@ -407,6 +408,44 @@ body {
   color: var(--text-default-default, #111111) !important;
   background-color: var(--background-default-default, #ffffff) !important;
   -webkit-text-fill-color: var(--text-default-default, #111111);
+}
+
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select:hover,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select:focus,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select:active,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable textarea,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable
+  input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+  color-scheme: dark;
+  color: #f5f5f5 !important;
+  background-color: #2c2c2c !important;
+  -webkit-text-fill-color: #f5f5f5;
+}
+
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select optgroup {
+  color-scheme: dark;
+  color: #f5f5f5 !important;
+  background-color: #2c2c2c !important;
+  -webkit-text-fill-color: #f5f5f5;
+}
+
+/* Active/selected row: no hover chrome. */
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option:checked,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option:checked:hover,
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option:checked:focus {
+  color: #f5f5f5 !important;
+  background-color: #2c2c2c !important;
+  -webkit-text-fill-color: #f5f5f5;
+}
+
+/* Hover only on inactive options. */
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option:hover:not(:checked),
+[data-theme='sds-dark'] .sbdocs .docblock-argstable select option:focus:not(:checked) {
+  color: #111111 !important;
+  background-color: #f5f5f5 !important;
+  -webkit-text-fill-color: #111111;
 }
 
 /* ── Doc page composition helpers ────────────────────────────── */

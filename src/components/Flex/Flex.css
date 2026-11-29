@@ -1,7 +1,7 @@
 .sds-flex {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-300);
+  gap: var(--space-200);
   box-sizing: border-box;
   width: 100%;
 }
