@@ -368,3 +368,223 @@ export type FooterPatternProps = FooterProps
 
 /** @deprecated Use `Footer` from components — Figma `7717:4142` */
 export const FooterPattern = Footer
+
+export type CardGridImageProps = CardGridIconProps
+export type CardGridContentListProps = CardGridIconProps
+export type CardGridPricingProps = CardGridIconProps
+export type CardGridTestimonialsProps = CardGridIconProps
+export type CardGridReviewsProps = CardGridIconProps
+export type PanelImageContentReverseProps = Omit<PanelImageContentProps, 'reverse'>
+
+/** Card Grid Image - Figma `348:14431` */
+export function CardGridImage({
+  title = 'Heading',
+  subtitle = 'Subheading',
+  cards = defaultCards,
+  showSecondaryAction = true,
+}: CardGridImageProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <SectionHeading title={title} subtitle={subtitle} />
+      <div className="sds-section__grid">
+        {cards.map((card) => (
+          <Card
+            key={card.title}
+            assetType="image"
+            variant="stroke"
+            direction="vertical"
+            heading={card.title}
+            body={card.body}
+            buttonLabel={card.primaryLabel ?? 'Button'}
+            secondaryButtonLabel={
+              showSecondaryAction ? (card.secondaryLabel ?? 'Button') : undefined
+            }
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Card Grid Content List - Figma `348:13407` */
+export function CardGridContentList(props: CardGridIconProps) {
+  return <CardGridIcon {...props} />
+}
+
+/** Card Grid Pricing - Figma `348:14983` */
+export function CardGridPricing({
+  title = 'Pricing',
+  subtitle = 'Choose a plan',
+  cards = defaultCards.slice(0, 3),
+  showSecondaryAction = false,
+}: CardGridIconProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <SectionHeading title={title} subtitle={subtitle} align="center" />
+      <div className="sds-section__grid">
+        {cards.map((card) => (
+          <Card
+            key={card.title}
+            assetType="icon"
+            variant="stroke"
+            direction="vertical"
+            iconTrue
+            iconName="CreditCard"
+            heading={card.title}
+            body={card.body}
+            buttonLabel={card.primaryLabel ?? 'Choose'}
+            secondaryButtonLabel={
+              showSecondaryAction ? (card.secondaryLabel ?? 'Details') : undefined
+            }
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Card Grid Testimonials - Figma `348:13347` */
+export function CardGridTestimonials({
+  title = 'Testimonials',
+  subtitle = 'What customers say',
+  cards = defaultCards.slice(0, 3),
+}: CardGridIconProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <SectionHeading title={title} subtitle={subtitle} align="center" />
+      <div className="sds-section__grid">
+        {cards.map((card) => (
+          <Card
+            key={card.title}
+            assetType="icon"
+            variant="default"
+            direction="vertical"
+            iconTrue
+            iconName="MessageCircle"
+            heading={card.title}
+            body={card.body}
+            showButton={false}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Card Grid Reviews - Figma `348:15213` */
+export function CardGridReviews({
+  title = 'Reviews',
+  subtitle = 'Ratings from recent buyers',
+  cards = defaultCards.slice(0, 3),
+}: CardGridIconProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <SectionHeading title={title} subtitle={subtitle} align="center" />
+      <div className="sds-section__grid">
+        {cards.map((card) => (
+          <Card
+            key={card.title}
+            assetType="icon"
+            variant="stroke"
+            direction="vertical"
+            iconTrue
+            iconName="Star"
+            heading={card.title}
+            body={card.body}
+            showButton={false}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export type PageProductProps = {
+  title?: string
+  subtitle?: string
+  body?: string
+  primaryLabel?: string
+  mediaLabel?: string
+}
+
+/** Page Product - Figma `348:15147` */
+export function PageProduct({
+  title = 'Product name',
+  subtitle = 'Short product pitch',
+  body = 'Describe materials, fit, and what makes this product worth adding to the cart.',
+  primaryLabel = 'Add to cart',
+  mediaLabel = 'Product photo',
+}: PageProductProps) {
+  return (
+    <section className="sds-section sds-section--page sds-section--panel">
+      <div className="sds-section__media" role="img" aria-label={mediaLabel} />
+      <div className="sds-section__panel-copy">
+        <SectionHeading title={title} subtitle={subtitle} />
+        <p className="sds-section__body">{body}</p>
+        <ButtonGroup align="start">
+          <Button variant="primary">{primaryLabel}</Button>
+        </ButtonGroup>
+      </div>
+    </section>
+  )
+}
+
+export type PageProductResultsProps = {
+  title?: string
+  subtitle?: string
+  cards?: CardGridItem[]
+}
+
+/** Page Product Results - Figma `348:13517` */
+export function PageProductResults({
+  title = 'Results',
+  subtitle = 'Matching products',
+  cards = defaultCards,
+}: PageProductResultsProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <SectionHeading title={title} subtitle={subtitle} />
+      <div className="sds-section__grid">
+        {cards.map((card) => (
+          <Card
+            key={card.title}
+            assetType="image"
+            variant="stroke"
+            direction="vertical"
+            heading={card.title}
+            body={card.body}
+            buttonLabel={card.primaryLabel ?? 'View'}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export type PanelImageProps = {
+  mediaLabel?: string
+  secondMediaLabel?: string
+}
+export type PanelImageDoubleProps = PanelImageProps
+
+/** Panel Image - Figma `348:15098` */
+export function PanelImage({ mediaLabel = 'Feature media' }: PanelImageProps) {
+  return (
+    <section className="sds-section sds-section--page">
+      <div className="sds-section__media" role="img" aria-label={mediaLabel} />
+    </section>
+  )
+}
+
+/** Panel Image Double - Figma `348:13470` */
+export function PanelImageDouble({
+  mediaLabel = 'Feature media',
+  secondMediaLabel = 'Supporting media',
+}: PanelImageDoubleProps) {
+  return (
+    <section className="sds-section sds-section--page sds-section--panel">
+      <div className="sds-section__media" role="img" aria-label={mediaLabel} />
+      <div className="sds-section__media" role="img" aria-label={secondMediaLabel} />
+    </section>
+  )
+}

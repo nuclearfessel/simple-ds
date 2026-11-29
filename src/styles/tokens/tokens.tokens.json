@@ -6499,28 +6499,26 @@
             "WEB": "var(--sds-responsive-device-width)"
           },
           "collectionId": "VariableCollectionId:1:177",
-          "figmaResolvedType": "FLOAT",
+          "figmaResolvedType": "STRING",
           "lastSyncedAt": "2026-11-28T02:08:59.764Z",
           "lastSyncedValue": {
             "Desktop": {
-              "literal": 1200
+              "literal": "1200px"
             },
             "Mobile": {
-              "literal": 375
+              "literal": "375px"
             },
             "Tablet": {
-              "literal": 768
+              "literal": "768px"
             }
           },
           "modes": {
-            "Mobile": 375,
-            "Tablet": 768
+            "Mobile": "375px",
+            "Tablet": "768px"
           },
           "primaryMode": "Desktop",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "variableId": "VariableID:1:179"
+          "variableId": "VariableID:61:634",
+          "note": "Figma variable is STRING with units; CSS/code continue to use numeric dimension tokens."
         }
       },
       "$type": "dimension",
@@ -6564,25 +6562,26 @@
             "WEB": "var(--sds-responsive-scale)"
           },
           "collectionId": "VariableCollectionId:1:177",
-          "figmaResolvedType": "FLOAT",
+          "figmaResolvedType": "STRING",
           "lastSyncedAt": "2026-11-28T02:08:59.764Z",
           "lastSyncedValue": {
             "Desktop": {
-              "literal": 1
+              "literal": "1x"
             },
             "Mobile": {
-              "literal": 1.25
+              "literal": "1.25x"
             },
             "Tablet": {
-              "literal": 1
+              "literal": "1x"
             }
           },
           "modes": {
-            "Mobile": 1.25,
-            "Tablet": 1
+            "Mobile": "1.25x",
+            "Tablet": "1x"
           },
           "primaryMode": "Desktop",
-          "variableId": "VariableID:1:181"
+          "variableId": "VariableID:61:635",
+          "note": "Figma variable is STRING with units; CSS/code continue to use numeric dimension tokens."
         }
       },
       "$type": "dimension",
@@ -6768,17 +6767,17 @@
             "lastSyncedAt": "2026-11-28T02:08:59.764Z",
             "lastSyncedValue": {
               "Default": {
-                "literal": 1
+                "literal": 2
               }
             },
             "scopes": [
               "EFFECT_FLOAT"
             ],
-            "variableId": "VariableID:1:160"
+            "variableId": "VariableID:64:759"
           }
         },
         "$type": "dimension",
-        "$value": 1
+        "$value": 2
       },
       "Negative 025": {
         "$extensions": {
@@ -6791,17 +6790,17 @@
             "lastSyncedAt": "2026-11-28T02:08:59.764Z",
             "lastSyncedValue": {
               "Default": {
-                "literal": -1
+                "literal": -2
               }
             },
             "scopes": [
               "EFFECT_FLOAT"
             ],
-            "variableId": "VariableID:1:166"
+            "variableId": "VariableID:64:760"
           }
         },
         "$type": "dimension",
-        "$value": -1
+        "$value": -2
       },
       "Negative 100": {
         "$extensions": {
@@ -7062,7 +7061,7 @@
             "lastSyncedAt": "2026-11-28T02:08:59.764Z",
             "lastSyncedValue": {
               "Default": {
-                "literal": 9999
+                "literal": 10000
               }
             },
             "scopes": [
@@ -7072,7 +7071,7 @@
           }
         },
         "$type": "dimension",
-        "$value": 9999
+        "$value": 10000
       }
     },
     "Space": {
@@ -7139,7 +7138,7 @@
             "scopes": [
               "GAP"
             ],
-            "variableId": "VariableID:1:139"
+            "variableId": "VariableID:64:758"
           }
         },
         "$type": "dimension",
@@ -7369,7 +7368,7 @@
             "scopes": [
               "GAP"
             ],
-            "variableId": "VariableID:1:137"
+            "variableId": "VariableID:64:757"
           }
         },
         "$type": "dimension",
@@ -7503,14 +7502,14 @@
             "lastSyncedAt": "2026-11-28T02:08:59.764Z",
             "lastSyncedValue": {
               "Default": {
-                "literal": 1
+                "literal": 2
               }
             },
-            "variableId": "VariableID:1:172"
+            "variableId": "VariableID:64:761"
           }
         },
         "$type": "dimension",
-        "$value": 1
+        "$value": 2
       },
       "Focus Ring": {
         "$extensions": {
@@ -7526,7 +7525,7 @@
                 "literal": 2
               }
             },
-            "variableId": "VariableID:1:173"
+            "variableId": "VariableID:64:762"
           }
         },
         "$type": "dimension",
@@ -8497,17 +8496,17 @@
           },
           "collectionId": "VariableCollectionId:1:103",
           "figmaResolvedType": "FLOAT",
-          "lastSyncedAt": "2026-11-28T02:08:59.764Z",
+          "lastSyncedAt": "2026-11-29T19:40:00.000Z",
           "lastSyncedValue": {
             "Default": {
-              "literal": 14
+              "literal": 16
             }
           },
-          "variableId": "VariableID:1:108"
+          "variableId": "VariableID:65:780"
         }
       },
       "$type": "dimension",
-      "$value": 14
+      "$value": 16
     },
     "Scale 03": {
       "$extensions": {

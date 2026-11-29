@@ -1,5 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { PanelImageContent, PanelImageContentReverse } from './SectionPatterns'
+﻿import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  PanelImage,
+  PanelImageContent,
+  PanelImageContentReverse,
+  PanelImageDouble,
+} from './SectionPatterns'
 
 const meta = {
   title: 'Sections/Panels',
@@ -9,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Image + content panels (and reverse). Use for storytelling bands where media and copy share a row.',
+          'Image + content panels (and reverse), plus image-only and double-image bands.',
       },
     },
   },
@@ -46,7 +51,14 @@ export const ImageContentReverse: StoryObj<typeof PanelImageContentReverse> = {
     primaryLabel: 'Learn more',
     showAction: true,
   },
-  argTypes: {
-    showAction: { control: 'boolean' },
-  },
+}
+
+export const ImageOnly: StoryObj<typeof PanelImage> = {
+  name: 'Panel Image',
+  render: (args) => <PanelImage {...args} />,
+}
+
+export const ImageDouble: StoryObj<typeof PanelImageDouble> = {
+  name: 'Panel Image Double',
+  render: (args) => <PanelImageDouble {...args} />,
 }
