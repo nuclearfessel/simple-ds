@@ -5,27 +5,29 @@ import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
 import { BackToTop } from './BackToTop'
 import { docsThemeForSds } from './theme'
+import { isSdsTheme, readThemePreference, writeThemePreference } from './themePreference'
 
 type DocsContainerProps = ComponentProps<typeof StorybookDocsContainer>
 
 function applyDocsTheme(theme: string) {
   document.documentElement.setAttribute('data-theme', theme)
+  writeThemePreference(theme)
 }
 
 function readSdsTheme(context: DocsContainerProps['context']) {
   const fromGlobals = context?.globals?.theme
-  if (typeof fromGlobals === 'string' && fromGlobals) return fromGlobals
+  if (isSdsTheme(fromGlobals)) return fromGlobals
 
   try {
     const store = (context as { store?: { userGlobals?: { globals?: { theme?: string } } } })
       ?.store
     const fromStore = store?.userGlobals?.globals?.theme
-    if (typeof fromStore === 'string' && fromStore) return fromStore
+    if (isSdsTheme(fromStore)) return fromStore
   } catch {
     // Store shape varies across Storybook minors.
   }
 
-  return 'sds-light'
+  return readThemePreference()
 }
 
 /**
