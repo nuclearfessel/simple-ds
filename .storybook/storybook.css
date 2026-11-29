@@ -295,8 +295,10 @@ body {
 }
 
 /* Fenced code uses DocsCodeBlock (Figma Code Block). Keep only a Minimal
-   fallback for rare raw <pre> that never went through the MDX code override. */
-.sbdocs pre:not([class*='sb-']):not([class*='sds-']):not(.sds-code-block__pre) {
+   fallback for rare raw <pre> that never went through the MDX code override.
+   Skip .prismjs — Preview “Show code” uses that class and must stay on the
+   dark StyledSource panel (light SDS pre styles wash out Prism tokens). */
+.sbdocs pre:not([class*='sb-']):not([class*='sds-']):not(.sds-code-block__pre):not(.prismjs) {
   margin: 0 0 var(--space-600);
   padding: var(--space-400) var(--space-600);
   overflow-x: auto;
@@ -332,14 +334,17 @@ body {
 
 /* Autodocs canvas + source: parents own gap between title, preview, blocks.
    Preview fill must follow SDS data-theme — Storybook's docs theme otherwise
-   keeps appPreviewBg white and dark-mode text vanishes on the canvas. */
+   keeps appPreviewBg white and dark-mode text vanishes on the canvas.
+   Keep overflow:hidden on the preview shell so Show code’s dark panel sits
+   flush with the bottom radius (Light + Dark). */
 .sbdocs .sbdocs-preview {
   margin: var(--space-600) 0 var(--space-800);
   background: var(--background-default-default) !important;
   color: var(--text-default-default);
+  overflow: hidden;
+  max-height: none;
 }
 
-.sbdocs .sbdocs-preview,
 .sbdocs .docs-story {
   overflow: visible;
   max-height: none;
@@ -351,7 +356,36 @@ body {
   color: inherit;
 }
 
-/* .docblock-source chrome lives in DocsCodeBlock.css (Toolbar match). */
+/* Preview “Show code”: Storybook StyledSource (dark:true) — keep Prism on a
+   dark panel in both SDS Light and Dark. Target via :has(pre.prismjs) because
+   Storybook 10 emotion classes no longer include “docblock-source”. */
+.sbdocs .sbdocs-preview > div:has(> pre.prismjs),
+.sbdocs .sbdocs-preview > div:has(pre.prismjs) {
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+[data-theme='sds-dark'] .sbdocs .sbdocs-preview > div:has(> pre.prismjs),
+[data-theme='sds-dark'] .sbdocs .sbdocs-preview > div:has(pre.prismjs) {
+  /* Slightly softer black so the panel still reads against the dark canvas */
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+.sbdocs .sbdocs-preview pre.prismjs {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+.sbdocs .sbdocs-preview pre.prismjs .token {
+  text-shadow: none;
+}
 
 /* Docs ArgTypes selects sit on the light preview canvas. Force light
    color-scheme so native option menus don’t inherit manager dark text. */
