@@ -166,6 +166,30 @@
   font-size: var(--scale-02);
 }
 
+.sds-iconography-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.sds-iconography-toolbar__label {
+  margin: 0;
+  font-size: var(--scale-02);
+  font-weight: var(--weight-semibold);
+  color: var(--text-default-default);
+}
+
+.sds-iconography-toolbar__select {
+  min-width: calc(var(--space-800) * 2);
+  padding: var(--space-100) var(--space-200);
+  border: var(--stroke-border) solid var(--border-default-default);
+  border-radius: var(--radius-100);
+  background: var(--background-default-default);
+  color: var(--text-default-default);
+  font-family: inherit;
+  font-size: var(--scale-02);
+}
+
 .sds-iconography-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
@@ -185,6 +209,20 @@
   color: var(--icon-default-default);
   text-align: center;
   min-height: 5.5rem;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.sds-iconography-cell:hover {
+  border-color: var(--border-brand-default);
+  background: var(--background-default-secondary);
+}
+
+.sds-iconography-cell:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--stroke-focus-ring) var(--border-brand-default);
 }
 
 .sds-iconography-cell__name {
@@ -194,3 +232,5 @@
   color: var(--text-default-secondary);
   word-break: break-word;
 }
+
+/* Copy confirmation mounts on the Storybook parent frame (see IconographyCatalog). */

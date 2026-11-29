@@ -7,21 +7,27 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <title>Simple DS</title>
 <style>
-  /* Light Storybook chrome — keep native controls on a single color-scheme. */
+  /* Native controls follow the SDS Light/Dark toolbar (see manager.ts). */
   html,
   body {
     color-scheme: light;
   }
 
-  select,
-  select:hover,
-  select:focus,
-  select:focus-visible,
-  select:active,
-  select option,
-  select optgroup,
-  textarea,
-  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']) {
+  html[data-sds-manager-theme='sds-dark'],
+  html[data-sds-manager-theme='sds-dark'] body {
+    color-scheme: dark;
+  }
+
+  html[data-sds-manager-theme='sds-light'] select,
+  html[data-sds-manager-theme='sds-light'] select:hover,
+  html[data-sds-manager-theme='sds-light'] select:focus,
+  html[data-sds-manager-theme='sds-light'] select:focus-visible,
+  html[data-sds-manager-theme='sds-light'] select:active,
+  html[data-sds-manager-theme='sds-light'] select option,
+  html[data-sds-manager-theme='sds-light'] select optgroup,
+  html[data-sds-manager-theme='sds-light'] textarea,
+  html[data-sds-manager-theme='sds-light']
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']) {
     color-scheme: light;
   }
 

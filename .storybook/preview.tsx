@@ -26,6 +26,8 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     controls: {
+      // Never prompt to write control tweaks back into CSF.
+      disableSaveFromUI: true,
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
@@ -136,6 +138,11 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const theme = (context.globals.theme as string) || 'sds-light'
+
+      // Sync during render so Canvas picks up toolbar changes before paint.
+      if (typeof document !== 'undefined') {
+        document.documentElement.setAttribute('data-theme', theme)
+      }
 
       useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme)

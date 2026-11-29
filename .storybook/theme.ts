@@ -1,6 +1,10 @@
 import { create } from 'storybook/theming'
 
-/** Shared light Storybook chrome (manager + docs). */
+const fontBase =
+  '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+const fontCode = '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
+
+/** Light Storybook chrome (manager sidebar/toolbar + docs). */
 export const simpleDsTheme = create({
   base: 'light',
   brandTitle: 'Simple DS',
@@ -34,7 +38,48 @@ export const simpleDsTheme = create({
   inputTextColor: '#111111',
   inputBorderRadius: 6,
 
-  fontBase:
-    '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  fontCode: '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontBase,
+  fontCode,
 })
+
+/** Dark Storybook chrome when SDS toolbar theme is dark. */
+export const simpleDsThemeDark = create({
+  base: 'dark',
+  brandTitle: 'Simple DS',
+  brandUrl: './?path=/docs/introduction--docs',
+  brandImage: './logo-on-dark.svg',
+  brandTarget: '_self',
+
+  colorPrimary: '#F5F5F5',
+  colorSecondary: '#B3B3B3',
+
+  appBg: '#111111',
+  appContentBg: '#1E1E1E',
+  appPreviewBg: '#1E1E1E',
+  appBorderColor: '#383838',
+  appBorderRadius: 8,
+
+  textColor: '#FFFFFF',
+  textInverseColor: '#111111',
+  textMutedColor: '#B3B3B3',
+
+  barTextColor: '#B3B3B3',
+  barSelectedColor: '#FFFFFF',
+  barHoverColor: '#F5F5F5',
+  barBg: '#1E1E1E',
+
+  buttonBg: '#2C2C2C',
+  buttonBorder: '#383838',
+
+  inputBg: '#2C2C2C',
+  inputBorder: '#383838',
+  inputTextColor: '#FFFFFF',
+  inputBorderRadius: 6,
+
+  fontBase,
+  fontCode,
+})
+
+export function docsThemeForSds(theme: string) {
+  return theme === 'sds-dark' ? simpleDsThemeDark : simpleDsTheme
+}

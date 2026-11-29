@@ -1,12 +1,31 @@
 import { DocsContainer as StorybookDocsContainer } from '@storybook/addon-docs/blocks'
 import type { ComponentProps } from 'react'
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { addons } from 'storybook/preview-api'
+import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
 import { BackToTop } from './BackToTop'
+import { docsThemeForSds } from './theme'
 
 type DocsContainerProps = ComponentProps<typeof StorybookDocsContainer>
 
 function applyDocsTheme(theme: string) {
   document.documentElement.setAttribute('data-theme', theme)
+}
+
+function readSdsTheme(context: DocsContainerProps['context']) {
+  const fromGlobals = context?.globals?.theme
+  if (typeof fromGlobals === 'string' && fromGlobals) return fromGlobals
+
+  try {
+    const store = (context as { store?: { userGlobals?: { globals?: { theme?: string } } } })
+      ?.store
+    const fromStore = store?.userGlobals?.globals?.theme
+    if (typeof fromStore === 'string' && fromStore) return fromStore
+  } catch {
+    // Store shape varies across Storybook minors.
+  }
+
+  return 'sds-light'
 }
 
 /**
@@ -48,9 +67,13 @@ function docsMetaFromContext(context: DocsContainerProps['context']) {
 
 /** Project docs shell: theme + Back to top on Overview / doc pages. */
 export function DocsContainer(props: DocsContainerProps) {
-  const theme = (props.context?.globals?.theme as string) || 'sds-light'
+  const [theme, setTheme] = useState(() => readSdsTheme(props.context))
   const { title, storyId } = docsMetaFromContext(props.context)
   const showBackToTop = shouldShowBackToTop(title, storyId)
+
+  useLayoutEffect(() => {
+    setTheme(readSdsTheme(props.context))
+  }, [props.context])
 
   // Layout effect (not paint-after useEffect) so semantic border/fill tokens
   // resolve before the How to explore cards first paint.
@@ -58,9 +81,21 @@ export function DocsContainer(props: DocsContainerProps) {
     applyDocsTheme(theme)
   }, [theme])
 
+  useEffect(() => {
+    const channel = addons.getChannel()
+    const onGlobalsUpdated = (payload: { globals?: Record<string, unknown> }) => {
+      const next = payload.globals?.theme
+      if (typeof next === 'string' && next) setTheme(next)
+    }
+    channel.on(GLOBALS_UPDATED, onGlobalsUpdated)
+    return () => {
+      channel.off(GLOBALS_UPDATED, onGlobalsUpdated)
+    }
+  }, [])
+
   return (
     <>
-      <StorybookDocsContainer {...props} />
+      <StorybookDocsContainer {...props} theme={docsThemeForSds(theme)} />
       {showBackToTop ? <BackToTop /> : null}
     </>
   )

@@ -26,33 +26,35 @@ body {
     clamp(var(--space-800), 4vw, var(--space-1200))
     clamp(var(--space-600), 4vw, var(--space-1200))
     var(--space-1600);
+  /* Semantic mixes so Light/Dark toolbar flips the docs page, not only stories. */
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gray-100) 88%, transparent) 0%,
+      color-mix(in srgb, var(--background-default-secondary) 88%, transparent) 0%,
       transparent calc(var(--space-4000) * 1.75)
     ),
     radial-gradient(
       90% 50% at 100% 0%,
-      color-mix(in srgb, var(--gray-300) 40%, transparent),
+      color-mix(in srgb, var(--border-default-default) 40%, transparent),
       transparent 60%
     ),
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent calc(var(--space-800) - 1px),
-      color-mix(in srgb, var(--gray-300) 35%, transparent) calc(var(--space-800) - 1px),
-      color-mix(in srgb, var(--gray-300) 35%, transparent) var(--space-800)
+      color-mix(in srgb, var(--border-default-default) 35%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 35%, transparent) var(--space-800)
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
       transparent calc(var(--space-800) - 1px),
-      color-mix(in srgb, var(--gray-300) 35%, transparent) calc(var(--space-800) - 1px),
-      color-mix(in srgb, var(--gray-300) 35%, transparent) var(--space-800)
+      color-mix(in srgb, var(--border-default-default) 35%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 35%, transparent) var(--space-800)
     ),
     var(--background-default-default);
   background-attachment: local;
+  color: var(--text-default-default);
 }
 
 .sbdocs.sbdocs-content {
@@ -294,15 +296,25 @@ body {
   background: transparent;
 }
 
-/* Autodocs canvas + source: parents own gap between title, preview, blocks */
+/* Autodocs canvas + source: parents own gap between title, preview, blocks.
+   Preview fill must follow SDS data-theme — Storybook's docs theme otherwise
+   keeps appPreviewBg white and dark-mode text vanishes on the canvas. */
 .sbdocs .sbdocs-preview {
   margin: var(--space-600) 0 var(--space-800);
+  background: var(--background-default-default) !important;
+  color: var(--text-default-default);
 }
 
 .sbdocs .sbdocs-preview,
 .sbdocs .docs-story {
   overflow: visible;
   max-height: none;
+}
+
+.sbdocs .docs-story,
+.sbdocs .sb-story {
+  background: transparent;
+  color: inherit;
 }
 
 .sbdocs .docblock-source {
