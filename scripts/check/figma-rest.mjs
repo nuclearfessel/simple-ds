@@ -3,9 +3,28 @@
  * CI-friendly Figma check: confirm each contract nodeId exists in the Components file.
  * Requires FIGMA_ACCESS_TOKEN (Figma personal access token with file read access).
  */
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import { fail, loadContracts, ok, COMPONENTS_FILE_KEY } from './_shared.mjs'
 
-const token = process.env.FIGMA_ACCESS_TOKEN
+function tokenFromCursorMcp() {
+  try {
+    const mcpPath = path.join(os.homedir(), '.cursor', 'mcp.json')
+    const raw = JSON.parse(fs.readFileSync(mcpPath, 'utf8'))
+    const servers = raw.mcpServers || {}
+    return (
+      servers['figma-console']?.env?.FIGMA_ACCESS_TOKEN ||
+      servers.figma?.env?.FIGMA_ACCESS_TOKEN ||
+      servers.figma?.env?.FIGMA_API_KEY ||
+      null
+    )
+  } catch {
+    return null
+  }
+}
+
+const token = process.env.FIGMA_ACCESS_TOKEN || tokenFromCursorMcp()
 
 if (!token) {
   console.warn(

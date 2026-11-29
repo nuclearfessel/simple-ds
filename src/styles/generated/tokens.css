@@ -417,7 +417,7 @@
   --text-utilities-text-on-overlay: var(--white-1000);
   --text-utilities-text-on-measurement: var(--pink-200);
   --text-disabled-on-disabled: var(--gray-300);
-  --border-default-default: var(--gray-600);
+  --border-default-default: var(--gray-500);
   --border-default-secondary: var(--gray-500);
   --border-default-tertiary: var(--gray-400);
   --border-neutral-default: var(--slate-100);

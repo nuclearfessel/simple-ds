@@ -1,7 +1,7 @@
 .sds-footer {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 3fr);
-  gap: var(--space-800);
+  gap: var(--space-400);
   width: min(calc(var(--space-4000) * 7.5), 100%);
   margin-inline: auto;
   padding: var(--space-800) var(--space-800) var(--space-4000);
@@ -14,7 +14,7 @@
 .sds-footer__brand {
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--space-600);
 }
 
 .sds-footer__brand-name {
@@ -34,7 +34,7 @@
 .sds-footer__columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-600);
+  gap: var(--space-400);
 }
 
 .sds-footer__col {

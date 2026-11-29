@@ -24,7 +24,7 @@
   margin: 0;
   padding: var(--space-100) var(--space-300);
   border: 0;
-  border-bottom: var(--stroke-border) solid var(--border-neutral-tertiary);
+  border-bottom: var(--stroke-border) solid var(--border-neutral-secondary);
   border-radius: var(--radius-100) var(--radius-100) 0 0;
   background: transparent;
   font: inherit;
