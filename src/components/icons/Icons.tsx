@@ -22,7 +22,7 @@ export type IconsProps = {
 
 /**
  * Icon catalog entry point — Figma Composition guide stub `3051:11902`.
- * Per-glyph components live on the Icons page; render them here via CatalogIcon.
+ * Per-glyph components live on Foundations → Icons; render them here via CatalogIcon.
  */
 export function Icons({
   name = DEFAULT_CARD_ICON,

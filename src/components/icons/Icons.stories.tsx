@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Icon catalog entry point. Figma Composition guide stub `3051:11902`; per-glyph components live on the Icons page. Use `name` to pick a catalog glyph via CatalogIcon.',
+          'Icon catalog entry point. Figma Composition guide stub `3051:11902`; per-glyph components live in Foundations → Icons. Prefer [Foundations/Iconography](?path=/docs/foundations-iconography--docs) for the full gallery. Use `name` to pick a catalog glyph via CatalogIcon.',
       },
     },
   },

@@ -60,6 +60,7 @@ const preview: Preview = {
             'Radius',
             'Typography',
             'Stroke & icon',
+            'Iconography',
           ],
           'Components',
           [
