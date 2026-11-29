@@ -294,7 +294,9 @@ body {
   color: var(--text-default-secondary, var(--text-default-default));
 }
 
-.sbdocs pre:not([class*='sb-']):not([class*='sds-']) {
+/* Fenced code uses DocsCodeBlock (Figma Code Block). Keep only a Minimal
+   fallback for rare raw <pre> that never went through the MDX code override. */
+.sbdocs pre:not([class*='sb-']):not([class*='sds-']):not(.sds-code-block__pre) {
   margin: 0 0 var(--space-600);
   padding: var(--space-400) var(--space-600);
   overflow-x: auto;
@@ -302,16 +304,17 @@ body {
   border-radius: var(--radius-200);
   background: var(--background-default-secondary);
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
-  font-size: var(--scale-02);
-  line-height: var(--line-height-relaxed);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-default-default);
 }
 
-.sbdocs code:not([class*='sb-']):not([class*='sds-']) {
+.sbdocs code:not([class*='sb-']):not([class*='sds-']):not(.sds-code-block__code):not(.sds-docs-inline-code) {
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
   font-size: 0.92em;
 }
 
-.sbdocs :not(pre) > code:not([class*='sb-']):not([class*='sds-']) {
+.sbdocs :not(pre) > code:not([class*='sb-']):not([class*='sds-']):not(.sds-docs-inline-code) {
   padding: var(--space-050) var(--space-150);
   border-radius: var(--radius-100);
   background: var(--background-default-secondary);
@@ -348,9 +351,7 @@ body {
   color: inherit;
 }
 
-.sbdocs .docblock-source {
-  margin: 0 0 var(--space-800) !important;
-}
+/* .docblock-source chrome lives in DocsCodeBlock.css (Toolbar match). */
 
 /* Docs ArgTypes selects sit on the light preview canvas. Force light
    color-scheme so native option menus don’t inherit manager dark text. */

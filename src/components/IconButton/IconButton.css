@@ -25,27 +25,28 @@
   outline-offset: var(--space-050);
 }
 
-/* Figma Icon Button medium: 44×44, pad 12, icon 20, radius ~full */
+/* Figma Icon Button (`11:11508`): glyph 16 for both sizes.
+   medium 40×40 (pad 12), small 32×32 (pad 8), radius full */
 .sds-icon-button--medium {
-  width: calc(var(--space-300) * 2 + var(--scale-04));
-  height: calc(var(--space-300) * 2 + var(--scale-04));
+  width: calc(var(--space-300) * 2 + var(--scale-03));
+  height: calc(var(--space-300) * 2 + var(--scale-03));
   padding: var(--space-300);
   border-radius: var(--radius-full);
 }
 
 .sds-icon-button--small {
-  width: calc(var(--space-200) * 2 + var(--scale-04));
-  height: calc(var(--space-200) * 2 + var(--scale-04));
+  width: calc(var(--space-200) * 2 + var(--scale-03));
+  height: calc(var(--space-200) * 2 + var(--scale-03));
   padding: var(--space-200);
   border-radius: var(--radius-full);
 }
 
 .sds-icon-button__icon {
   display: inline-flex;
-  width: var(--scale-04);
-  height: var(--scale-04);
-  min-width: var(--scale-04);
-  min-height: var(--scale-04);
+  width: var(--scale-03);
+  height: var(--scale-03);
+  min-width: var(--scale-03);
+  min-height: var(--scale-03);
 }
 
 .sds-icon-button__icon svg {

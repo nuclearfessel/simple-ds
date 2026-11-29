@@ -3,6 +3,7 @@ import { useLayoutEffect } from 'react'
 import '../src/styles/generated/tokens.css'
 import '../src/styles/type-rhythm.css'
 import { DocsContainer } from './DocsContainer'
+import { DocsMdxCode, DocsMdxPre } from './DocsCodeBlock'
 import { simpleDsTheme } from './theme'
 import './storybook.css'
 
@@ -36,6 +37,11 @@ const preview: Preview = {
     docs: {
       theme: simpleDsTheme,
       container: DocsContainer,
+      // Figma Code Block: Toolbar by default; fence meta `minimal` → Minimal.
+      components: {
+        pre: DocsMdxPre,
+        code: DocsMdxCode,
+      },
       toc: {
         headingSelector: 'h2, h3',
         title: 'On this page',
