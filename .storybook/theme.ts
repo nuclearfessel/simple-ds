@@ -8,7 +8,8 @@ const fontCode = '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
 export const simpleDsTheme = create({
   base: 'light',
   brandTitle: 'Simple DS',
-  brandUrl: './?path=/docs/introduction--docs',
+  // Manager overwrites brandUrl with the active toolbar theme (see manager.ts).
+  brandUrl: './?path=/docs/introduction--docs&globals=theme:sds-light',
   brandImage: './logo.svg',
   brandTarget: '_self',
 
@@ -46,7 +47,8 @@ export const simpleDsTheme = create({
 export const simpleDsThemeDark = create({
   base: 'dark',
   brandTitle: 'Simple DS',
-  brandUrl: './?path=/docs/introduction--docs',
+  // Manager overwrites brandUrl with the active toolbar theme (see manager.ts).
+  brandUrl: './?path=/docs/introduction--docs&globals=theme:sds-dark',
   brandImage: './logo-on-dark.svg',
   brandTarget: '_self',
 

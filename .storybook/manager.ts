@@ -5,6 +5,12 @@ import {
   UPDATE_GLOBALS,
 } from 'storybook/internal/core-events'
 import { docsThemeForSds } from './theme'
+import {
+  introductionBrandUrl,
+  isSdsTheme,
+  readThemePreference,
+  writeThemePreference,
+} from './themePreference'
 
 const SIDEBAR = {
   showRoots: true,
@@ -21,7 +27,8 @@ const TOOLBAR = {
 function readThemeFromUrl(): string | null {
   try {
     const raw = new URLSearchParams(window.location.search).get('globals') || ''
-    return raw.match(/(?:^|[,;])theme:([^,;]+)/)?.[1] ?? null
+    const value = raw.match(/(?:^|[,;])theme:([^,;]+)/)?.[1] ?? null
+    return isSdsTheme(value) ? value : null
   } catch {
     return null
   }
@@ -32,28 +39,35 @@ function resolveSdsTheme(payload?: {
   userGlobals?: Record<string, unknown>
 }) {
   const fromGlobals = payload?.globals?.theme
-  if (typeof fromGlobals === 'string' && fromGlobals) return fromGlobals
+  if (isSdsTheme(fromGlobals)) return fromGlobals
   const fromUser = payload?.userGlobals?.theme
-  if (typeof fromUser === 'string' && fromUser) return fromUser
+  if (isSdsTheme(fromUser)) return fromUser
   return null
 }
 
 function applyManagerTheme(sdsTheme: string) {
+  const theme = isSdsTheme(sdsTheme) ? sdsTheme : 'sds-light'
+  const base = docsThemeForSds(theme)
   addons.setConfig({
-    theme: docsThemeForSds(sdsTheme),
+    theme: {
+      ...base,
+      // Logo must carry globals — bare Introduction URL drops toolbar theme.
+      brandUrl: introductionBrandUrl(theme),
+    },
     sidebar: SIDEBAR,
     toolbar: TOOLBAR,
   })
-  document.documentElement.dataset.sdsManagerTheme = sdsTheme
+  document.documentElement.dataset.sdsManagerTheme = theme
   document.documentElement.style.colorScheme =
-    sdsTheme === 'sds-dark' ? 'dark' : 'light'
+    theme === 'sds-dark' ? 'dark' : 'light'
+  writeThemePreference(theme)
 }
 
-const bootTheme = readThemeFromUrl() || 'sds-light'
+const bootTheme = readThemeFromUrl() || readThemePreference()
 applyManagerTheme(bootTheme)
 
 addons.register('simple-ds/manager-theme', () => {
-  applyManagerTheme(readThemeFromUrl() || 'sds-light')
+  applyManagerTheme(readThemeFromUrl() || readThemePreference())
 
   const channel = addons.getChannel()
   const onGlobals = (payload: {

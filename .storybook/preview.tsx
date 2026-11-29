@@ -5,11 +5,14 @@ import '../src/styles/type-rhythm.css'
 import { DocsContainer } from './DocsContainer'
 import { DocsMdxCode, DocsMdxPre } from './DocsCodeBlock'
 import { simpleDsTheme } from './theme'
+import { readThemePreference, writeThemePreference } from './themePreference'
 import './storybook.css'
+
+const bootTheme = readThemePreference()
 
 // Semantic color tokens (including card borders) only resolve under data-theme.
 if (typeof document !== 'undefined' && !document.documentElement.getAttribute('data-theme')) {
-  document.documentElement.setAttribute('data-theme', 'sds-light')
+  document.documentElement.setAttribute('data-theme', bootTheme)
 }
 
 const preview: Preview = {
@@ -139,19 +142,22 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    theme: 'sds-light',
+    // Survive logo → Introduction navigations that omit ?globals=.
+    theme: bootTheme,
   },
   decorators: [
     (Story, context) => {
-      const theme = (context.globals.theme as string) || 'sds-light'
+      const theme = (context.globals.theme as string) || readThemePreference()
 
       // Sync during render so Canvas picks up toolbar changes before paint.
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', theme)
+        writeThemePreference(theme)
       }
 
       useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme)
+        writeThemePreference(theme)
       }, [theme])
 
       return <Story />
