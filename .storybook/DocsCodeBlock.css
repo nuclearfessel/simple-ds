@@ -1,0 +1,185 @@
+/* Figma Code Block — Chrome=Toolbar | Chrome=Minimal */
+
+.sbdocs .sds-code-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 var(--space-600);
+  overflow: hidden;
+  border: var(--stroke-border) solid var(--border-default-default);
+  border-radius: var(--radius-200);
+  background: var(--background-default-secondary);
+  color: var(--text-default-default);
+  box-sizing: border-box;
+}
+
+.sbdocs .sds-code-block__toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  padding: var(--space-200) var(--space-300) var(--space-200) var(--space-400);
+  background: var(--background-default-default);
+  border-bottom: var(--stroke-border) solid var(--border-default-default);
+  box-sizing: border-box;
+}
+
+.sbdocs .sds-code-block__language {
+  font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-default-secondary, var(--text-default-default));
+  letter-spacing: 0;
+}
+
+.sbdocs .sds-code-block__language--empty {
+  min-height: 1em;
+}
+
+.sbdocs .sds-code-block__copy.sds-icon-button {
+  flex: none;
+}
+
+/*
+ * Code Block copy (Figma IconButton subtle): remapped pointer states.
+ * Default stays Default. Hover shows Focus. Press shows Hover. Leave → Default.
+ */
+.sbdocs .sds-code-block__copy.sds-icon-button--subtle:hover:not(:disabled):not([aria-disabled='true']):not(:active) {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-default-default);
+  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
+  outline-offset: 0;
+}
+
+.sbdocs .sds-code-block__copy.sds-icon-button--subtle:active:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--background-default-default-hover);
+  box-shadow: none;
+  color: var(--text-default-default);
+  outline: none;
+}
+
+.sbdocs .sds-code-block__copy.sds-icon-button--subtle:focus-visible:not(:active) {
+  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
+  outline-offset: 0;
+}
+
+.sbdocs .sds-code-block__body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-400) var(--space-600);
+  box-sizing: border-box;
+}
+
+.sbdocs .sds-code-block__pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.sbdocs .sds-code-block__code {
+  display: block;
+  font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-default-default);
+  white-space: pre;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Inline code — keep the compact chip, not a fence */
+.sbdocs .sds-docs-inline-code,
+.sbdocs :not(pre) > code.sds-docs-inline-code {
+  font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
+  font-size: 0.92em;
+  padding: var(--space-050) var(--space-150);
+  border-radius: var(--radius-100);
+  background: var(--background-default-secondary);
+  color: var(--text-default-default);
+  border: var(--stroke-border) solid var(--border-default-default);
+}
+
+/*
+ * Autodocs / Preview “Show code” Source still uses .docblock-source.
+ * Restyle it to the Toolbar Code Block so story docs match Figma too.
+ */
+.sbdocs .docblock-source {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  margin: 0 0 var(--space-600) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: var(--stroke-border) solid var(--border-default-default) !important;
+  border-radius: var(--radius-200) !important;
+  background: var(--background-default-secondary) !important;
+  box-shadow: none !important;
+  color: var(--text-default-default) !important;
+}
+
+.sbdocs .docblock-source > div:first-child {
+  order: 2;
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+
+.sbdocs .docblock-source pre.prismjs,
+.sbdocs .docblock-source pre {
+  margin: 0 !important;
+  padding: var(--space-400) var(--space-600) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--text-default-default) !important;
+}
+
+.sbdocs .docblock-source [class*='ActionBar'],
+.sbdocs .docblock-source > div:last-child:not(:first-child) {
+  order: 1;
+  align-self: stretch !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  min-height: 48px;
+  padding: var(--space-200) var(--space-300) !important;
+  background: var(--background-default-default) !important;
+  border-bottom: var(--stroke-border) solid var(--border-default-default);
+  border-radius: 0 !important;
+}
+
+.sbdocs .docblock-source button {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: var(--radius-200) !important;
+  padding: var(--space-200) !important;
+  background: transparent !important;
+  color: var(--text-default-default) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  box-shadow: none !important;
+}
+
+/* Inside Preview, Storybook flattens Source corners — keep shell consistent */
+.sbdocs .sbdocs-preview .docblock-source {
+  margin: 0 !important;
+  border-radius: 0 0 var(--radius-200) var(--radius-200) !important;
+  border: 0 !important;
+  border-top: var(--stroke-border) solid var(--border-default-default) !important;
+}
