@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Border and focus stroke widths, plus icon box sizes for buttons and fields. Keep hairlines and icons on these tokens.',
+          'Border and focus stroke widths, plus icon box sizes for buttons and fields. Glyphs themselves are a separate foundation — see Iconography.',
       },
     },
   },
