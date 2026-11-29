@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Full glyph catalog from Simple DS - Foundations → Icons. Stroke sizes live under Stroke & icon; use CatalogIcon / Icons in product code.',
+          'Foundational glyph catalog from Simple DS - Foundations → Icons. Use CatalogIcon / Icons in product code; icon *box* sizes are on Stroke & icon.',
       },
     },
   },
@@ -21,7 +21,7 @@ type Story = StoryObj
 
 export const Catalog: Story = {
   render: () => (
-    <DocsShell intro="287 glyphs mirrored from Foundations Icons (sizes 16–48 in Figma). Storybook renders the Lucide equivalents via CatalogIcon.">
+    <DocsShell intro="Foundational glyph set — 287 names mirrored from Foundations → Icons (Figma sizes 16–48). Storybook renders Lucide equivalents via CatalogIcon.">
       <DocsSection title={`Catalog (${ICON_NAMES.length})`}>
         <div className="sds-iconography-grid">
           {ICON_NAMES.map((name) => (
