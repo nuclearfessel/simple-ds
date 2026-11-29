@@ -2,7 +2,7 @@
 import type { SystemStatusSnapshot } from './designSystemStatus'
 
 const statusSnapshot = {
-  "generatedAt": "2026-11-29T21:14:17.312Z",
+  "generatedAt": "2026-11-29T22:31:35.040Z",
   "foundationsFileKey": "tb6xrgqtemqZobLxnZw1Dd",
   "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
   "lanes": {
@@ -11,7 +11,7 @@ const statusSnapshot = {
     "docs": "pass",
     "storybookLinks": "pass",
     "interactions": "pass",
-    "figma": "not-run"
+    "figma": "pass"
   },
   "overrides": [
     {
@@ -19,105 +19,112 @@ const statusSnapshot = {
       "name": "Color / Primitives",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Primitives",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-11-29T21:14:17.308Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Foundations audit deferred tokens-only false-positives only. Soft drifts shipped in Components republish."
     },
     {
       "area": "Components",
       "name": "Accordion",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Accordion",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -131,7 +138,14 @@ const statusSnapshot = {
       "name": "Button",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Button",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "Published: primary Focus Border/Default/Default; glyphs Icon/Brand/On-Brand; lint 0"
     },
     {
       "area": "Components",
@@ -145,7 +159,14 @@ const statusSnapshot = {
       "name": "ButtonDanger",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "ButtonDanger",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "Published: Focus Border/Danger/Default; glyphs On-Danger; lint 0"
     },
     {
       "area": "Components",
@@ -159,7 +180,14 @@ const statusSnapshot = {
       "name": "ButtonGroup",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "ButtonGroup",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -173,7 +201,14 @@ const statusSnapshot = {
       "name": "Card",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Card",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -187,7 +222,14 @@ const statusSnapshot = {
       "name": "CheckboxField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "CheckboxField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -201,7 +243,14 @@ const statusSnapshot = {
       "name": "DateInputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "DateInputField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -215,7 +264,14 @@ const statusSnapshot = {
       "name": "DatePickerField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "DatePickerField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -229,7 +285,14 @@ const statusSnapshot = {
       "name": "Dialog",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Dialog",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -243,7 +306,14 @@ const statusSnapshot = {
       "name": "Flex",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Flex",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -257,7 +327,14 @@ const statusSnapshot = {
       "name": "FlexItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "FlexItem",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -271,7 +348,14 @@ const statusSnapshot = {
       "name": "Footer",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Footer",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -285,7 +369,14 @@ const statusSnapshot = {
       "name": "Header",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Header",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -299,7 +390,14 @@ const statusSnapshot = {
       "name": "IconButton",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "IconButton",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "Published: focus rings + On-Brand/On-Disabled glyphs; lint 0"
     },
     {
       "area": "Components",
@@ -313,7 +411,14 @@ const statusSnapshot = {
       "name": "Icons",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Icons",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -327,7 +432,14 @@ const statusSnapshot = {
       "name": "Image",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Image",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -341,7 +453,14 @@ const statusSnapshot = {
       "name": "InputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "InputField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -355,7 +474,14 @@ const statusSnapshot = {
       "name": "Menu",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Menu",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -369,7 +495,14 @@ const statusSnapshot = {
       "name": "MenuItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "MenuItem",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -383,7 +516,14 @@ const statusSnapshot = {
       "name": "Navigation",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Navigation",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -397,7 +537,14 @@ const statusSnapshot = {
       "name": "Notification",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Notification",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -411,7 +558,14 @@ const statusSnapshot = {
       "name": "Pagination",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Pagination",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -425,7 +579,14 @@ const statusSnapshot = {
       "name": "RadioField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "RadioField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -439,7 +600,14 @@ const statusSnapshot = {
       "name": "Search",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Search",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -453,7 +621,14 @@ const statusSnapshot = {
       "name": "SelectField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "SelectField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -467,7 +642,14 @@ const statusSnapshot = {
       "name": "SliderField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "SliderField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -481,7 +663,14 @@ const statusSnapshot = {
       "name": "SwitchField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "SwitchField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -495,7 +684,14 @@ const statusSnapshot = {
       "name": "Tabs",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Tabs",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -509,7 +705,14 @@ const statusSnapshot = {
       "name": "Tag",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Tag",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -523,7 +726,14 @@ const statusSnapshot = {
       "name": "TextLink",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "TextLink",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -537,7 +747,14 @@ const statusSnapshot = {
       "name": "TextareaField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "TextareaField",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -551,7 +768,14 @@ const statusSnapshot = {
       "name": "Tooltip",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-29T21:14:17.308Z"
+      "detail": "check:lint-tokens passed · 2026-11-29T22:31:35.036Z"
+    },
+    {
+      "area": "Components",
+      "name": "Tooltip",
+      "checkId": "figma-node",
+      "status": "Agree",
+      "detail": "inSync"
     },
     {
       "area": "Components",
@@ -565,182 +789,182 @@ const statusSnapshot = {
       "name": "Register",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Forms",
       "name": "Log In",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Forms",
       "name": "Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Forms",
       "name": "Contact",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Forms",
       "name": "Shipping",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Forms",
       "name": "Forgot Password",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Forms composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Forms composition Agree"
     },
     {
       "area": "Sections",
       "name": "Hero Basic",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Hero Actions",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Hero Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Hero Form",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Hero Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Page Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Page Accordion",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Card Grid Icon",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Panel Image Content",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Panel Image Content Reverse",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Header chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Sections",
       "name": "Footer chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Sections composition · docs pass · interactions pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Sections composition Agree"
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T21:14:17.308Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-29T22:31:35.036Z"
     }
   ]
 } as SystemStatusSnapshot

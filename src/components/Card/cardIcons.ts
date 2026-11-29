@@ -1,5 +1,6 @@
 /**
- * Icon names from Simple DS - Foundations → Icons / Card `Icon` INSTANCE_SWAP preferred values (287).
+ * Icon names from Simple DS - Foundations → Icons (bare glyph names, 287).
+ * Same list as Card/Button/etc. `Icon` INSTANCE_SWAP preferred values.
  * Figma names map to lucide-react components for Storybook + product previews.
  */
 export const CARD_ICON_NAMES = [
@@ -296,10 +297,14 @@ export type CardIconName = (typeof CARD_ICON_NAMES)[number]
 
 export const DEFAULT_CARD_ICON: CardIconName = 'Info'
 
-/** Figma PascalCase icon names match lucide-react exports. */
+/**
+ * Figma PascalCase icon names match lucide-react exports.
+ * Accepts optional legacy `Icons/` prefix from older library publishes.
+ */
 export function figmaIconNameToLucide(name: string): string {
-  if (!/[\s-]/.test(name)) return name
-  return name
+  const bare = name.includes('/') ? (name.split('/').pop() ?? name) : name
+  if (!/[\s-]/.test(bare)) return bare
+  return bare
     .split(/[\s-]+/)
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
