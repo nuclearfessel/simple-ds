@@ -165,3 +165,31 @@
   font-family: var(--family-mono), ui-monospace, monospace;
   font-size: var(--scale-02);
 }
+
+.sds-iconography-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-300);
+}
+
+.sds-iconography-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-200);
+  padding: var(--space-300);
+  border: var(--stroke-border) solid var(--border-default-default);
+  border-radius: var(--radius-200);
+  background: var(--background-default-default);
+  color: var(--icon-default-default);
+  text-align: center;
+  min-height: 5.5rem;
+}
+
+.sds-iconography-cell__name {
+  margin: 0;
+  font-size: var(--scale-01);
+  line-height: var(--line-height-tight);
+  color: var(--text-default-secondary);
+  word-break: break-word;
+}

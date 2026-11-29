@@ -1,5 +1,5 @@
 /**
- * Icon names from Simple DS Icons page / Card `Icon` INSTANCE_SWAP preferred values (287).
+ * Icon names from Simple DS - Foundations → Icons / Card `Icon` INSTANCE_SWAP preferred values (287).
  * Figma names map to lucide-react components for Storybook + product previews.
  */
 export const CARD_ICON_NAMES = [

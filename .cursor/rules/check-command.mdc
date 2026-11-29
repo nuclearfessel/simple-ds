@@ -77,7 +77,7 @@ For each in-scope contract component (default: **all** contracts with a `figma.n
 
 1. `figma_analyze_component_set` (or equivalent) for variant axes / state machine
 2. `figma_get_component_for_development_deep` on the default (and divergent) variants with `css: true` when layout or chrome is in question
-3. `figma_check_design_parity` and/or `figma_audit_code_adherence` against local source under `src/components/`. When reading `figma_check_library_parity`, **ignore `figmaOnly` entries that live on the Icons page** (per-glyph catalog; code uses `Icons` / `CatalogIcon`). Do not treat those as missing React components.
+3. `figma_check_design_parity` and/or `figma_audit_code_adherence` against local source under `src/components/`. When reading `figma_check_library_parity`, **ignore `figmaOnly` glyph entries from the Foundations Icons catalog** (per-glyph components in Simple DS - Foundations; code uses `Icons` / `CatalogIcon`). Do not treat those as missing React components. Icon INSTANCE_SWAP targets in Components must resolve to that Foundations library, not a local Components Icons page.
 4. `figma_capture_screenshot` (or `figma_take_screenshot`) of key variants; visually compare to Storybook when adherence is unclear
 5. `figma_audit_component_accessibility` / `figma_scan_code_accessibility` when a11y states (focus, disabled, error) are part of the component. Missing error/active/loading variants are **not** failures when the component description/a11y notes document those states as N/A (e.g. Menu Item).
 
