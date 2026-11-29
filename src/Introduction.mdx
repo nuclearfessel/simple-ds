@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { DocsNavLink } from './docs/DocsNavLink'
 
 <Meta title="Introduction" />
 
@@ -12,9 +13,9 @@ import { Meta } from '@storybook/addon-docs/blocks'
   </div>
   <p className="sds-docs-lede">Contracts define the system. Tokens, React, Storybook, and Figma implement them, documented here and published for any stack that needs a clear, shared system.</p>
   <div className="sds-docs-meta" role="list">
-    <a role="listitem" href="?path=/docs/get-started--docs">Get started</a>
-    <a role="listitem" href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">Foundations</a>
-    <a role="listitem" href="https://www.figma.com/design/c4gC14LDU788zhrMOZQk35/Simple-DS---Components">Components</a>
+    <DocsNavLink role="listitem" href="?path=/docs/get-started--docs">Get started</DocsNavLink>
+    <DocsNavLink role="listitem" href="?path=/docs/foundations-overview--docs">Foundations</DocsNavLink>
+    <DocsNavLink role="listitem" href="?path=/docs/components-overview--docs">Components</DocsNavLink>
   </div>
 </div>
 
@@ -28,11 +29,11 @@ surfaces that must match the contracts.
 ## How to explore
 
 <div className="sds-docs-nav" role="list">
-  <a className="sds-docs-card" role="listitem" href="?path=/docs/guidelines-naming--docs"><span className="sds-docs-card-title">Guidelines</span><span className="sds-docs-card-desc">Naming, spacing, and writing style</span></a>
-  <a className="sds-docs-card" role="listitem" href="?path=/docs/foundations-overview--docs"><span className="sds-docs-card-title">Foundations</span><span className="sds-docs-card-desc">Color, space, type, and stroke tokens</span></a>
-  <a className="sds-docs-card" role="listitem" href="?path=/docs/components-overview--docs"><span className="sds-docs-card-title">Components</span><span className="sds-docs-card-desc">Controls with docs, props, and a11y</span></a>
-  <a className="sds-docs-card" role="listitem" href="?path=/docs/forms-overview--docs"><span className="sds-docs-card-title">Forms</span><span className="sds-docs-card-desc">Composed field patterns</span></a>
-  <a className="sds-docs-card" role="listitem" href="?path=/docs/sections-overview--docs"><span className="sds-docs-card-title">Sections</span><span className="sds-docs-card-desc">Heroes, panels, grids, and chrome</span></a>
+  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/guidelines-naming--docs"><span className="sds-docs-card-title">Guidelines</span><span className="sds-docs-card-desc">Naming, spacing, and writing style</span></DocsNavLink>
+  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/foundations-overview--docs"><span className="sds-docs-card-title">Foundations</span><span className="sds-docs-card-desc">Color, space, type, and stroke tokens</span></DocsNavLink>
+  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/components-overview--docs"><span className="sds-docs-card-title">Components</span><span className="sds-docs-card-desc">Controls with docs, props, and a11y</span></DocsNavLink>
+  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/forms-overview--docs"><span className="sds-docs-card-title">Forms</span><span className="sds-docs-card-desc">Composed field patterns</span></DocsNavLink>
+  <DocsNavLink className="sds-docs-card" role="listitem" href="?path=/docs/sections-overview--docs"><span className="sds-docs-card-title">Sections</span><span className="sds-docs-card-desc">Heroes, panels, grids, and chrome</span></DocsNavLink>
 </div>
 
 Use the **Light / Dark** toolbar control while you browse Foundations and

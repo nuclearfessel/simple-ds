@@ -26,7 +26,8 @@ body {
     clamp(var(--space-800), 4vw, var(--space-1200))
     clamp(var(--space-600), 4vw, var(--space-1200))
     var(--space-1600);
-  /* Semantic mixes so Light/Dark toolbar flips the docs page, not only stories. */
+  /* Semantic mixes so Light/Dark toolbar flips the docs page, not only stories.
+     Light mode uses half-strength grid so body copy keeps contrast. */
   background:
     linear-gradient(
       180deg,
@@ -55,6 +56,36 @@ body {
     var(--background-default-default);
   background-attachment: local;
   color: var(--text-default-default);
+}
+
+[data-theme='sds-light'] .sbdocs.sbdocs-wrapper {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background-default-secondary) 44%, transparent) 0%,
+      transparent calc(var(--space-4000) * 1.75)
+    ),
+    radial-gradient(
+      90% 50% at 100% 0%,
+      color-mix(in srgb, var(--border-default-default) 20%, transparent),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 17.5%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 17.5%, transparent) var(--space-800)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 17.5%, transparent) calc(var(--space-800) - 1px),
+      color-mix(in srgb, var(--border-default-default) 17.5%, transparent) var(--space-800)
+    ),
+    var(--background-default-default);
+  background-attachment: local;
 }
 
 .sbdocs.sbdocs-content {
