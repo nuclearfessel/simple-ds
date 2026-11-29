@@ -41,5 +41,9 @@ export function resolveIconName(
   name: CardIconName | undefined,
   fallback: CardIconName,
 ): CardIconName {
-  return name && CARD_ICON_NAMES.includes(name) ? name : fallback
+  if (!name) return fallback
+  const bare = (
+    name.includes('/') ? (name.split('/').pop() ?? name) : name
+  ) as CardIconName
+  return CARD_ICON_NAMES.includes(bare) ? bare : fallback
 }

@@ -65,6 +65,10 @@
   color: var(--text-danger-on-danger);
 }
 
+.sds-button-danger--primary .sds-button-danger__icon {
+  color: var(--icon-danger-on-danger);
+}
+
 .sds-button-danger--primary:hover:not(:disabled):not([aria-disabled='true']) {
   background-color: var(--background-danger-hover);
 }

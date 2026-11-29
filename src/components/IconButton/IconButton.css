@@ -20,9 +20,14 @@
     color 120ms ease;
 }
 
+/* Figma Focus: primary uses Border/Default/Default; neutral/subtle use Border/Brand/Default */
 .sds-icon-button:focus-visible {
   outline: var(--stroke-focus-ring) solid var(--border-brand-default);
   outline-offset: var(--space-050);
+}
+
+.sds-icon-button--primary:focus-visible {
+  outline-color: var(--border-default-default);
 }
 
 /* Figma Icon Button (`11:11508`): glyph 16 for both sizes.
@@ -56,7 +61,7 @@
 
 .sds-icon-button--primary {
   background-color: var(--background-brand-default);
-  color: var(--text-brand-on-brand);
+  color: var(--icon-brand-on-brand);
 }
 
 .sds-icon-button--primary:hover:not(:disabled):not([aria-disabled='true']) {
