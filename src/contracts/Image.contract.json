@@ -28,7 +28,7 @@
       "name": "alt",
       "bindings": {
         "figma": {
-          "pairWith": "Alt"
+          "omit": true
         }
       }
     },
@@ -36,7 +36,7 @@
       "name": "src",
       "bindings": {
         "figma": {
-          "pairWith": "Src"
+          "omit": true
         }
       }
     },
