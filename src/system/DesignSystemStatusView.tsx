@@ -148,8 +148,8 @@ export function DesignSystemStatusView() {
         <h2 id="sds-dss-legend-heading">Status tags</h2>
         <p>
           How to read the matrix. Everything that travels between design and code is in
-          scope: Foundations tokens, contracted components, Forms and Sections patterns,
-          and the guidelines that keep those surfaces coherent.
+          scope: Foundations tokens, contracted components, Patterns masters, Recipes
+          gallery, and the guidelines that keep those surfaces coherent.
         </p>
         <table className="sds-dss__table sb-unstyled">
           <thead>

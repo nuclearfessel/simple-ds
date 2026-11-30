@@ -14,7 +14,7 @@ import {
 
 const SIDEBAR = {
   showRoots: true,
-  collapsedRoots: ['Guidelines', 'Forms', 'Sections'],
+  collapsedRoots: ['Guidelines', 'Patterns', 'Recipes'],
 } as const
 
 const TOOLBAR = {

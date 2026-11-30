@@ -32,16 +32,34 @@ const FOUNDATIONS = [
   'Typography',
 ]
 
-const FORMS = [
+const PATTERNS = [
+  'Form Register',
+  'Form Log In',
+  'Form Newsletter',
+  'Form Contact',
+  'Form Shipping',
+  'Form Forgot Password',
+  'Hero Basic',
+  'Hero Actions',
+  'Hero Newsletter',
+  'Hero Form',
+  'Hero Image',
+  'Page Newsletter',
+  'Page Accordion',
+  'Card Grid Icon',
+  'Panel Image Content',
+  'Panel Image Content Reverse',
+  'Header',
+  'Footer',
+]
+
+const RECIPES = [
   'Register',
   'Log In',
   'Newsletter',
   'Contact',
   'Shipping',
   'Forgot Password',
-]
-
-const SECTIONS = [
   'Hero Basic',
   'Hero Actions',
   'Hero Newsletter',
@@ -164,29 +182,33 @@ function buildOverrides(lanes, figma) {
     }
   }
 
-  const formsParity =
+  const patternsParity =
+    figma?.patternsCompositionParity ??
     figma?.formsCompositionParity ??
     (lanes.docs.pass && lanes.interactions.pass ? 'Agree' : 'Drift')
-  const formsDetail =
+  const patternsDetail =
+    figma?.patternsDetail ??
     figma?.formsDetail ??
-    `Forms composition · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
+    `Patterns masters · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
 
-  for (const name of FORMS) {
+  for (const name of PATTERNS) {
     overrides.push(
-      override('Forms', name, 'composition-parity', formsParity, formsDetail),
+      override('Patterns', name, 'composition-parity', patternsParity, patternsDetail),
     )
   }
 
-  const sectionsParity =
+  const recipesParity =
+    figma?.recipesCompositionParity ??
     figma?.sectionsCompositionParity ??
     (lanes.docs.pass && lanes.interactions.pass ? 'Agree' : 'Drift')
-  const sectionsDetail =
+  const recipesDetail =
+    figma?.recipesDetail ??
     figma?.sectionsDetail ??
-    `Sections composition · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
+    `Recipes gallery · docs ${lanes.docs.status} · interactions ${lanes.interactions.status} · ${stamp}`
 
-  for (const name of SECTIONS) {
+  for (const name of RECIPES) {
     overrides.push(
-      override('Sections', name, 'composition-parity', sectionsParity, sectionsDetail),
+      override('Recipes', name, 'composition-parity', recipesParity, recipesDetail),
     )
   }
 

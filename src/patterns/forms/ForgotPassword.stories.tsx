@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormForgotPassword } from './FormPatterns'
 
 const meta = {
-  title: 'Forms/Forgot Password',
+  title: 'Recipes/Forms/Forgot Password',
   component: FormForgotPassword,
   parameters: {
     layout: 'padded',

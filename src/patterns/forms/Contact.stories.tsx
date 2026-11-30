@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormContact } from './FormPatterns'
 
 const meta = {
-  title: 'Forms/Contact',
+  title: 'Recipes/Forms/Contact',
   component: FormContact,
   parameters: {
     layout: 'padded',

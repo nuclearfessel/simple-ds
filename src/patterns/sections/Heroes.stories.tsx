@@ -8,7 +8,7 @@ import {
 } from './SectionPatterns'
 
 const meta = {
-  title: 'Sections/Heroes',
+  title: 'Recipes/Heroes',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',

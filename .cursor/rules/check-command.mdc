@@ -52,15 +52,15 @@ Then:
 
 1. Run `npm run check:figma` to print the contract node checklist.
 2. Run `npm run check:figma-rest` when `FIGMA_ACCESS_TOKEN` is available (skip with a one-line note if unset). REST is a companion only — it does not replace Console MCP.
-3. Execute the **full** Figma Console MCP gate below. Prefer Console MCP tools over REST alone. Use `figma_execute` / `figma_execute_across_files` / deep extract / screenshots whenever lint or parity is insufficient to verify foundations. After a Components library republish, re-verify with Console MCP (`figma_get_library_components`, `figma_check_library_parity`, contract lint, Forms/Sections) — not regular Figma MCP.
+3. Execute the **full** Figma Console MCP gate below. Prefer Console MCP tools over REST alone. Use `figma_execute` / `figma_execute_across_files` / deep extract / screenshots whenever lint or parity is insufficient to verify foundations. After a Components library republish, re-verify with Console MCP (`figma_get_library_components`, `figma_check_library_parity`, contract lint, Recipes/Patterns) — not regular Figma MCP.
 
 #### B1. Lint (WCAG + design-system + layout)
 
 `figma_lint_design` with rules `["wcag","design-system","layout"]` on:
 
 - Every contract component `nodeId` from `src/contracts/` that has a Figma node
-- **Forms** page `370:5433`
-- **Sections** page `348:13000`
+- **Recipes** page `370:5433` (former Forms + Sections gallery)
+- **Patterns** page `3069:4685` (published pattern masters)
 - **Inputs** page / field groups when those nodes are in scope for the session’s changes
 
 Treat **critical** WCAG / design-system findings on contract components as gate failures. **Every finding** — critical, warning, or info — must be **fixed** (Figma and/or code) and **documented** in the Check! report. Do not leave findings as “report only” unless a fix is blocked (note the blocker and the proposed fix).
@@ -99,12 +99,13 @@ For each in-scope contract component (default: **all** contracts with a `figma.n
 
 Fail the gate when code uses the wrong token role, wrong control size, wrong structure (e.g. description not indented under label), or hardcoded values that Figma binds to variables - not only when fonts look off.
 
-#### B4. Forms + Sections composed surfaces
+#### B4. Recipes + Patterns composed surfaces
 
-- `figma_lint_design` on Forms (`370:5433`) and Sections (`348:13000`) as in B1
-- `figma_audit_adherence` on a **composed instance frame** when available (Forms compositions, Card Grid / Hero / Panel / Header / Footer sections)
-- Do **not** fail solely because Forms/Sections pages define pattern components (`Form Register`, section masters, etc.) - those are library definitions, not off-system one-offs. Still report hardcoded fills/strokes and foundation mismatches on instances
-- Spot-check Storybook **Forms** and **Sections** stories against Figma screenshots for padding, stack gaps, horizontal rhythm, and field/section chrome
+- `figma_lint_design` on Recipes (`370:5433`) and Patterns (`3069:4685`) as in B1
+- `figma_audit_adherence` on a **composed instance frame** when available (Recipes compositions, Card Grid / Hero / Panel / Header / Footer)
+- Do **not** fail solely because Patterns/Recipes define pattern components (`Form Register`, section masters, etc.) - those are library definitions, not off-system one-offs. Still report hardcoded fills/strokes and foundation mismatches on instances
+- Spot-check Storybook **Recipes** and **Patterns** stories against Figma screenshots for padding, stack gaps, horizontal rhythm, and field/section chrome
+- Ignore unpublished `_` / `.` masters (`_Form (Slot)`, `_Hero (Slot)`, `_Header Auth`)
 
 #### B5. Storybook controls sanity (when Controls were touched)
 
@@ -120,10 +121,10 @@ After sections A and B finish (pass or with documented Figma skips):
 
 1. Write Figma Console outcomes to `.tmp/figma-system-status.json` when Bridge ran, for example:
    - `foundationsLiveParity`: `Agree` | `Drift` | `Not checked`
-   - `formsCompositionParity` / `sectionsCompositionParity`: same
+   - `patternsCompositionParity` / `recipesCompositionParity`: same (legacy `forms*` / `sections*` keys still accepted)
    - optional `components`: `{ "Button": { "status": "Agree", "detail": "…" }, … }`
    - `overall`: `pass` | `fail` | `partial`
-2. Run `npm run check:system-status` so `src/system/system-status.snapshot.json` updates **every** System Status surface (Foundations, Components, Forms, Sections, Guidelines).
+2. Run `npm run check:system-status` so `src/system/system-status.snapshot.json` updates **every** System Status surface (Foundations, Components, Patterns, Recipes, Guidelines).
 3. Confirm Storybook **System Status** no longer shows stale “Not checked” for lanes this Check! actually ran.
 4. Leave the updated snapshot in the working tree for the next commit / **Go!** — Check! still does not commit by itself.
 
@@ -133,7 +134,7 @@ If Bridge was unavailable, still run `check:system-status` from the offline gate
 
 - **Fix everything found**, regardless of severity (critical / warning / info), in Figma and/or code before closing the Check!. Document each finding: what failed, which lane/tool, what you changed, and any intentional deferrals with a clear blocker.
 - Gate still fails on unfixed criticals or on warnings/info you could not fix this pass.
-- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Forms/Sections) + Console MCP version + System Status snapshot refresh + fix log.
+- If everything in scope passed (and remaining notes are documented deferrals only), confirm briefly: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Recipes/Patterns) + Console MCP version + System Status snapshot refresh + fix log.
 
 ## Matching
 

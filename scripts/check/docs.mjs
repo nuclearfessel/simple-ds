@@ -113,7 +113,7 @@ function main() {
 
   for (const { file, slug } of allLinks) {
     if (!knownSlugs.has(slug)) {
-      // Soft: Forms/Sections use roots Forms/Overview -> forms-overview
+      // Soft: Patterns/Recipes use roots Patterns/Overview -> patterns-overview
       fail(`${file}: docs link ?path=/docs/${slug}--docs does not match a known story/MDX title`)
       failed++
     }

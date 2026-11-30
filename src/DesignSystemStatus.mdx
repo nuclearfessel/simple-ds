@@ -11,11 +11,11 @@ This page tracks **everything that moves between design and code** — not only 
 | --- | --- |
 | Foundations | Figma Foundations library ↔ generated tokens ↔ Storybook ↔ published tokens package |
 | Components | Contracts ↔ Figma Components ↔ React ↔ Storybook |
-| Forms | Forms page patterns ↔ composed React patterns ↔ Storybook |
-| Sections | Sections page bands ↔ composed React patterns ↔ Storybook |
+| Patterns | Patterns page published masters ↔ React `src/patterns` ↔ Storybook Patterns |
+| Recipes | Recipes page gallery (former Forms + Sections) ↔ React ↔ Storybook Recipes |
 | Guidelines | Shared rules for naming, space, writing, and composition in both design and code |
 
-Contracts remain the source of truth for components. Foundations export is the source of truth for tokens. Patterns carry Figma node ids. Change the source first, then align the other surfaces.
+Contracts remain the source of truth for components (including Header/Footer chrome). Foundations export is the source of truth for tokens. Patterns and recipes carry Figma node ids. Change the source first, then align the other surfaces.
 
 Statuses refresh whenever **Check!** / `npm run check` finishes — see `src/system/system-status.snapshot.json`.
 

@@ -32,8 +32,8 @@ function readSdsTheme(context: DocsContainerProps['context']) {
 
 /**
  * Back to top on Overview pages, top-level docs (Introduction, Get started,
- * System Status), and Guidelines — not on Components, Foundations, Forms, or
- * Sections entry pages.
+ * System Status), and Guidelines — not on Components, Foundations, Patterns, or
+ * Recipes entry pages.
  */
 function shouldShowBackToTop(title?: string, storyId?: string) {
   if (title) {

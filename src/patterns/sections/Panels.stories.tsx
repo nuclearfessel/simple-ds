@@ -7,7 +7,7 @@ import {
 } from './SectionPatterns'
 
 const meta = {
-  title: 'Sections/Panels',
+  title: 'Recipes/Panels',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',

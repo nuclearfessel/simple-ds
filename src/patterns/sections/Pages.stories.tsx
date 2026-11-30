@@ -2,7 +2,7 @@
 import { PageAccordion, PageNewsletter, PageProduct, PageProductResults } from './SectionPatterns'
 
 const meta = {
-  title: 'Sections/Pages',
+  title: 'Recipes/Pages',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',

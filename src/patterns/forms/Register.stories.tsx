@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormRegister } from './FormPatterns'
 
 const meta = {
-  title: 'Forms/Register',
+  title: 'Recipes/Forms/Register',
   component: FormRegister,
   parameters: {
     layout: 'padded',

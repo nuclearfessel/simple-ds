@@ -203,7 +203,7 @@ const defaultFaqItems: AccordionItem[] = [
   },
   {
     question: 'Where are forms?',
-    answer: 'Composed patterns live under the Forms section in Storybook.',
+    answer: 'Composed patterns live under Patterns and Recipes in Storybook.',
   },
 ]
 
@@ -254,7 +254,7 @@ const defaultCards: CardGridItem[] = [
   },
   {
     title: 'Patterns',
-    body: 'Forms and sections composed for product-ready layouts.',
+    body: 'Patterns and recipes composed for product-ready layouts.',
     primaryLabel: 'Open',
     secondaryLabel: 'Docs',
   },

@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Recipes/Overview" />
+
+# Recipes
+
+Composed, product-ready layouts from the **Recipes** page in Simple DS - Components (formerly Forms + Sections). Each recipe assembles contracted components into a known job — register, hero, card grid, chrome — that you can drop into a flow or marketing band.
+
+In Brad Frost / Ian Frost / TJ Pitre terms, these sit **above** core components as compositions. In Simple DS they are system-owned demos of the masters on the **Patterns** page.
+
+## Forms
+
+| Recipe | Job |
+| --- | --- |
+| [Register](?path=/story/recipes-forms-register--register) | Create an account |
+| [Log In](?path=/story/recipes-forms-log-in--log-in) | Authenticate |
+| [Newsletter](?path=/story/recipes-forms-newsletter--newsletter) | Capture an email inline |
+| [Contact](?path=/story/recipes-forms-contact--contact) | Send a message |
+| [Shipping](?path=/story/recipes-forms-shipping--shipping) | Collect delivery details |
+| [Forgot Password](?path=/story/recipes-forms-forgot-password--forgot-password) | Start a reset |
+
+## Sections
+
+### Heroes
+
+| Recipe | Story |
+| --- | --- |
+| Hero Basic | [Recipes/Heroes](?path=/story/recipes-heroes--basic) |
+| Hero Actions | [Recipes/Heroes](?path=/story/recipes-heroes--actions) |
+| Hero Newsletter | [Recipes/Heroes](?path=/story/recipes-heroes--newsletter) |
+| Hero Form | [Recipes/Heroes](?path=/story/recipes-heroes--form) |
+| Hero Image | [Recipes/Heroes](?path=/story/recipes-heroes--image) |
+
+### Pages, grids, panels, chrome
+
+| Group | Entry |
+| --- | --- |
+| Pages | [Recipes/Pages](?path=/story/recipes-pages--newsletter) |
+| Card grids | [Recipes/Card grids](?path=/story/recipes-card-grids--icon) |
+| Panels | [Recipes/Panels](?path=/story/recipes-panels--image-content) |
+| Chrome | [Recipes/Chrome](?path=/story/recipes-chrome--header) |
+
+## Patterns vs Recipes
+
+| Layer | Figma | Storybook |
+| --- | --- | --- |
+| **Patterns** | Patterns page — published masters | [Patterns/Overview](?path=/docs/patterns-overview--docs) |
+| **Recipes** | Recipes page — instance gallery | This section |
+
+`Form (Slot)` and `Hero (Slot)` stay unpublished (`_` prefix) as composition placeholders and are not coded recipes.
+
+Parents still own space *between* bands. See [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs).

@@ -9,7 +9,7 @@ import {
 } from './SectionPatterns'
 
 const meta = {
-  title: 'Sections/Card grids',
+  title: 'Recipes/Card grids',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',

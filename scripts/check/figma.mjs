@@ -14,12 +14,14 @@ console.log(`# check:figma - local Figma Console MCP gate
 # - Figma Console MCP / Desktop Bridge connected
 #
 # Run these tools (agent or manual):
-# 1. figma_lint_design on Forms page (node 370:5433) with rules ["wcag","design-system"]
-# 2. For each contract node below, spot-check lint / adherence as needed
+# 1. figma_lint_design on Recipes page (node 370:5433) with rules ["wcag","design-system"]
+# 2. Spot-check Patterns page masters (3069:4685) after publish / rename
+# 3. For each contract node below, spot-check lint / adherence as needed
 #
 
 fileKey: ${COMPONENTS_FILE_KEY}
-formsPage: 370:5433
+recipesPage: 370:5433
+patternsPage: 3069:4685
 
 components:`)
 
@@ -32,7 +34,7 @@ for (const c of contracts) {
 }
 
 console.log(`
-# Expected: 0 critical WCAG findings on Forms; component sets use Foundations
+# Expected: 0 critical WCAG findings on Recipes; Patterns masters use Foundations
 # variables + text styles from Simple DS - Foundations.
 #
 # CI companion (no Desktop Bridge): npm run check:figma-rest

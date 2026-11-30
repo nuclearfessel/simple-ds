@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FooterPattern, HeaderPattern } from './SectionPatterns'
 
 const meta = {
-  title: 'Sections/Chrome',
+  title: 'Recipes/Chrome',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',

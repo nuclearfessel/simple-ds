@@ -1,6 +1,6 @@
 export type StatusTag = 'Agree' | 'Drift' | 'N/A' | 'Not mirrored' | 'Not checked'
 
-export type SystemArea = 'Foundations' | 'Components' | 'Forms' | 'Sections' | 'Guidelines'
+export type SystemArea = 'Foundations' | 'Components' | 'Patterns' | 'Recipes' | 'Guidelines'
 
 export type StatusCheck = {
   id: string
@@ -53,8 +53,8 @@ export const COMPONENTS_FILE_KEY = 'c4gC14LDU788zhrMOZQk35'
 export const SYSTEM_AREA_ORDER: SystemArea[] = [
   'Foundations',
   'Components',
-  'Forms',
-  'Sections',
+  'Patterns',
+  'Recipes',
   'Guidelines',
 ]
 
@@ -295,135 +295,96 @@ export function loadContractModules(modules: Record<string, Contract>): SurfaceS
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
-/** Forms: Figma Forms patterns ↔ React pattern modules ↔ Storybook */
-export function buildFormsSurfaces(): SurfaceStatus[] {
+/** Patterns: Figma Patterns page masters ↔ React modules ↔ Storybook Patterns/* */
+export function buildPatternsSurfaces(): SurfaceStatus[] {
   const catalog: Array<{
     name: string
     storybookTitle: string
     storyId: string
     nodeId: string
   }> = [
-    { name: 'Register', storybookTitle: 'Forms/Register', storyId: 'register', nodeId: '197:19742' },
-    { name: 'Log In', storybookTitle: 'Forms/Log In', storyId: 'log-in', nodeId: '197:19740' },
-    { name: 'Newsletter', storybookTitle: 'Forms/Newsletter', storyId: 'newsletter', nodeId: '197:19743' },
-    { name: 'Contact', storybookTitle: 'Forms/Contact', storyId: 'contact', nodeId: '197:19741' },
-    { name: 'Shipping', storybookTitle: 'Forms/Shipping', storyId: 'shipping', nodeId: '197:23153' },
+    { name: 'Form Register', storybookTitle: 'Patterns/Forms', storyId: 'register', nodeId: '197:19742' },
+    { name: 'Form Log In', storybookTitle: 'Patterns/Forms', storyId: 'log-in', nodeId: '197:19740' },
     {
-      name: 'Forgot Password',
-      storybookTitle: 'Forms/Forgot Password',
+      name: 'Form Newsletter',
+      storybookTitle: 'Patterns/Forms',
+      storyId: 'newsletter',
+      nodeId: '197:19743',
+    },
+    { name: 'Form Contact', storybookTitle: 'Patterns/Forms', storyId: 'contact', nodeId: '197:19741' },
+    { name: 'Form Shipping', storybookTitle: 'Patterns/Forms', storyId: 'shipping', nodeId: '197:23153' },
+    {
+      name: 'Form Forgot Password',
+      storybookTitle: 'Patterns/Forms',
       storyId: 'forgot-password',
       nodeId: '197:19744',
     },
-  ]
-
-  return catalog.map((item) =>
-    makeSurface({
-      area: 'Forms',
-      name: item.name,
-      storybookTitle: item.storybookTitle,
-      docsHref: storyTitleToStoryHref(item.storybookTitle, item.storyId),
-      figmaHref: figmaHref(COMPONENTS_FILE_KEY, item.nodeId),
-      checks: [
-        {
-          id: 'figma-node',
-          label: 'Figma node',
-          status: 'Agree',
-          detail: `Forms page · ${item.nodeId}`,
-        },
-        {
-          id: 'pattern-code',
-          label: 'Pattern code',
-          status: 'Agree',
-          detail: 'Composed from contracted field components in src/patterns/forms.',
-        },
-        {
-          id: 'storybook-story',
-          label: 'Storybook story',
-          status: 'Agree',
-          detail: item.storybookTitle,
-        },
-        {
-          id: 'composition-parity',
-          label: 'Composition parity',
-          status: 'Not checked',
-          detail: 'Forms page lint / adherence vs Figma in Check!.',
-        },
-      ],
-    }),
-  )
-}
-
-/** Sections: Figma Sections bands ↔ React pattern modules ↔ Storybook */
-export function buildSectionsSurfaces(): SurfaceStatus[] {
-  const catalog: Array<{
-    name: string
-    storybookTitle: string
-    storyId: string
-    nodeId: string
-  }> = [
-    { name: 'Hero Basic', storybookTitle: 'Sections/Heroes', storyId: 'basic', nodeId: '348:15896' },
-    { name: 'Hero Actions', storybookTitle: 'Sections/Heroes', storyId: 'actions', nodeId: '348:15901' },
+    { name: 'Hero Basic', storybookTitle: 'Patterns/Heroes', storyId: 'basic', nodeId: '348:15896' },
+    { name: 'Hero Actions', storybookTitle: 'Patterns/Heroes', storyId: 'actions', nodeId: '348:15901' },
     {
       name: 'Hero Newsletter',
-      storybookTitle: 'Sections/Heroes',
+      storybookTitle: 'Patterns/Heroes',
       storyId: 'newsletter',
       nodeId: '348:15919',
     },
-    { name: 'Hero Form', storybookTitle: 'Sections/Heroes', storyId: 'form', nodeId: '348:15933' },
-    { name: 'Hero Image', storybookTitle: 'Sections/Heroes', storyId: 'image', nodeId: '348:15970' },
+    { name: 'Hero Form', storybookTitle: 'Patterns/Heroes', storyId: 'form', nodeId: '348:15933' },
+    { name: 'Hero Image', storybookTitle: 'Patterns/Heroes', storyId: 'image', nodeId: '348:15970' },
     {
       name: 'Page Newsletter',
-      storybookTitle: 'Sections/Pages',
+      storybookTitle: 'Patterns/Pages',
       storyId: 'newsletter',
       nodeId: '348:15133',
     },
     {
       name: 'Page Accordion',
-      storybookTitle: 'Sections/Pages',
+      storybookTitle: 'Patterns/Pages',
       storyId: 'accordion-faq',
       nodeId: '348:13173',
     },
     {
       name: 'Card Grid Icon',
-      storybookTitle: 'Sections/Card grids',
+      storybookTitle: 'Patterns/Card grids',
       storyId: 'icon',
       nodeId: '348:13221',
     },
     {
       name: 'Panel Image Content',
-      storybookTitle: 'Sections/Panels',
+      storybookTitle: 'Patterns/Panels',
       storyId: 'image-content',
       nodeId: '348:13474',
     },
     {
       name: 'Panel Image Content Reverse',
-      storybookTitle: 'Sections/Panels',
+      storybookTitle: 'Patterns/Panels',
       storyId: 'image-content-reverse',
       nodeId: '348:15101',
     },
-    { name: 'Header chrome', storybookTitle: 'Sections/Chrome', storyId: 'header', nodeId: '2287:22651' },
-    { name: 'Footer chrome', storybookTitle: 'Sections/Chrome', storyId: 'footer', nodeId: '321:11357' },
+    { name: 'Header', storybookTitle: 'Components/Header', storyId: 'docs', nodeId: '2287:22651' },
+    { name: 'Footer', storybookTitle: 'Components/Footer', storyId: 'docs', nodeId: '321:11357' },
   ]
 
   return catalog.map((item) =>
     makeSurface({
-      area: 'Sections',
+      area: 'Patterns',
       name: item.name,
       storybookTitle: item.storybookTitle,
-      docsHref: storyTitleToStoryHref(item.storybookTitle, item.storyId),
+      docsHref:
+        item.storyId === 'docs'
+          ? storyTitleToDocsHref(item.storybookTitle)
+          : storyTitleToStoryHref(item.storybookTitle, item.storyId),
       figmaHref: figmaHref(COMPONENTS_FILE_KEY, item.nodeId),
       checks: [
         {
           id: 'figma-node',
           label: 'Figma node',
           status: 'Agree',
-          detail: `Sections page · ${item.nodeId}`,
+          detail: `Patterns page · ${item.nodeId}`,
         },
         {
           id: 'pattern-code',
           label: 'Pattern code',
           status: 'Agree',
-          detail: 'Composed band in src/patterns/sections.',
+          detail: 'Published master mirrored in src/patterns (or Components for Header/Footer).',
         },
         {
           id: 'storybook-story',
@@ -435,7 +396,122 @@ export function buildSectionsSurfaces(): SurfaceStatus[] {
           id: 'composition-parity',
           label: 'Composition parity',
           status: 'Not checked',
-          detail: 'Sections page lint / adherence vs Figma in Check!.',
+          detail: 'Patterns masters lint / adherence vs Figma in Check!.',
+        },
+      ],
+    }),
+  )
+}
+
+/** Recipes: Figma Recipes page gallery ↔ React modules ↔ Storybook Recipes/* */
+export function buildRecipesSurfaces(): SurfaceStatus[] {
+  const catalog: Array<{
+    name: string
+    storybookTitle: string
+    storyId: string
+    nodeId: string
+  }> = [
+    {
+      name: 'Register',
+      storybookTitle: 'Recipes/Forms/Register',
+      storyId: 'register',
+      nodeId: '197:19742',
+    },
+    { name: 'Log In', storybookTitle: 'Recipes/Forms/Log In', storyId: 'log-in', nodeId: '197:19740' },
+    {
+      name: 'Newsletter',
+      storybookTitle: 'Recipes/Forms/Newsletter',
+      storyId: 'newsletter',
+      nodeId: '197:19743',
+    },
+    { name: 'Contact', storybookTitle: 'Recipes/Forms/Contact', storyId: 'contact', nodeId: '197:19741' },
+    {
+      name: 'Shipping',
+      storybookTitle: 'Recipes/Forms/Shipping',
+      storyId: 'shipping',
+      nodeId: '197:23153',
+    },
+    {
+      name: 'Forgot Password',
+      storybookTitle: 'Recipes/Forms/Forgot Password',
+      storyId: 'forgot-password',
+      nodeId: '197:19744',
+    },
+    { name: 'Hero Basic', storybookTitle: 'Recipes/Heroes', storyId: 'basic', nodeId: '348:15896' },
+    { name: 'Hero Actions', storybookTitle: 'Recipes/Heroes', storyId: 'actions', nodeId: '348:15901' },
+    {
+      name: 'Hero Newsletter',
+      storybookTitle: 'Recipes/Heroes',
+      storyId: 'newsletter',
+      nodeId: '348:15919',
+    },
+    { name: 'Hero Form', storybookTitle: 'Recipes/Heroes', storyId: 'form', nodeId: '348:15933' },
+    { name: 'Hero Image', storybookTitle: 'Recipes/Heroes', storyId: 'image', nodeId: '348:15970' },
+    {
+      name: 'Page Newsletter',
+      storybookTitle: 'Recipes/Pages',
+      storyId: 'newsletter',
+      nodeId: '348:15133',
+    },
+    {
+      name: 'Page Accordion',
+      storybookTitle: 'Recipes/Pages',
+      storyId: 'accordion-faq',
+      nodeId: '348:13173',
+    },
+    {
+      name: 'Card Grid Icon',
+      storybookTitle: 'Recipes/Card grids',
+      storyId: 'icon',
+      nodeId: '348:13221',
+    },
+    {
+      name: 'Panel Image Content',
+      storybookTitle: 'Recipes/Panels',
+      storyId: 'image-content',
+      nodeId: '348:13474',
+    },
+    {
+      name: 'Panel Image Content Reverse',
+      storybookTitle: 'Recipes/Panels',
+      storyId: 'image-content-reverse',
+      nodeId: '348:15101',
+    },
+    { name: 'Header chrome', storybookTitle: 'Recipes/Chrome', storyId: 'header', nodeId: '2287:22651' },
+    { name: 'Footer chrome', storybookTitle: 'Recipes/Chrome', storyId: 'footer', nodeId: '321:11357' },
+  ]
+
+  return catalog.map((item) =>
+    makeSurface({
+      area: 'Recipes',
+      name: item.name,
+      storybookTitle: item.storybookTitle,
+      docsHref: storyTitleToStoryHref(item.storybookTitle, item.storyId),
+      figmaHref: figmaHref(COMPONENTS_FILE_KEY, item.nodeId),
+      checks: [
+        {
+          id: 'figma-node',
+          label: 'Figma node',
+          status: 'Agree',
+          detail: `Recipes page · ${item.nodeId}`,
+        },
+        {
+          id: 'pattern-code',
+          label: 'Pattern code',
+          status: 'Agree',
+          detail: 'Composed from contracted components in src/patterns.',
+        },
+        {
+          id: 'storybook-story',
+          label: 'Storybook story',
+          status: 'Agree',
+          detail: `${item.storybookTitle} · ${item.storyId}`,
+        },
+        {
+          id: 'composition-parity',
+          label: 'Composition parity',
+          status: 'Not checked',
+          detail: 'Recipes page lint / adherence vs Figma in Check!.',
         },
       ],
     }),
@@ -547,8 +623,8 @@ export function buildSystemStatus(
   const rows = [
     ...buildFoundationsSurfaces(),
     ...loadContractModules(contractModules),
-    ...buildFormsSurfaces(),
-    ...buildSectionsSurfaces(),
+    ...buildPatternsSurfaces(),
+    ...buildRecipesSurfaces(),
     ...buildGuidelinesSurfaces(),
   ]
   return applyStatusSnapshot(rows, snapshot)
@@ -614,10 +690,10 @@ export const AREA_BLURBS: Record<SystemArea, string> = {
     'Figma Foundations library → generated tokens → Storybook → @nuclearfessel/simple-ds-tokens.',
   Components:
     'Contracts under src/contracts/ bind Figma Components, React, and Storybook props.',
-  Forms:
-    'Forms page patterns composed from contracted fields — Figma node, pattern code, Storybook.',
-  Sections:
-    'Sections page bands (heroes, panels, grids, chrome) — Figma node, pattern code, Storybook.',
+  Patterns:
+    'Patterns page published masters — Figma node, pattern code, Storybook Patterns/* (Header/Footer via Components).',
+  Recipes:
+    'Recipes page gallery (former Forms + Sections) — instance demos, pattern code, Storybook Recipes/*.',
   Guidelines:
     'Shared rules that keep naming, space, writing, and composition aligned in design and code.',
 }

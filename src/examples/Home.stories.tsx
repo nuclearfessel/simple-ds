@@ -59,7 +59,7 @@ export const Desktop: Story = {
             <Card heading="Components" body="Accessible controls with Storybook docs." />
           </FlexItem>
           <FlexItem span="full">
-            <Card heading="Patterns" body="Forms and sections composed from the system." />
+            <Card heading="Patterns" body="Patterns and recipes composed from the system." />
           </FlexItem>
         </Flex>
       </main>
