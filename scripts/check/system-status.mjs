@@ -17,6 +17,7 @@ import {
   ok,
   fail,
 } from './_shared.mjs'
+import { reportMonitorStatus } from './report-monitor.mjs'
 
 const SNAPSHOT_JSON_PATH = path.join(ROOT, 'src/system/system-status.snapshot.json')
 const SNAPSHOT_TS_PATH = path.join(ROOT, 'src/system/systemStatusSnapshot.ts')
@@ -100,6 +101,32 @@ function readFigmaResults() {
     fail('Could not parse .tmp/figma-system-status.json — ignoring Figma overlay')
     return null
   }
+}
+
+/**
+ * WCAG 2.2 design lint lane (Figma Console MCP figma_lint_design).
+ * Prefer explicit figma.accessibility; else infer from recorded lint summaries.
+ */
+function accessibilityLane(figma, lanes) {
+  const explicit = figma?.accessibility ?? figma?.wcag ?? figma?.wcag22
+  if (explicit != null && String(explicit).trim() !== '') {
+    const v = String(explicit).toLowerCase()
+    if (v === 'pass' || v === 'ok' || v === 'agree') return 'pass'
+    if (v === 'fail' || v === 'drift' || v === 'failing') return 'fail'
+    if (v === 'not-run' || v === 'skipped') return 'not-run'
+    return v
+  }
+  const details = [figma?.recipesDetail, figma?.patternsDetail, figma?.componentsDetail]
+    .filter(Boolean)
+    .join(' · ')
+  const failHit = details.match(/Lint[^:]*:\s*([1-9]\d*)\s+findings/i)
+  if (failHit) return 'fail'
+  if (/Lint[^:]*:\s*0\s+findings/i.test(details)) return 'pass'
+  // Code-side axe lives under interactions; do not invent a WCAG pass without design lint.
+  if (!figma) return 'not-run'
+  if (figma.overall === 'pass') return 'pass'
+  if (figma.overall === 'fail') return 'fail'
+  return lanes?.interactions?.pass ? 'pass' : 'not-run'
 }
 
 function buildOverrides(lanes, figma) {
@@ -261,6 +288,7 @@ function main() {
 
   const figma = readFigmaResults()
   const overrides = buildOverrides(lanes, figma)
+  const accessibility = accessibilityLane(figma, lanes)
 
   const snapshot = {
     generatedAt: new Date().toISOString(),
@@ -272,6 +300,7 @@ function main() {
       docs: lanes.docs.status,
       storybookLinks: lanes.storybookLinks.status,
       interactions: lanes.interactions.status,
+      accessibility,
       figma: figma ? figma.overall ?? 'recorded' : 'not-run',
     },
     overrides,
@@ -291,6 +320,10 @@ function main() {
   ok(
     `system status snapshot updated (${overrides.length} overrides · figma ${snapshot.lanes.figma}) → src/system/system-status.snapshot.json`,
   )
+
+  // Push the refreshed pack into Figma Console Monitor (sibling app) so the
+  // desktop/phone board matches this Check! run. Soft-fail if monitor absent.
+  reportMonitorStatus()
 }
 
 main()

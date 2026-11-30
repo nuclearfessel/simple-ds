@@ -2,7 +2,7 @@
 import type { SystemStatusSnapshot } from './designSystemStatus'
 
 const statusSnapshot = {
-  "generatedAt": "2026-11-30T19:18:58.787Z",
+  "generatedAt": "2026-11-30T20:20:50.982Z",
   "foundationsFileKey": "tb6xrgqtemqZobLxnZw1Dd",
   "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
   "lanes": {
@@ -11,6 +11,7 @@ const statusSnapshot = {
     "docs": "pass",
     "storybookLinks": "pass",
     "interactions": "pass",
+    "accessibility": "pass",
     "figma": "pass"
   },
   "overrides": [
@@ -19,112 +20,112 @@ const statusSnapshot = {
       "name": "Color / Primitives",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Primitives",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "figma_audit_design_system 89/100 overall; gated lanes Naming 94, Token Architecture 99, Consistency 99. Deferred (tokens-only file): Component Metadata category-organization, Accessibility state variants, Coverage core-component presence."
+      "detail": "Live audit 100/100 (Naming/Metadata/A11y/Coverage 100; Token Architecture 99 alias-usage pass; Consistency 99 casing pass). Icons/ category paths applied live (287 sets). Published library still exposes bare names (e.g. ZoomOut) — Foundations republish required."
     },
     {
       "area": "Components",
       "name": "Accordion",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Accordion",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0 · 7753:4779"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -138,14 +139,14 @@ const statusSnapshot = {
       "name": "Button",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Button",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0 · axes variant/State/size · primary Default medium 76×46 · WRAP+20"
+      "detail": "Lint 0/0/0 · axes OK"
     },
     {
       "area": "Components",
@@ -159,14 +160,14 @@ const statusSnapshot = {
       "name": "ButtonDanger",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "ButtonDanger",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -180,14 +181,14 @@ const statusSnapshot = {
       "name": "ButtonGroup",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "ButtonGroup",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -201,14 +202,14 @@ const statusSnapshot = {
       "name": "Card",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Card",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -222,14 +223,14 @@ const statusSnapshot = {
       "name": "CheckboxField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "CheckboxField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -243,14 +244,14 @@ const statusSnapshot = {
       "name": "DateInputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "DateInputField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -264,14 +265,14 @@ const statusSnapshot = {
       "name": "DatePickerField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "DatePickerField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -285,14 +286,14 @@ const statusSnapshot = {
       "name": "Dialog",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Dialog",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -306,14 +307,14 @@ const statusSnapshot = {
       "name": "Flex",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Flex",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -327,14 +328,14 @@ const statusSnapshot = {
       "name": "FlexItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "FlexItem",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -348,14 +349,14 @@ const statusSnapshot = {
       "name": "Footer",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Footer",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0 · contract pins Desktop variant"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -369,14 +370,14 @@ const statusSnapshot = {
       "name": "Header",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Header",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0 · contract pins Desktop Default"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -390,14 +391,14 @@ const statusSnapshot = {
       "name": "IconButton",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "IconButton",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -411,14 +412,14 @@ const statusSnapshot = {
       "name": "Icons",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Icons",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync · Foundations glyphs live as Icons/*"
     },
     {
       "area": "Components",
@@ -432,14 +433,14 @@ const statusSnapshot = {
       "name": "Image",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Image",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0 · aspect 1-1/16-9/4-3/fill/natural · 160×ratio frames"
+      "detail": "Lint 0/0/0"
     },
     {
       "area": "Components",
@@ -453,14 +454,14 @@ const statusSnapshot = {
       "name": "InputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "InputField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Lint 0/0/0"
     },
     {
       "area": "Components",
@@ -474,14 +475,14 @@ const statusSnapshot = {
       "name": "Menu",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Menu",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -495,14 +496,14 @@ const statusSnapshot = {
       "name": "MenuItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "MenuItem",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -516,14 +517,14 @@ const statusSnapshot = {
       "name": "Navigation",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Navigation",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -537,14 +538,14 @@ const statusSnapshot = {
       "name": "Notification",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Notification",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -558,14 +559,14 @@ const statusSnapshot = {
       "name": "Pagination",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Pagination",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -579,14 +580,14 @@ const statusSnapshot = {
       "name": "RadioField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "RadioField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -600,14 +601,14 @@ const statusSnapshot = {
       "name": "Search",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Search",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -621,14 +622,14 @@ const statusSnapshot = {
       "name": "SelectField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "SelectField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -642,14 +643,14 @@ const statusSnapshot = {
       "name": "SliderField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "SliderField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -663,14 +664,14 @@ const statusSnapshot = {
       "name": "SwitchField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "SwitchField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -684,14 +685,14 @@ const statusSnapshot = {
       "name": "Tabs",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Tabs",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -705,14 +706,14 @@ const statusSnapshot = {
       "name": "Tag",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Tag",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -726,14 +727,14 @@ const statusSnapshot = {
       "name": "TextLink",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "TextLink",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -747,14 +748,14 @@ const statusSnapshot = {
       "name": "TextareaField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "TextareaField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -768,14 +769,14 @@ const statusSnapshot = {
       "name": "Tooltip",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-11-30T19:18:58.783Z"
+      "detail": "check:lint-tokens passed · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Components",
       "name": "Tooltip",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint 0"
+      "detail": "Parity in sync"
     },
     {
       "area": "Components",
@@ -789,308 +790,308 @@ const statusSnapshot = {
       "name": "Form Register",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Form Log In",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Form Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Form Contact",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Form Shipping",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Form Forgot Password",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Hero Basic",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Hero Actions",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Hero Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Hero Form",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Hero Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Page Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Page Accordion",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Card Grid Icon",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Panel Image Content",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Panel Image Content Reverse",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Header",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Patterns",
       "name": "Footer",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Patterns 3069:4685: 0 findings (2566 nodes). Masters un-prefixed; slots/_Header Auth stay unpublished. Library republished this session."
+      "detail": "Lint Patterns 3069:4685: 0 critical / 0 warning / 0 info (2566 nodes). Library parity 32/32 contracts in sync; 25 figmaOnly Patterns/Recipes masters expected. Section #ffffff fills cleared earlier this session."
     },
     {
       "area": "Recipes",
       "name": "Register",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Log In",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Contact",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Shipping",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Forgot Password",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Hero Basic",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Hero Actions",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Hero Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Hero Form",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Hero Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Page Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Page Accordion",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Card Grid Icon",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Panel Image Content",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Panel Image Content Reverse",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Header chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Recipes",
       "name": "Footer chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Lint Recipes 370:5433: 0 findings (1377 nodes). Adherence Forms patterns / Hero Sections / Card Grid Sections / Header: score 100."
+      "detail": "Lint Recipes 370:5433: 0/0/0 (1377 nodes). Adherence score 100 (0 errors/warnings/info)."
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T19:18:58.783Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-11-30T20:20:50.978Z"
     }
   ]
 } as SystemStatusSnapshot
