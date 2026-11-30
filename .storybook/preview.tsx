@@ -108,8 +108,6 @@ const preview: Preview = {
             'TextLink',
             'Tooltip',
           ],
-          'Examples',
-          ['Overview'],
           'Patterns',
           [
             'Overview',
