@@ -40,7 +40,7 @@ Every Check! starts by refreshing what this installed Console MCP can do — do 
 4. **Required when present** (Console MCP 2.1+ / 2.3+ class features — use all that the catalog exposes):
    - `figma_execute_across_files` for the same structural check on Components + Foundations in parallel (prefer over navigate-then-`figma_execute` loops)
    - `figma_audit_design_system` **and** `figma_audit_design_system_report` on Foundations
-   - `figma_check_library_parity` after Components publishes / when verifying consumer sync
+   - `figma_check_library_parity` after Components publishes / when verifying consumer sync — **fail Check!** on any published `figmaOnly` master that is not a Patterns/Recipes composition (`Form*`, `Card Grid*`, `Hero*`, `Panel*`, `Page*`) and does not use the unpublished `_`/`.` prefix. Those gaps need contract + React + Storybook (do not wave them away as Patterns noise; Calendar-class misses are gate failures)
    - `figma_get_design_system_summary` / `figma_get_design_system_kit` for orientation before deep lint
    - `figma_capture_screenshot` for visual verification (Bridge live state); do not fall back to official Figma MCP screenshots
    - Local Mode `fileKey` on tools that support it so Foundations work does not steal the Components tip when both are open

@@ -1,0 +1,74 @@
+{
+  "name": "Calendar",
+  "figma": {
+    "source": "figma",
+    "fileKey": "c4gC14LDU788zhrMOZQk35",
+    "nodeId": "4333:9262"
+  },
+  "storybook": {
+    "title": "Components/Calendar"
+  },
+  "props": [
+    {
+      "name": "month",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "value",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "rangeEnd",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onSelect",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "onMonthChange",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    },
+    {
+      "name": "className",
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
+    }
+  ],
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
+}

@@ -82,6 +82,12 @@ export {
 export { SliderField, type SliderFieldProps } from './SliderField'
 export { DateInputField, type DateInputFieldProps } from './DateInputField'
 export { DatePickerField, type DatePickerFieldProps } from './DatePickerField'
+export {
+  Calendar,
+  getCalendarCells,
+  type CalendarProps,
+  type CalendarDayCell,
+} from './Calendar'
 export { Header, type HeaderProps } from './Header'
 export { Footer, type FooterProps, type FooterColumn } from './Footer'
 export { Dialog, type DialogProps, type DialogType } from './Dialog'

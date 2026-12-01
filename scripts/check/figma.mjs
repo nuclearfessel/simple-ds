@@ -17,6 +17,10 @@ console.log(`# check:figma - local Figma Console MCP gate
 # 1. figma_lint_design on Recipes page (node 370:5433) with rules ["wcag","design-system"]
 # 2. Spot-check Patterns page masters (3069:4685) after publish / rename
 # 3. For each contract node below, spot-check lint / adherence as needed
+# 4. figma_check_library_parity (componentsDir + contractsDir): any published
+#    figmaOnly master that is NOT a Patterns/Recipes composition (Form*, Card Grid*,
+#    Hero*, Panel*, Page*) and does NOT start with _/. is a Check! failure —
+#    add contract + React + Storybook (do not dismiss as Patterns noise).
 #
 
 fileKey: ${COMPONENTS_FILE_KEY}
