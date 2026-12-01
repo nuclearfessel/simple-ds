@@ -7,7 +7,7 @@ function DemoCell({ label }: { label: string }) {
     <div
       style={{
         padding: 'var(--space-300)',
-        background: 'var(--background-neutral-tertiary)',
+        background: 'var(--surface-neutral-tertiary-default)',
         borderRadius: 'var(--radius-200)',
         color: 'var(--text-default-default)',
         fontFamily: 'var(--family-sans), system-ui, sans-serif',

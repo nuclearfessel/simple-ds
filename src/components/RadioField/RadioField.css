@@ -1,11 +1,11 @@
-﻿.sds-radio-field__box {
+.sds-radio-field__box {
   position: absolute;
   inset: 0;
   display: block;
   box-sizing: border-box;
   border-radius: var(--radius-full);
   box-shadow: inset 0 0 0 var(--stroke-border) var(--border-brand-tertiary);
-  background-color: var(--background-default-default);
+  background-color: var(--background-default);
   overflow: hidden;
   transform: translateZ(0);
 }
@@ -23,12 +23,12 @@
 
 .sds-radio-field .sds-choice__input:checked + .sds-radio-field__box {
   /* Figma Radio Field checked: brand-secondary fill + brand border + on-brand-secondary dot */
-  background-color: var(--background-brand-secondary);
+  background-color: var(--surface-brand-secondary-default);
   box-shadow: inset 0 0 0 var(--stroke-border) var(--border-brand-default);
 }
 
 .sds-radio-field .sds-choice__input:checked + .sds-radio-field__box .sds-radio-field__dot {
-  background-color: var(--icon-brand-on-brand-secondary);
+  background-color: var(--icon-brand-on-fill-secondary);
 }
 
 .sds-radio-field .sds-choice__input:focus-visible + .sds-radio-field__box {
@@ -42,5 +42,5 @@
 }
 
 .sds-radio-field .sds-choice__input:disabled:checked + .sds-radio-field__box .sds-radio-field__dot {
-  background-color: var(--text-disabled-on-disabled);
+  background-color: var(--text-disabled-on-fill);
 }

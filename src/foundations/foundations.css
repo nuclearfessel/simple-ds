@@ -104,7 +104,7 @@
 
 .sds-space-row__bar {
   height: var(--space-300);
-  background: var(--background-brand-default);
+  background: var(--surface-brand-default);
   border-radius: var(--radius-100);
   width: var(--sds-space, 0);
   max-width: 100%;
@@ -113,7 +113,7 @@
 .sds-radius-row__preview {
   width: var(--space-800);
   height: var(--space-800);
-  background: var(--background-brand-default);
+  background: var(--surface-brand-default);
   border-radius: var(--sds-radius, 0);
 }
 
@@ -126,7 +126,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   border-radius: var(--radius-100);
   color: var(--text-default-default);
 }
@@ -135,7 +135,7 @@
   margin: 0;
   padding: var(--space-200) var(--space-300);
   border-radius: var(--radius-100);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-default-default);
   font-family: var(--family-mono), ui-monospace, monospace;
   font-size: var(--scale-02);
@@ -184,7 +184,7 @@
   padding: var(--space-100) var(--space-200);
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-100);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   font-family: inherit;
   font-size: var(--scale-02);
@@ -205,7 +205,7 @@
   padding: var(--space-300);
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--icon-default-default);
   text-align: center;
   min-height: 5.5rem;
@@ -217,7 +217,7 @@
 
 .sds-iconography-cell:hover {
   border-color: var(--border-brand-default);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-iconography-cell:focus-visible {

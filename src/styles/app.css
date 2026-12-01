@@ -6,7 +6,7 @@ body {
   font-family: var(--family-sans), system-ui, sans-serif;
   font-size: var(--scale-03);
   font-weight: var(--weight-regular);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
 }
 

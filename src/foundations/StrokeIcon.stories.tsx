@@ -32,7 +32,7 @@ export const StrokeAndIcon: Story = {
                   height: 'var(--space-1200)',
                   boxShadow: `inset 0 0 0 var(${item.cssVar}) var(--border-brand-default)`,
                   borderRadius: 'var(--radius-200)',
-                  background: 'var(--background-default-default)',
+                  background: 'var(--background-default)',
                 }}
               />
             </MeasureRow>
@@ -47,7 +47,7 @@ export const StrokeAndIcon: Story = {
                 style={{
                   width: `var(${item.cssVar})`,
                   height: `var(${item.cssVar})`,
-                  background: 'var(--background-brand-default)',
+                  background: 'var(--surface-brand-default)',
                   borderRadius: 'var(--radius-100)',
                 }}
               />

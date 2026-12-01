@@ -41,21 +41,21 @@
 }
 
 .sds-tag--brand.sds-tag--primary {
-  background-color: var(--background-brand-default);
-  color: var(--text-brand-on-brand);
+  background-color: var(--surface-brand-default);
+  color: var(--text-brand-on-fill);
 }
 
 .sds-tag--brand.sds-tag--primary:hover {
-  background-color: var(--background-brand-hover);
+  background-color: var(--surface-brand-hover);
 }
 
 .sds-tag--brand.sds-tag--secondary {
-  background-color: var(--background-brand-tertiary);
+  background-color: var(--surface-brand-tertiary-default);
   color: var(--text-brand-default);
 }
 
 .sds-tag--brand.sds-tag--secondary:hover {
-  background-color: var(--background-brand-tertiary-hover);
+  background-color: var(--surface-brand-tertiary-hover);
 }
 
 .sds-tag--neutral.sds-tag--primary {
@@ -68,12 +68,12 @@
 }
 
 .sds-tag--neutral.sds-tag--secondary {
-  background-color: var(--background-neutral-tertiary);
+  background-color: var(--surface-neutral-tertiary-default);
   color: var(--text-neutral-default);
 }
 
 .sds-tag--neutral.sds-tag--secondary:hover {
-  background-color: var(--background-neutral-tertiary-hover);
+  background-color: var(--surface-neutral-tertiary-hover);
 }
 
 .sds-tag--positive.sds-tag--primary {

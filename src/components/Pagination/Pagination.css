@@ -32,7 +32,7 @@
 }
 
 .sds-pagination__edge:hover:not(:disabled):not([aria-disabled='true']) {
-  background-color: var(--background-neutral-tertiary);
+  background-color: var(--surface-neutral-tertiary-default);
   color: var(--text-default-default);
 }
 
@@ -82,7 +82,7 @@
 }
 
 .sds-pagination__page:hover:not(.sds-pagination__page--current) {
-  background-color: var(--background-neutral-tertiary);
+  background-color: var(--surface-neutral-tertiary-default);
 }
 
 .sds-pagination__page:focus-visible {

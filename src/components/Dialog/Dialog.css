@@ -39,7 +39,7 @@
   box-sizing: border-box;
   padding: var(--space-800);
   border: var(--stroke-border) solid var(--border-neutral-secondary);
-  background-color: var(--background-default-default);
+  background-color: var(--background-default);
   color: var(--text-default-default);
 }
 

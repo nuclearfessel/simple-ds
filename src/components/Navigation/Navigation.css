@@ -39,7 +39,7 @@
 }
 
 .sds-navigation__pill:hover {
-  background-color: var(--background-neutral-tertiary);
+  background-color: var(--surface-neutral-tertiary-default);
 }
 
 .sds-navigation__pill:focus-visible {

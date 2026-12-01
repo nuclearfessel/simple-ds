@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'Site footer with brand block and link columns. Figma composition `7717:4142`.',
+        component: 'Site footer with brand block and link columns. Figma set `321:11357`.',
       },
     },
     layout: 'fullscreen',

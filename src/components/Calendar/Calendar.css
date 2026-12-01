@@ -14,7 +14,7 @@
   padding: var(--space-400);
   border: var(--sds-calendar-border-width) solid var(--border-default-default);
   border-radius: var(--radius-400);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   font-family: var(--family-sans), system-ui, sans-serif;
 }
@@ -54,7 +54,7 @@
   -webkit-appearance: none;
   border: var(--sds-calendar-border-width) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   font: inherit;
   font-size: var(--scale-03);
@@ -163,7 +163,7 @@
     .sds-calendar__day--active
   ):not(.sds-calendar__day--range) {
   border-color: var(--border-default-default);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-brand-default);
 }
 
@@ -175,26 +175,26 @@
 /* State=Active */
 .sds-calendar__day--active {
   border-color: transparent;
-  background: var(--background-brand-default);
-  color: var(--text-brand-on-brand);
+  background: var(--surface-brand-default);
+  color: var(--text-brand-on-fill);
 }
 
 .sds-calendar__day--active:hover:not(:disabled) {
   border-color: transparent;
-  background: var(--background-brand-default);
-  color: var(--text-brand-on-brand);
+  background: var(--surface-brand-default);
+  color: var(--text-brand-on-fill);
 }
 
 /* State=Range */
 .sds-calendar__day--range {
   border-color: var(--border-default-default);
-  background: var(--background-neutral-tertiary);
+  background: var(--surface-neutral-tertiary-default);
   color: var(--text-brand-default);
 }
 
 .sds-calendar__day--range:hover:not(:disabled) {
   border-color: var(--border-default-default);
-  background: var(--background-neutral-tertiary);
+  background: var(--surface-neutral-tertiary-default);
   color: var(--text-brand-default);
 }
 

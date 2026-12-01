@@ -60,7 +60,7 @@
 .sds-slider-field__control::-webkit-slider-runnable-track {
   height: var(--space-200);
   border-radius: var(--radius-full);
-  background: var(--background-brand-secondary);
+  background: var(--surface-brand-secondary-default);
 }
 
 .sds-slider-field__control::-webkit-slider-thumb {
@@ -71,11 +71,11 @@
   margin-top: calc((var(--space-200) - var(--space-400)) / 2);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-brand-default);
+  background: var(--surface-brand-default);
 }
 
 .sds-slider-field__control:disabled::-webkit-slider-runnable-track {
-  background: var(--background-brand-secondary);
+  background: var(--surface-brand-secondary-default);
 }
 
 .sds-slider-field__control:disabled::-webkit-slider-thumb {
@@ -87,7 +87,7 @@
   height: var(--space-200);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-brand-secondary);
+  background: var(--surface-brand-secondary-default);
 }
 
 .sds-slider-field__control::-moz-range-thumb {
@@ -96,7 +96,7 @@
   height: var(--space-400);
   border: none;
   border-radius: var(--radius-full);
-  background: var(--background-brand-default);
+  background: var(--surface-brand-default);
 }
 
 .sds-slider-field__control:disabled::-moz-range-thumb {

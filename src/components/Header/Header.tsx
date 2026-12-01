@@ -38,7 +38,7 @@ export type HeaderProps = {
   className?: string
 }
 
-/** Header - Figma composition `7717:3642` */
+/** Header - Figma component set `2287:22651` (Desktop Default `7717:3642`) */
 export function Header({
   brand = 'Simple DS',
   navItems = ['Products', 'Solutions', 'Community', 'Resources', 'Pricing', 'Contact'],

@@ -30,5 +30,5 @@
 }
 
 .sds-select-field__control-wrap:has(.sds-select-field__control:disabled)::after {
-  border-color: var(--text-disabled-on-disabled);
+  border-color: var(--text-disabled-on-fill);
 }
