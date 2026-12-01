@@ -20,7 +20,7 @@ From the repo root, run `npm run check` with **no lanes skipped**:
 3. **Documentation checks** - `check:docs`
 4. **Storybook links / axes** - `check:storybook-links` (includes Components / Patterns / Recipes sidebars: Overview pinned, remaining titles alphabetical — no hand-maintained order lists)
 5. **Interactions** - `check:interactions` (Playwright + a11y, including Get started / Introduction docs smoke)
-6. **System Status** - `check:system-status` (rewrites `src/system/system-status.snapshot.json` so the Storybook **System Status** page reflects this gate)
+6. **System Status** - `check:system-status` (rewrites `src/system/system-status.snapshot.json` and `src/system/metrics/latest.{json,ts}` so Storybook **System Status**, **Introduction** MeasuredHome, and per-component SurfaceStatusBanner reflect this gate)
 
 Do not substitute a partial subset unless the user named a specific `check:*` script.
 
@@ -139,10 +139,10 @@ After sections A and B finish (pass or with documented Figma skips). This sectio
    - `patternsCompositionParity` / `recipesCompositionParity`: same (legacy `forms*` / `sections*` keys still accepted)
    - optional `components`: `{ "Button": { "status": "Agree", "detail": "…" }, … }`
    - `overall`: `pass` | `fail` | `partial`
-2. Run `npm run check:system-status` so `src/system/system-status.snapshot.json` updates **every** System Status surface (Foundations, Components, Patterns, Recipes, Guidelines).
+2. Run `npm run check:system-status` so `src/system/system-status.snapshot.json` and `src/system/metrics/latest.{json,ts}` update **every** System Status surface plus Introduction MeasuredHome / component status banners (Foundations, Components, Patterns, Recipes, Guidelines).
 3. **Report to Figma Console Monitor** — `check:system-status` must push the refreshed pack into the sibling monitor (`../figma-console-monitor` via `scripts/check/report-monitor.mjs`) so the desktop/phone board matches this Check!. Confirm the Check! log includes `reported System Status to Figma Console Monitor`. Soft-skip only when the monitor repo is absent; do not treat that as a gate pass for “monitor updated.”
-4. Confirm Storybook **System Status** no longer shows stale “Not checked” for lanes this Check! actually ran.
-5. Leave the updated snapshot in the working tree for the next commit / **Go!** — Check! still does not commit by itself. Monitor pack files live in the monitor repo and ship there separately.
+4. Confirm Storybook **System Status** (and Introduction measured strip) no longer shows stale “Not checked” for lanes this Check! actually ran.
+5. Leave the updated snapshot **and** metrics artifacts in the working tree for the next commit / **Go!** — Check! still does not commit by itself. Monitor pack files live in the monitor repo and ship there separately.
 
 If Bridge was unavailable, still run `check:system-status` from the offline gate so token/docs/interaction lanes refresh and the monitor still gets the report; note Figma overlays as skipped.
 

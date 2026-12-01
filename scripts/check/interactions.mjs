@@ -5,7 +5,14 @@
  */
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
-import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
+import {
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { injectAxe, checkA11y } from 'axe-playwright'
@@ -13,6 +20,12 @@ import { ROOT, fail, ok } from './_shared.mjs'
 
 const STATIC_DIR = path.join(ROOT, 'storybook-static')
 const HOST = '127.0.0.1'
+const INTERACTIONS_RESULT_PATH = path.join(ROOT, '.tmp/interactions-result.json')
+
+function writeInteractionsResult(payload) {
+  mkdirSync(path.dirname(INTERACTIONS_RESULT_PATH), { recursive: true })
+  writeFileSync(`${INTERACTIONS_RESULT_PATH}`, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+}
 
 function run(command, args, opts = {}) {
   return new Promise((resolve, reject) => {
@@ -280,6 +293,14 @@ async function main() {
     await browser.close()
     server.close()
   }
+
+  writeInteractionsResult({
+    generatedAt: new Date().toISOString(),
+    storyCount: stories.length,
+    failed,
+    pass: failed === 0,
+    axe: failed === 0 ? 'pass' : 'fail',
+  })
 
   if (failed === 0) {
     ok(`interaction + a11y passed for ${stories.length} component stories`)

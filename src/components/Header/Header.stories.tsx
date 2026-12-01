@@ -28,3 +28,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+/** Mobile open variant — use with narrow viewport / responsive preview. */
+export const MobileOpen: Story = {
+  args: {
+    defaultOpen: true,
+  },
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' },
+  },
+}

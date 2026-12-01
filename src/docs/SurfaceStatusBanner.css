@@ -1,0 +1,43 @@
+.sds-surface-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-300) var(--space-600);
+  margin: 0 0 var(--space-600);
+  padding: var(--space-300) var(--space-400);
+  border: var(--stroke-border) solid var(--border-default-default);
+  border-radius: var(--radius-200);
+  background: var(--background-default-secondary-default);
+}
+
+.sds-surface-status__row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200) var(--space-300);
+  min-width: 0;
+}
+
+.sds-surface-status__name {
+  font-size: var(--scale-03);
+  font-weight: var(--weight-semibold);
+  color: var(--text-default-default);
+}
+
+.sds-surface-status__meta {
+  font-size: var(--scale-02);
+  color: var(--text-default-secondary);
+}
+
+.sds-surface-status__links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  font-size: var(--scale-02);
+  color: var(--text-default-secondary);
+}
+
+.sds-surface-status__links a {
+  color: var(--text-brand-default);
+}

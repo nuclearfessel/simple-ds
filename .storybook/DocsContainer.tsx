@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
+import { SurfaceStatusBanner } from '../src/docs/SurfaceStatusBanner'
 import { BackToTop } from './BackToTop'
 import { docsThemeForSds } from './theme'
 import { isSdsTheme, readThemePreference, writeThemePreference } from './themePreference'
@@ -98,10 +99,25 @@ export function DocsContainer(props: DocsContainerProps) {
     }
   }, [])
 
+  const componentName = componentNameFromTitle(title)
+  const { children, ...rest } = props
+
   return (
     <>
-      <StorybookDocsContainer {...props} theme={docsThemeForSds(theme)} />
+      <StorybookDocsContainer {...rest} theme={docsThemeForSds(theme)}>
+        {componentName ? <SurfaceStatusBanner name={componentName} /> : null}
+        {children}
+      </StorybookDocsContainer>
       {showBackToTop ? <BackToTop /> : null}
     </>
   )
+}
+
+/** Components/* Docs pages (not Overview) get a measured parity banner. */
+function componentNameFromTitle(title?: string) {
+  if (!title) return null
+  const parts = title.split('/').filter(Boolean)
+  if (parts[0] !== 'Components' || parts.length < 2) return null
+  if (parts[1] === 'Overview') return null
+  return parts[1]
 }

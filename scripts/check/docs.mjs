@@ -171,6 +171,39 @@ function main() {
     failed++
   }
 
+  const introduction = fs.readFileSync(path.join(ROOT, 'src/Introduction.mdx'), 'utf8')
+  if (!introduction.includes('MeasuredHome')) {
+    fail('Introduction must render <MeasuredHome /> from Check! metrics')
+    failed++
+  }
+
+  const metricsJson = path.join(ROOT, 'src/system/metrics/latest.json')
+  const metricsTs = path.join(ROOT, 'src/system/metrics/latest.ts')
+  if (!fs.existsSync(metricsJson) || !fs.existsSync(metricsTs)) {
+    fail('src/system/metrics/latest.{json,ts} missing — run npm run check:system-status')
+    failed++
+  } else {
+    try {
+      const metrics = JSON.parse(fs.readFileSync(metricsJson, 'utf8'))
+      if (!metrics.measured || !metrics.generatedAt || !metrics.summary) {
+        fail('metrics latest.json missing measured/generatedAt/summary')
+        failed++
+      }
+    } catch {
+      fail('metrics latest.json is not valid JSON')
+      failed++
+    }
+  }
+
+  const docsContainer = fs.readFileSync(
+    path.join(ROOT, '.storybook/DocsContainer.tsx'),
+    'utf8',
+  )
+  if (!docsContainer.includes('SurfaceStatusBanner')) {
+    fail('DocsContainer must render SurfaceStatusBanner on component Docs pages')
+    failed++
+  }
+
   if (failed === 0) {
     ok(`docs cross-links and Figma ids aligned (${contracts.length} components)`)
   } else {
