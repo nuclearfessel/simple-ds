@@ -1,11 +1,21 @@
 import type { StatusTag } from './designSystemStatus'
 import './SystemStatusChip.css'
 
-/** Compact status chip for System Status docs only — not a library Tag. */
-export function SystemStatusChip({ status }: { status: StatusTag }) {
+type Props = {
+  status: StatusTag
+  /** Optional lane/surface name — one chip: `{label} · {status}`. */
+  label?: string
+}
+
+/** Compact status chip for System Status docs — Tag-shaped, not the library Tag. */
+export function SystemStatusChip({ status, label }: Props) {
   const tone = toneFor(status)
   return (
-    <span className={`sds-dss-chip sds-dss-chip--${tone}`}>{status}</span>
+    <span className={`sds-dss-chip sds-dss-chip--${tone}`}>
+      <span className="sds-dss-chip__label">
+        {label ? `${label} · ${status}` : status}
+      </span>
+    </span>
   )
 }
 

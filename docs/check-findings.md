@@ -2,6 +2,25 @@
 
 Running log of **Check!** gate results. Severity does not matter — every finding is fixed or explicitly deferred with a blocker.
 
+## 2026-12-01 (updates-fixes) — Check! (MeasuredHome light card + chip scope)
+
+**Offline `npm run check`:** pass (contracts → lint-tokens → docs → storybook-links → interactions 143 stories + a11y → consumer → system-status). Monitor: `reported System Status to Figma Console Monitor`.
+
+**Console MCP:** server **2.5.1**, plugin **2.1.2**, Bridge port 9224 (fallback from 9223). Both Components + Foundations connected after `figma_reconnect`. `check:figma-rest`: **33/33** nodeIds verified.
+
+| Lane | Result |
+| --- | --- |
+| Foundations `refreshCache` + audit | **378** vars / **7** collections; scored dashboard **100/100** all categories (`forceRefresh`) |
+| Recipes lint `370:5433` | **0** findings (1377 nodes) |
+| Patterns lint `3069:4685` | **0** findings (2566 nodes) |
+| Contract lint (33/33) | **0** findings each (critical / warning / info) |
+| Recipes adherence | **100** / 0 findings (instances; Foundations library allowed) |
+| Tag / Button analyze | Axes stable; Tag outer box **32×** across scheme/variant/State (B6) |
+| Playground code adherence | **100** pass; **12** `local-lookalike-import` infos — playground imports monorepo `src/components` (the library); deferred tool noise, not consumer drift |
+| Library parity | **33** paired, **0** codeOnly, **0** property drift; **25** Form*/Card Grid*/Hero*/Panel*/Page* figmaOnly compositions (allowed) |
+| Session code (docs UI) | MeasuredHome card rhythm + `.sds-measured-home` Tag-like chips; shared `SystemStatusChip` restored so System Status chrome is unchanged |
+| Findings to fix | **None** |
+
 ## 2026-12-01 (updates-fixes) — Check! (post docs uplift + republish)
 
 **Offline `npm run check`:** pass (contracts → lint-tokens → docs → storybook-links → interactions 143 stories + a11y → consumer → system-status). Monitor: `reported System Status to Figma Console Monitor`.

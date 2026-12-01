@@ -1,4 +1,5 @@
-/* One-off for System Status — smaller than Components/Tag (32px / 16px type). */
+/* One-off for System Status — smaller than Components/Tag (32px / 16px type).
+ * MeasuredHome Tag-like chips override under `.sds-measured-home` only. */
 .sds-dss-chip,
 .sbdocs .sds-dss-chip {
   display: inline-flex;
@@ -16,32 +17,37 @@
   white-space: nowrap;
 }
 
-/* Slightly muted vs full Tag primary fills; keep on-* text for contrast. */
+.sds-dss-chip__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Slightly muted vs full Tag primary fills; Foundations surface + on-fill roles. */
 .sds-dss-chip--positive {
   background-color: color-mix(
     in srgb,
-    var(--background-positive-default) 72%,
+    var(--surface-positive-default) 72%,
     var(--gray-500, #757575) 28%
   );
-  color: var(--text-positive-on-positive);
+  color: var(--text-positive-on-fill);
 }
 
 .sds-dss-chip--danger {
   background-color: color-mix(
     in srgb,
-    var(--background-danger-default) 72%,
+    var(--surface-danger-default) 72%,
     var(--gray-500, #757575) 28%
   );
-  color: var(--text-danger-on-danger);
+  color: var(--text-danger-on-fill);
 }
 
 .sds-dss-chip--warning {
   background-color: color-mix(
     in srgb,
-    var(--background-warning-default) 72%,
+    var(--surface-warning-default) 72%,
     var(--gray-500, #757575) 28%
   );
-  color: var(--text-warning-on-warning);
+  color: var(--text-warning-on-fill);
 }
 
 .sds-dss-chip--brand {
@@ -56,8 +62,8 @@
 .sds-dss-chip--neutral {
   background-color: color-mix(
     in srgb,
-    var(--background-neutral-default) 72%,
+    var(--surface-neutral-default) 72%,
     var(--gray-500, #757575) 28%
   );
-  color: var(--text-neutral-on-neutral);
+  color: var(--text-neutral-on-fill);
 }

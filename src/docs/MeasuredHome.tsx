@@ -20,13 +20,16 @@ export function MeasuredHome() {
     : null
   const { summary, interactions, figma, lanes } = metrics
   const storyCount = interactions.storyCount
-  const offlineLanes = [
+  const checkLanes = [
     ['Contracts', lanes.contracts],
     ['Tokens', lanes.lintTokens],
     ['Docs', lanes.docs],
     ['Storybook', lanes.storybookLinks],
     ['Interactions', lanes.interactions],
     ['Consumer', lanes.consumer],
+    ['Foundations', figma.foundationsLiveParity],
+    ['Patterns', figma.patternsCompositionParity],
+    ['Recipes', figma.recipesCompositionParity],
   ] as const
 
   return (
@@ -36,63 +39,53 @@ export function MeasuredHome() {
         {checkedAt ? ` · ${checkedAt}` : null}
       </p>
 
-      <ul className="sds-measured-home__stats">
-        <li>
+      <div className="sds-measured-home__stats" role="list">
+        <div className="sds-measured-home__stat" role="listitem">
           <span className="sds-measured-home__label">Surfaces agree</span>
           <span className="sds-measured-home__value">
             {summary.agreeCount}/{summary.total}
           </span>
-        </li>
-        <li>
+        </div>
+        <div className="sds-measured-home__stat" role="listitem">
           <span className="sds-measured-home__label">Drift</span>
           <span className="sds-measured-home__value">{summary.driftCount}</span>
-        </li>
-        <li>
+        </div>
+        <div className="sds-measured-home__stat" role="listitem">
           <span className="sds-measured-home__label">Axe / interactions</span>
           <span className="sds-measured-home__value">
             {interactions.axe}
             {typeof storyCount === 'number' ? ` · ${storyCount} stories` : null}
           </span>
-        </li>
-        <li>
+        </div>
+        <div className="sds-measured-home__stat" role="listitem">
           <span className="sds-measured-home__label">Figma Console</span>
           <span className="sds-measured-home__value">{figma.overall}</span>
-        </li>
-      </ul>
+        </div>
+      </div>
 
-      <ul className="sds-measured-home__lanes" aria-label="Offline Check! lanes">
-        {offlineLanes.map(([label, status]) => (
-          <li key={label}>
-            <span>{label}</span>
-            <SystemStatusChip status={asStatus(status)} />
-          </li>
+      <div
+        className="sds-measured-home__checks"
+        role="list"
+        aria-label="Check! lanes"
+      >
+        {checkLanes.map(([label, status]) => (
+          <div key={label} className="sds-measured-home__item" role="listitem">
+            <SystemStatusChip label={label} status={asStatus(status)} />
+          </div>
         ))}
-      </ul>
+      </div>
 
-      <ul className="sds-measured-home__parity">
-        <li>
-          <span>Foundations</span>
-          <SystemStatusChip status={asStatus(figma.foundationsLiveParity)} />
-        </li>
-        <li>
-          <span>Patterns</span>
-          <SystemStatusChip status={asStatus(figma.patternsCompositionParity)} />
-        </li>
-        <li>
-          <span>Recipes</span>
-          <SystemStatusChip status={asStatus(figma.recipesCompositionParity)} />
-        </li>
-      </ul>
+      <div className="sds-measured-home__footer">
+        <p className="sds-measured-home__adoption">
+          Adoption · {adoption.packages.map((p) => `${p.name}@${p.version}`).join(' · ')} ·{' '}
+          <DocsNavLink href="?path=/docs/guidelines-adoption--docs">Guidelines/Adoption</DocsNavLink>
+        </p>
 
-      <p className="sds-measured-home__adoption">
-        Adoption · {adoption.packages.map((p) => `${p.name}@${p.version}`).join(' · ')} ·{' '}
-        <DocsNavLink href="?path=/docs/guidelines-adoption--docs">Guidelines/Adoption</DocsNavLink>
-      </p>
-
-      <p className="sds-measured-home__link">
-        Full matrix on{' '}
-        <DocsNavLink href="?path=/docs/system-status--docs">System Status</DocsNavLink>.
-      </p>
+        <p className="sds-measured-home__link">
+          Full matrix on{' '}
+          <DocsNavLink href="?path=/docs/system-status--docs">System Status</DocsNavLink>.
+        </p>
+      </div>
     </section>
   )
 }
