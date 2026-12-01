@@ -18,7 +18,7 @@ const defaultFooterColumns: FooterColumn[] = [
   { title: 'Company', links: ['About us', 'Careers', 'Newsroom', 'Contact'] },
 ]
 
-/** Footer - Figma composition `7717:4142` */
+/** Footer - Figma component set `321:11357` (Desktop `7717:4142`) */
 export function Footer({
   brand = 'Simple DS',
   columns = defaultFooterColumns,

@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'Site header with navigation and mobile menu. Figma composition `7717:3642`.',
+        component: 'Site header with navigation and mobile menu. Figma set `2287:22651`.',
       },
     },
     layout: 'fullscreen',

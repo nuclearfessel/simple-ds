@@ -7,7 +7,7 @@
   max-width: calc(var(--space-4000) * 2); /* 320 */
   padding: var(--space-600);
   border-radius: var(--radius-200);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   font-family: var(--family-sans), system-ui, sans-serif;
 }
@@ -79,7 +79,7 @@
   margin-inline: auto;
   /* Desktop Sections masters: pad 64 / gap 48 (Figma Sections page). */
   padding: var(--space-1600);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   font-family: var(--family-sans), system-ui, sans-serif;
   text-align: left;
@@ -140,7 +140,7 @@
   padding-block: var(--space-4000);
   padding-inline: var(--space-1600);
   gap: var(--space-800);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-section--hero-center {
@@ -205,7 +205,7 @@
   min-height: calc(var(--space-4000) * 2);
   border-radius: var(--radius-200);
   background:
-    linear-gradient(145deg, var(--background-default-tertiary), var(--background-brand-tertiary) 55%, var(--background-neutral-tertiary));
+    linear-gradient(145deg, var(--background-default-tertiary-default), var(--surface-brand-tertiary-default) 55%, var(--surface-neutral-tertiary-default));
 }
 
 .sds-section__media--hero {
@@ -252,12 +252,12 @@
 .sds-section-accordion__item {
   padding: var(--space-400);
   border-radius: var(--radius-200);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   transition: background-color 120ms ease;
 }
 
 .sds-section-accordion__item--open {
-  background: var(--background-default-tertiary);
+  background: var(--background-default-tertiary-default);
 }
 
 .sds-section-accordion__summary {

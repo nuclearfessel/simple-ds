@@ -47,10 +47,10 @@
 .sds-dss-chip--brand {
   background-color: color-mix(
     in srgb,
-    var(--background-brand-default) 72%,
+    var(--surface-brand-default) 72%,
     var(--gray-500, #757575) 28%
   );
-  color: var(--text-brand-on-brand);
+  color: var(--text-brand-on-fill);
 }
 
 .sds-dss-chip--neutral {

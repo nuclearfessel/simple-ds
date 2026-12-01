@@ -1,7 +1,7 @@
 .sds-header {
   width: min(calc(var(--space-4000) * 7.5), 100%);
   margin-inline: auto;
-  background: var(--background-default-default);
+  background: var(--background-default);
   border-bottom: var(--stroke-border) solid var(--border-default-default);
   font-family: var(--family-sans), system-ui, sans-serif;
 }
@@ -43,7 +43,7 @@
 
 .sds-header__nav a:hover,
 .sds-header__nav a.is-active {
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-brand-default);
 }
 

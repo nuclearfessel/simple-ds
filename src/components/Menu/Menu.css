@@ -8,7 +8,7 @@
   padding: var(--space-200);
   border: var(--stroke-border) solid var(--border-neutral-secondary);
   border-radius: var(--radius-200);
-  background-color: var(--background-default-default);
+  background-color: var(--background-default);
   box-shadow:
     0 var(--depth-100) var(--depth-100) var(--depth-negative-100) var(--background-utilities-overlay),
     0 var(--depth-100) var(--depth-100) var(--depth-negative-100) var(--background-utilities-overlay);

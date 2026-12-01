@@ -361,12 +361,12 @@ export function PanelImageContentReverse(props: Omit<PanelImageContentProps, 're
 
 export type HeaderPatternProps = HeaderProps
 
-/** @deprecated Use `Header` from components — Figma `7717:3642` */
+/** @deprecated Use `Header` from components — Figma `2287:22651` */
 export const HeaderPattern = Header
 
 export type FooterPatternProps = FooterProps
 
-/** @deprecated Use `Footer` from components — Figma `7717:4142` */
+/** @deprecated Use `Footer` from components — Figma `321:11357` */
 export const FooterPattern = Footer
 
 export type CardGridImageProps = CardGridIconProps

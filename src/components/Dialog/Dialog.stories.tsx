@@ -13,7 +13,7 @@ const demoShellStyle: CSSProperties = {
   width: '100%',
   height: 480,
   /* Square corners — rounded shell + overflow clips a flush bottom sheet’s sides */
-  background: 'var(--background-neutral-tertiary)',
+  background: 'var(--surface-neutral-tertiary-default)',
   border: 'var(--stroke-border) solid var(--border-neutral-secondary)',
 }
 

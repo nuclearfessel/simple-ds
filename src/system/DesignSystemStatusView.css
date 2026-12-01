@@ -9,7 +9,7 @@
   margin: 0;
   padding: var(--space-400) var(--space-400) var(--space-400) var(--space-400);
   border-left: 2px solid var(--border-brand-default, var(--brand-1000));
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-default-default);
   font-size: var(--scale-03);
   line-height: var(--line-height-normal);
@@ -36,7 +36,7 @@
   padding: var(--space-300) var(--space-400);
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-default);
+  background: var(--background-default);
 }
 
 .sds-dss__area-summary-name {
@@ -77,7 +77,7 @@
   overflow-y: hidden;
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-dss__table {
@@ -95,14 +95,14 @@
   font-size: var(--sds-dss-table-body-font-size);
   line-height: var(--line-height-normal);
   /* Must match header — a white table fill was the strip above thead */
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-dss__legend .sds-dss__table {
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
   overflow: hidden;
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-dss__table th,
@@ -130,12 +130,12 @@
 
 .sds-dss__table thead,
 .sds-dss__table thead tr {
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-dss__table thead th,
 .sbdocs .sds-dss__table thead th {
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   font-weight: var(--weight-semibold);
   font-size: var(--sds-dss-table-header-font-size) !important;
   color: var(--text-default-default);
@@ -145,7 +145,7 @@
 .sds-dss__table tbody td,
 .sbdocs .sds-dss__table tbody th,
 .sbdocs .sds-dss__table tbody td {
-  background: var(--background-default-default);
+  background: var(--background-default);
 }
 
 .sds-dss__table tbody tr:last-child th,
@@ -155,7 +155,7 @@
 
 .sds-dss__component {
   font-weight: var(--weight-semibold);
-  background: var(--background-default-default);
+  background: var(--background-default);
   min-width: 8rem;
 }
 

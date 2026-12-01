@@ -10,7 +10,7 @@
   padding: var(--space-200) var(--space-300);
   border: var(--stroke-border) solid var(--border-neutral-secondary);
   border-radius: var(--radius-200);
-  background-color: var(--background-default-default);
+  background-color: var(--background-default);
   font-family: var(--family-sans), system-ui, sans-serif;
   color: var(--text-default-default);
   overflow: visible;
@@ -76,7 +76,7 @@
 }
 
 .sds-tooltip__beak-fill {
-  background-color: var(--background-default-default);
+  background-color: var(--background-default);
 }
 
 /*
