@@ -151,8 +151,9 @@ If Bridge was unavailable, still run `check:system-status` from the offline gate
 
 - **Always fix criticals and non-criticals** (warning + info). Severity does not change the duty to fix. Fix in Figma and/or code **before** closing Check!.
 - **Burn report:** the Check! reply must comprehensively list every finding this pass touched or still open — critical, warning, and info — with lane/tool, fix applied, or deferral + blocker. Do not summarize as “0 criticals” while omitting non-criticals.
+- Also list offline uplift lanes when they fail or drift: contracts missing `taxonomy` / `docs.*`, catalog / `llms.txt` / Overview drift, metrics artifact paths updated, and `check:consumer` playground findings.
 - Gate fails on any unfixed finding you could have fixed this pass (critical or not). Intentional deferrals need a clear blocker (e.g. Foundations tokens-only false positives under B2).
-- When clean (deferrals documented only), confirm: offline `npm run check` + Figma Console MCP gates (lint + foundations adherence + Recipes/Patterns) + Console MCP version + System Status snapshot refresh + Console Monitor report + full fix / finding log.
+- When clean (deferrals documented only), confirm: offline `npm run check` (contracts → lint-tokens → docs → storybook-links → interactions → consumer → system-status) + Figma Console MCP gates (lint + foundations adherence + Recipes/Patterns) + Console MCP version + System Status snapshot refresh + Console Monitor report + full fix / finding log.
 
 ## Matching
 

@@ -198,7 +198,8 @@ npm run storybook
 | --- | --- |
 | `npm run storybook` | Local Storybook |
 | `npm run build:packages` | Build tokens + React packages into `packages/*/dist` |
-| `npm run check` | Contracts, token lint, docs links, Storybook axes, interactions |
+| `npm run check` | Full offline gate: contracts, token lint, docs/catalog, Storybook axes, interactions, consumer playground, System Status |
+| `npm run check:consumer` | Component Playground token-only honesty (hardcoded colors / raw px/rem) |
 | `npm run check:figma` | Local Figma Desktop Bridge lint checklist |
 | `npm run check:figma-rest` | Verify contract node ids via Figma REST (`FIGMA_ACCESS_TOKEN`) |
 

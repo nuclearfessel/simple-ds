@@ -13,10 +13,11 @@ console.log(`# check:figma - local Figma Console MCP gate
 # - Figma Desktop open on Simple DS - Components (${COMPONENTS_FILE_KEY})
 # - Figma Console MCP / Desktop Bridge connected
 #
-# Run these tools (agent or manual):
-# 1. figma_lint_design on Recipes page (node 370:5433) with rules ["wcag","design-system"]
-# 2. Spot-check Patterns page masters (3069:4685) after publish / rename
-# 3. For each contract node below, spot-check lint / adherence as needed
+# Run these tools (agent or manual) — full Check! also requires Foundations
+# audit (tb6xrgqtemqZobLxnZw1Dd) + offline npm run check (incl. check:consumer):
+# 1. figma_lint_design on Recipes (370:5433) with ["wcag","design-system","layout"]
+# 2. figma_lint_design on Patterns (3069:4685) with the same rules
+# 3. For each contract node below, lint + adherence as needed
 # 4. figma_check_library_parity (componentsDir + contractsDir): any published
 #    figmaOnly master that is NOT a Patterns/Recipes composition (Form*, Card Grid*,
 #    Hero*, Panel*, Page*) and does NOT start with _/. is a Check! failure —

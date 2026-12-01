@@ -17,8 +17,16 @@ export function MeasuredHome() {
   const checkedAt = metrics.generatedAt
     ? new Date(metrics.generatedAt).toLocaleString()
     : null
-  const { summary, interactions, figma } = metrics
+  const { summary, interactions, figma, lanes } = metrics
   const storyCount = interactions.storyCount
+  const offlineLanes = [
+    ['Contracts', lanes.contracts],
+    ['Tokens', lanes.lintTokens],
+    ['Docs', lanes.docs],
+    ['Storybook', lanes.storybookLinks],
+    ['Interactions', lanes.interactions],
+    ['Consumer', lanes.consumer],
+  ] as const
 
   return (
     <section className="sds-measured-home" aria-label="Measured system status">
@@ -49,6 +57,15 @@ export function MeasuredHome() {
           <span className="sds-measured-home__label">Figma Console</span>
           <span className="sds-measured-home__value">{figma.overall}</span>
         </li>
+      </ul>
+
+      <ul className="sds-measured-home__lanes" aria-label="Offline Check! lanes">
+        {offlineLanes.map(([label, status]) => (
+          <li key={label}>
+            <span>{label}</span>
+            <SystemStatusChip status={asStatus(status)} />
+          </li>
+        ))}
       </ul>
 
       <ul className="sds-measured-home__parity">

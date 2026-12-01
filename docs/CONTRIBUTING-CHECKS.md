@@ -8,7 +8,7 @@ checks verify that React, Storybook, and Figma still match those contracts.
 Every pull request and every push to `master` runs `.github/workflows/check.yml`:
 
 1. App typecheck / build  
-2. `npm run check` (contracts, token lint, docs links, Storybook axes, interactions + a11y)
+2. `npm run check` — contracts (taxonomy + `docs.*`), token lint, docs/catalog (`llms.txt` / `simple-ds.json`), Storybook axes, interactions + a11y, consumer playground gate, System Status metrics
 
 You can also re-run the full gate from the Actions tab (**Check → Run workflow**) after a token export without opening a dummy PR.
 
@@ -26,7 +26,7 @@ Bridge. After you publish Foundations / Components:
    npm run check:figma
    ```
 
-   Then run `figma_lint_design` (wcag + design-system) on Forms (`370:5433`) and the listed component sets.
+   Then run `figma_lint_design` (wcag + design-system + layout) on Recipes (`370:5433`), Patterns (`3069:4685`), and the listed component sets.
 
 4. Optionally trigger **Figma contracts** workflow (REST) to verify contract `nodeId`s still exist in the Components file (requires `FIGMA_ACCESS_TOKEN` repo secret).
 

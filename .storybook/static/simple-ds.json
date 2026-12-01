@@ -1,7 +1,7 @@
 {
   "name": "Simple DS",
   "generatedBy": "scripts/docs/generate-from-contracts.mjs",
-  "generatedAt": "2026-12-01T20:32:22.850Z",
+  "generatedAt": "2026-12-01T20:40:02.794Z",
   "package": "@nuclearfessel/simple-ds",
   "tokensPackage": "@nuclearfessel/simple-ds-tokens",
   "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
@@ -1499,7 +1499,7 @@
           "TextareaField",
           "SelectField",
           "Search",
-          "Recipes/Register"
+          "Recipes/Forms/Register"
         ]
       },
       "props": [
@@ -2556,7 +2556,7 @@
           "Footer",
           "IconButton",
           "Button",
-          "Patterns/Header"
+          "Recipes/Chrome"
         ]
       },
       "props": [

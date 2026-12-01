@@ -208,10 +208,26 @@ function main() {
     failed++
   }
 
+  const contractNames = new Set(contracts.map((c) => c.name))
   for (const contract of contracts) {
     const docs = contract.docs
     if (!docs?.summary || !Array.isArray(docs.whenToUse) || docs.whenToUse.length < 1) {
       fail(`${contract.name}: docs.summary + docs.whenToUse required`)
+      failed++
+    }
+    for (const related of docs?.related ?? []) {
+      if (typeof related !== 'string' || !related.trim()) {
+        fail(`${contract.name}: docs.related entry must be a non-empty string`)
+        failed++
+        continue
+      }
+      if (contractNames.has(related)) continue
+      if (titles.has(related)) continue
+      const relatedSlug = storyTitleToDocsSlug(related)
+      if (knownSlugs.has(relatedSlug)) continue
+      fail(
+        `${contract.name}: docs.related "${related}" does not match a contract name or Storybook/MDX title`,
+      )
       failed++
     }
   }
