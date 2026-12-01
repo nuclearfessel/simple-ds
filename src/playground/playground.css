@@ -88,6 +88,16 @@
   box-sizing: border-box;
 }
 
+.sds-playground__section-label {
+  margin: 0;
+  align-self: stretch;
+  color: var(--text-default-secondary);
+  font-size: var(--body-size-medium);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-control);
+  text-align: center;
+}
+
 .sds-playground__tag-row {
   display: flex;
   flex-wrap: nowrap;

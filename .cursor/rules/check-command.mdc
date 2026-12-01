@@ -34,19 +34,34 @@ Desktop Bridge must be available; **Simple DS - Components** (`c4gC14LDU788zhrMO
 
 Every Check! starts by refreshing what this installed Console MCP can do — do not reuse an older session’s mental tool list.
 
+##### Live Bridge only (no packs / snapshots / stale cache)
+
+Desktop Bridge gates are **always live against the open Figma files**. Never treat monitor packs, Storybook System Status snapshots, `.tmp/` overlays, prior Check! JSON, MCP variable/audit caches, or dashboard screenshots from an earlier pass as the source of truth for lint, parity, tokens, adherence, or Foundations audit.
+
+When Bridge is already open (common — both libraries often stay connected):
+
+1. **Force a fresh connection** before trusting any Bridge result: `figma_reconnect` (and/or `figma_reload_plugin` when the variables/audit channel is flaky), then `figma_diagnose` + `figma_list_open_files` until the probe is live and both target files show as connected when they should be.
+2. **Bust caches on purpose**: call `figma_get_variables` with `refreshCache: true` (and `token_browser_refresh` / `ds_dashboard_refresh` when those tools exist) **before** Foundations audit or any token contrast/alias scoring. Do not accept `source: "cache"` summaries when deciding pass/fail.
+3. **Verify live names/values** with `figma_execute` (or `figma_execute_across_files`) against the active file — if the audit dashboard still cites renamed/deleted token paths, reconnect + refreshCache again and re-run the audit; do not “fix” or report findings that only exist in a stale pack.
+4. If variables/audit claim “Bridge not connected” while diagnose shows connected, reconnect and retry — that message is a flaky RPC, not permission to skip live Foundations checks or to score Token Architecture/Coverage from missing data.
+
+Section **C** snapshots / monitor packs are **outputs written after** the live gate — never inputs that replace Bridge.
+
+##### Capability refresh
+
 1. Call `figma_diagnose` (and/or `figma_list_open_files`) and record **plugin + MCP server versions** in the Check! report.
 2. Call `figma_enable_toolsets` with at least `["inspect","components","parity","docs","extraction","variables","assets"]` (add `debug` when diagnosing failures).
 3. Discover the live tool catalog (`GetDynamicTools` / namespace inspect) **after** enabling toolsets. Prefer gate-relevant tools that exist in the installed version even if this rule predates them.
 4. **Required when present** (Console MCP 2.1+ / 2.3+ class features — use all that the catalog exposes):
    - `figma_execute_across_files` for the same structural check on Components + Foundations in parallel (prefer over navigate-then-`figma_execute` loops)
-   - `figma_audit_design_system` **and** `figma_audit_design_system_report` on Foundations
+   - `figma_audit_design_system` **and** `figma_audit_design_system_report` on Foundations — only after live reconnect + `refreshCache` (see Live Bridge only)
    - `figma_check_library_parity` after Components publishes / when verifying consumer sync — **fail Check!** on any published `figmaOnly` master that is not a Patterns/Recipes composition (`Form*`, `Card Grid*`, `Hero*`, `Panel*`, `Page*`) and does not use the unpublished `_`/`.` prefix. Those gaps need contract + React + Storybook (do not wave them away as Patterns noise; Calendar-class misses are gate failures)
    - `figma_get_design_system_summary` / `figma_get_design_system_kit` for orientation before deep lint
    - `figma_capture_screenshot` for visual verification (Bridge live state); do not fall back to official Figma MCP screenshots
    - Local Mode `fileKey` on tools that support it so Foundations work does not steal the Components tip when both are open
 5. If plugin and server versions disagree, or an upgrade is advertised (`upgradeAvailable` / `updateCommand` on `figma_list_open_files`), note it in the report and still use the newest tools both sides share.
 
-Confirm connection with `figma_get_status` / `figma_list_open_files`. If Bridge or files are not connected, say so, finish section A, and list which Figma steps were skipped - do not pretend they passed.
+Confirm connection with `figma_get_status` / `figma_list_open_files` **after** the forced reconnect. If Bridge or files are not connected after retries, say so, finish section A, and list which Figma steps were skipped - do not pretend they passed, and do not fill gaps from packs/snapshots.
 
 Then:
 
@@ -67,8 +82,8 @@ Treat **critical** WCAG / design-system findings on contract components as gate 
 
 #### B2. Foundations token architecture
 
-- Pin or Local-Mode target **Foundations** (`tb6xrgqtemqZobLxnZw1Dd`)
-- `figma_audit_design_system` (scored dashboard) **and** `figma_audit_design_system_report` for token architecture (not Components - Components consumes the Foundations library and will false-fail “no variables”)
+- Pin or Local-Mode target **Foundations** (`tb6xrgqtemqZobLxnZw1Dd`) after B0 live reconnect
+- `figma_audit_design_system` (scored dashboard) **and** `figma_audit_design_system_report` with `forceRefresh: true` for token architecture (not Components - Components consumes the Foundations library and will false-fail “no variables”). Cross-check dashboard citations against live `figma_execute` / refreshed variables — discard findings that name tokens absent from the live Color collection
 - Optionally `figma_browse_tokens` / `figma_get_token_values` / `token_browser_refresh` when verifying a specific token mismatch
 - **Tokens-only file:** Foundations is not a component library. Gate Foundations on **Naming & Semantics**, **Token Architecture**, and **Consistency** (fix real off-scale token bugs; intentional 1px stroke/depth, `Radius/Full`, device widths, and non-integer scales are allowed). Still **fix** Foundations findings that are real in this file (e.g. icon `Icons/` category paths, variant naming on glyph sets). Do **not** “fix” Coverage “core component presence”, Component Metadata that requires UI component taxonomy, or Accessibility “state variants” by inventing Button/Input/Dialog masters here — those live in **Components**. Keep unpublished `_Audit/*` stubs only as live-audit orientation if present; they do not replace Components. Document any remaining tokens-only false positives as deferrals with that blocker — they are the sole allowed Foundations deferrals, not a waiver for other severities.
 
@@ -117,7 +132,7 @@ Value-type, variant, checked/unchecked/indeterminate, open/closed, and similar a
 
 ### C. Refresh System Status (mandatory each Check!)
 
-After sections A and B finish (pass or with documented Figma skips):
+After sections A and B finish (pass or with documented Figma skips). This section **records** live Bridge outcomes — it does not replace B0–B6.
 
 1. Write Figma Console outcomes to `.tmp/figma-system-status.json` when Bridge ran, for example:
    - `foundationsLiveParity`: `Agree` | `Drift` | `Not checked`

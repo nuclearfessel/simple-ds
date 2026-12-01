@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import { IconButton } from '../IconButton'
+import { Icons } from '../icons/Icons'
 import './Calendar.css'
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const
@@ -177,6 +178,9 @@ export function Calendar({
                 </option>
               ))}
             </select>
+            <span className="sds-calendar__select-chevron" aria-hidden="true">
+              <Icons name="ChevronDown" size={16} />
+            </span>
           </div>
           <div className="sds-calendar__select-wrap">
             <select
@@ -192,6 +196,9 @@ export function Calendar({
                 </option>
               ))}
             </select>
+            <span className="sds-calendar__select-chevron" aria-hidden="true">
+              <Icons name="ChevronDown" size={16} />
+            </span>
           </div>
         </div>
         <IconButton

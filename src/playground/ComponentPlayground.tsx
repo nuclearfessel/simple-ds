@@ -3,6 +3,7 @@ import {
   Accordion,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
   Dialog,
   Footer,
@@ -93,6 +94,45 @@ function readInitialTheme(): ThemeMode {
   if (typeof document === 'undefined') return 'sds-light'
   const attr = document.documentElement.getAttribute('data-theme')
   return attr === 'sds-dark' ? 'sds-dark' : 'sds-light'
+}
+
+function PlaygroundSingleCalendar() {
+  const [month, setMonth] = useState(() => new Date(2025, 8, 1))
+  const [value, setValue] = useState<Date | null>(() => new Date(2025, 8, 15))
+  return (
+    <Calendar
+      month={month}
+      value={value}
+      rangeEnd={null}
+      onMonthChange={setMonth}
+      onSelect={setValue}
+    />
+  )
+}
+
+function PlaygroundRangeCalendar() {
+  const [month, setMonth] = useState(() => new Date(2025, 8, 1))
+  const [value, setValue] = useState<Date | null>(() => new Date(2025, 8, 9))
+  const [rangeEnd, setRangeEnd] = useState<Date | null>(() => new Date(2025, 8, 13))
+
+  function handleSelect(date: Date) {
+    if (!value || rangeEnd) {
+      setValue(date)
+      setRangeEnd(null)
+      return
+    }
+    setRangeEnd(date)
+  }
+
+  return (
+    <Calendar
+      month={month}
+      value={value}
+      rangeEnd={rangeEnd}
+      onMonthChange={setMonth}
+      onSelect={handleSelect}
+    />
+  )
 }
 
 /** Standalone page from Figma Component Playground, stacked vertically. */
@@ -233,6 +273,16 @@ export function ComponentPlayground() {
 
         <section className="sds-playground__section" aria-label="Pagination">
           <Pagination current={page} total={68} onChange={setPage} />
+        </section>
+
+        <section className="sds-playground__section" aria-label="Calendar single day">
+          <p className="sds-playground__section-label">Calendar — single day</p>
+          <PlaygroundSingleCalendar />
+        </section>
+
+        <section className="sds-playground__section" aria-label="Calendar range">
+          <p className="sds-playground__section-label">Calendar — range</p>
+          <PlaygroundRangeCalendar />
         </section>
 
         <section className="sds-playground__section" aria-label="Footer">
