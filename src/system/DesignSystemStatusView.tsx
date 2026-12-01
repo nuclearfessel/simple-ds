@@ -130,19 +130,19 @@ export function DesignSystemStatusView() {
         {checkedAt ? ` · last Check ${checkedAt}` : null}.
       </p>
 
-      <ul className="sds-dss__area-summary">
+      <div className="sds-dss__area-summary" role="list">
         {SYSTEM_AREA_ORDER.map((area) => {
           const stats = summary.byArea[area]
           return (
-            <li key={area}>
+            <div key={area} className="sds-dss__area-summary-item" role="listitem">
               <span className="sds-dss__area-summary-name">{area}</span>
               <span className="sds-dss__area-summary-count">
                 {stats.agreeCount}/{stats.total}
               </span>
-            </li>
+            </div>
           )
         })}
-      </ul>
+      </div>
 
       <section className="sds-dss__legend" aria-labelledby="sds-dss-legend-heading">
         <h2 id="sds-dss-legend-heading">Status tags</h2>

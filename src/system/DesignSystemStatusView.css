@@ -19,35 +19,71 @@
   font-weight: var(--weight-semibold);
 }
 
-.sds-dss__area-summary {
+/* Area tally cards — same fill language as Introduction MeasuredHome stats (no stroke).
+ * Div listitems avoid Storybook `.sbdocs li { margin-bottom }` making the last card taller. */
+.sds-dss__area-summary,
+.sbdocs .sds-dss__area-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-300);
-  list-style: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-200);
   margin: 0;
   padding: 0;
 }
 
-.sds-dss__area-summary li {
+@media (max-width: 900px) {
+  .sds-dss__area-summary,
+  .sbdocs .sds-dss__area-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sds-dss__area-summary,
+  .sbdocs .sds-dss__area-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sds-dss__area-summary-item,
+.sbdocs .sds-dss__area-summary-item {
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--space-200);
+  min-height: calc(var(--space-800) + var(--space-600));
+  height: 100%;
   margin: 0;
   padding: var(--space-300) var(--space-400);
-  border: var(--stroke-border) solid var(--border-default-default);
-  border-radius: var(--radius-200);
+  border: 0;
+  border-radius: var(--radius-100);
   background: var(--background-default);
+  box-sizing: border-box;
 }
 
-.sds-dss__area-summary-name {
+[data-theme='sds-light'] .sds-dss__area-summary-item,
+[data-theme='sds-light'] .sbdocs .sds-dss__area-summary-item {
+  background: color-mix(
+    in srgb,
+    var(--background-default-secondary-default) 45%,
+    var(--background-default-tertiary-default) 55%
+  );
+}
+
+.sds-dss__area-summary-name,
+.sbdocs .sds-dss__area-summary-name {
   font-size: var(--scale-02);
   font-weight: var(--weight-medium);
-  color: var(--text-default-tertiary, var(--gray-500));
+  line-height: var(--line-height-normal);
+  color: var(--text-default-secondary);
 }
 
-.sds-dss__area-summary-count {
+.sds-dss__area-summary-count,
+.sbdocs .sds-dss__area-summary-count {
   font-size: var(--scale-04);
   font-weight: var(--weight-semibold);
+  line-height: var(--line-height-normal);
   letter-spacing: -0.02em;
   color: var(--text-default-default);
 }
