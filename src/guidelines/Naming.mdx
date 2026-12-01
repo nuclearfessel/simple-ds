@@ -12,11 +12,13 @@ Names in Figma and names in code should point at the same thing. If a designer s
 
 | What | Rule | Examples |
 | --- | --- | --- |
-| CSS variables | Lowercase, words joined with dashes. No component prefix on shared Foundations tokens. | `--space-300`, `--radius-200`, `--background-brand-default` |
-| Semantic color | Role first (`background`, `text`, `border`), then intent, then state. | `--text-default-default`, `--border-danger-secondary` |
-| Primitives | Palette name + step. Use these to *define* semantics, not in product UI. | `--sds-color-blue-500`, gray / brand scales |
+| CSS variables | Lowercase, words joined with dashes. No component prefix on shared Foundations tokens. | `--space-300`, `--radius-200`, `--surface-brand-default` |
+| Tier 1 — Primitives | Palette / scale name + step. Use to *define* semantics, not paint product UI. | `--brand-800`, `--gray-500`, `--space-300` |
+| Tier 2 — Semantic | Role first (`background`, `surface`, `text`, `icon`, `border`), then intent, then state / on-fill. | `--background-default`, `--text-brand-on-fill`, `--border-danger-default` |
+| Tier 3 — Component usage | Components consume tier 2 via `var(--…)`; do not invent one-off hex or px. | Button → `--surface-brand-default` |
 | Space & radius | Shared numeric scale from Foundations. | `--space-100` … `--space-1600`, `--radius-100` … |
 | Type | Family / scale / weight tokens, not hard-coded font stacks in components. | `--family-sans`, `--scale-03`, `--weight-semibold` |
+| Figma paths | Slash groups in Foundations map to nested DTCG / dashed CSS. | `Family/Sans` → `--family-sans`; `Surface/Brand/Default` → `--surface-brand-default` |
 
 ## Components
 

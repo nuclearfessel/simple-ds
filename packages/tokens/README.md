@@ -6,6 +6,16 @@
 
 Foundations design tokens for **Simple DS** - CSS custom properties and a JS object - usable from **any** framework (React, Vue, Svelte, plain HTML/CSS).
 
+## Token tiers
+
+| Tier | Role | Examples |
+| --- | --- | --- |
+| **1 — Primitive** | Raw scales (palette, space, radius, type) | `--brand-800`, `--space-300`, `--family-sans` |
+| **2 — Semantic** | Theme-aware roles (`data-theme`) | `--background-default`, `--surface-brand-default`, `--text-brand-on-fill` |
+| **3 — Component usage** | Product UI binds to tier 2 | Buttons, fields, patterns |
+
+Prefer tier 2 in product CSS. Use tier 1 only when defining or auditing the system. Override themes by redeclaring semantic variables — do not fork components.
+
 ## Install
 
 ```bash
@@ -27,7 +37,7 @@ GitHub Packages (optional):
 
 .my-card {
   color: var(--text-default-default);
-  background: var(--background-default-default);
+  background: var(--background-default);
   padding: var(--space-400);
   border-radius: var(--radius-200);
 }

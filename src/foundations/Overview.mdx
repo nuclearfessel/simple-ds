@@ -4,33 +4,51 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Foundations
 
-Foundations are the shared design tokens for Simple DS - exported from the **Simple DS - Foundations** Figma library (`tb6xrgqtemqZobLxnZw1Dd`) into CSS custom properties in `src/styles/generated/tokens.css`.
+Foundations are the shared design tokens for Simple DS — exported from the **Simple DS - Foundations** Figma library (`tb6xrgqtemqZobLxnZw1Dd`) into CSS custom properties in `src/styles/generated/tokens.css`.
 
 Every component, form, and section should consume these tokens. Toggle **Light / Dark** in the toolbar to see theme-aware semantic color.
 
+## Token tiers
+
+Simple DS uses three tiers. Prefer the highest tier that fits the job; only drop to a lower tier when defining or auditing the system.
+
+| Tier | What it is | Figma collections (examples) | CSS (examples) | Use in product UI? |
+| --- | --- | --- | --- | --- |
+| **1 — Primitive** | Raw scales: palette steps, space, radius, type family/scale/weight | Color Primitives, Typography Primitives, Size | `--brand-800`, `--space-300`, `--radius-200`, `--family-sans`, `--scale-03` | No — define semantics with these |
+| **2 — Semantic** | Roles that flip with theme (and responsive modes where applicable) | Color, Typography, Responsive / Theme Primitives | `--background-default`, `--surface-brand-default`, `--text-brand-on-fill`, `--border-default-default` | Yes — default for components |
+| **3 — Component usage** | How React (or any stack) applies semantic tokens in controls and patterns | Components / Patterns libraries bind to tier 2 | `var(--surface-brand-default)` in Button CSS | Yes — never hard-code hex/px |
+
+```
+Primitive  →  Semantic (theme modes)  →  Component / Pattern usage
+```
+
+Brand or product themes should **override semantic CSS** (or Figma Color modes), not fork components. Everything not overridden keeps the shared Foundations value.
+
 ## What’s here
 
-| Section | Use it for |
-| --- | --- |
-| [Color / Primitives](?path=/docs/foundations-color-primitives--docs) | Raw palette steps (brand, gray, slate, feedback hues). Define semantics here; avoid painting UI directly with primitives. |
-| [Color / Semantic](?path=/docs/foundations-color-semantic--docs) | Background, text, and border roles that flip with theme. Prefer these in components. |
-| [Iconography](?path=/docs/foundations-iconography--docs) | Glyph catalog from Foundations → Icons in Figma. |
-| [Radius](?path=/docs/foundations-radius--docs) | Corner radii for controls, surfaces, and cards. |
-| [Spacing](?path=/docs/foundations-spacing--docs) | The space scale for padding and gaps. Pair with [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs). |
-| [Stroke & icon](?path=/docs/foundations-stroke-icon--docs) | Border / focus stroke widths and icon box sizes. |
-| [Typography](?path=/docs/foundations-typography--docs) | Families, type scale, and weights. |
+| Section | Tier | Use it for |
+| --- | --- | --- |
+| [Color / Primitives](?path=/docs/foundations-color-primitives--docs) | 1 | Raw palette steps (brand, gray, slate, feedback hues). |
+| [Color / Semantic](?path=/docs/foundations-color-semantic--docs) | 2 | Background, surface, text, icon, and border roles that flip with theme. |
+| [Iconography](?path=/docs/foundations-iconography--docs) | Catalog | Glyph catalog from Foundations → Icons in Figma. |
+| [Radius](?path=/docs/foundations-radius--docs) | 1 | Corner radii for controls, surfaces, and cards. |
+| [Spacing](?path=/docs/foundations-spacing--docs) | 1 | The space scale for padding and gaps. Pair with [Spacing and rhythm](?path=/docs/guidelines-spacing-and-rhythm--docs). |
+| [Stroke & icon](?path=/docs/foundations-stroke-icon--docs) | 1–2 | Border / focus stroke widths and icon box sizes. |
+| [Typography](?path=/docs/foundations-typography--docs) | 1–2 | Families, type scale, weights, and semantic type roles. |
 
 ## Choosing tokens
 
 | Need | Prefer |
 | --- | --- |
-| Fill, text, or border on a control | Color / Semantic (`--background-*`, `--text-*`, `--border-*`) |
-| Defining or auditing a palette | Color / Primitives |
+| Fill on a control | Semantic surface / background (`--surface-brand-default`, `--background-default`) |
+| Text or icon on a fill | On-fill roles (`--text-brand-on-fill`, `--icon-brand-on-fill`) |
+| Text or icon on the page | Default / brand / danger text roles (`--text-default-default`, `--text-brand-default`) |
+| Border / focus | `--border-*`, `--stroke-border`, `--stroke-focus-ring` |
+| Defining or auditing a palette | Color / Primitives (tier 1) |
 | Padding, gap, inset | Spacing scale |
 | Rounded corners | Radius scale |
 | Font face / size / weight | Typography tokens |
 | Glyph / symbol to render | Iconography |
-| Hairlines, focus rings, icon box size | Stroke & icon |
 
 ## Usage in code
 
@@ -44,8 +62,8 @@ npm install @nuclearfessel/simple-ds-tokens
 @import '@nuclearfessel/simple-ds-tokens/css';
 
 .button {
-  background-color: var(--background-brand-default);
-  color: var(--text-brand-on-brand);
+  background-color: var(--surface-brand-default);
+  color: var(--text-brand-on-fill);
   border-radius: var(--radius-200);
   padding: var(--space-300);
   font-family: var(--family-sans);
