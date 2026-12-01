@@ -2,7 +2,7 @@
 import type { CheckMetrics } from './types'
 
 const latestMetrics = {
-  "generatedAt": "2026-12-01T20:27:12.778Z",
+  "generatedAt": "2026-12-01T20:37:09.847Z",
   "measured": true,
   "overall": "pass",
   "lanes": {
@@ -11,6 +11,7 @@ const latestMetrics = {
     "docs": "pass",
     "storybookLinks": "pass",
     "interactions": "pass",
+    "consumer": "pass",
     "accessibility": "pass",
     "figma": "pass"
   },
@@ -47,7 +48,7 @@ const latestMetrics = {
     "pass": true,
     "storyCount": 143,
     "axe": "pass",
-    "generatedAt": "2026-12-01T20:25:26.105Z"
+    "generatedAt": "2026-12-01T20:36:08.845Z"
   },
   "figma": {
     "overall": "pass",

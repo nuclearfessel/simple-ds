@@ -394,6 +394,7 @@ function main() {
       docs: { pass: true, status: 'pass' },
       storybookLinks: { pass: true, status: 'pass' },
       interactions: { pass: true, status: 'pass' },
+      consumer: { pass: true, status: 'pass' },
     }
   } else if (process.argv.includes('--lanes-json')) {
     const idx = process.argv.indexOf('--lanes-json')
@@ -407,6 +408,7 @@ function main() {
       docs: runLane('docs.mjs'),
       storybookLinks: runLane('storybook-links.mjs'),
       interactions: { pass: true, status: 'assumed-pass' },
+      consumer: runLane('consumer.mjs'),
     }
   }
 
@@ -425,6 +427,7 @@ function main() {
       docs: lanes.docs.status,
       storybookLinks: lanes.storybookLinks.status,
       interactions: lanes.interactions.status,
+      consumer: lanes.consumer?.status ?? 'not-run',
       accessibility,
       figma: figma ? figma.overall ?? 'recorded' : 'not-run',
     },

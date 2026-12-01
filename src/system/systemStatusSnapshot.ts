@@ -2,7 +2,7 @@
 import type { SystemStatusSnapshot } from './designSystemStatus'
 
 const statusSnapshot = {
-  "generatedAt": "2026-12-01T20:27:12.778Z",
+  "generatedAt": "2026-12-01T20:37:09.847Z",
   "foundationsFileKey": "tb6xrgqtemqZobLxnZw1Dd",
   "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
   "lanes": {
@@ -11,6 +11,7 @@ const statusSnapshot = {
     "docs": "pass",
     "storybookLinks": "pass",
     "interactions": "pass",
+    "consumer": "pass",
     "accessibility": "pass",
     "figma": "pass"
   },
@@ -20,105 +21,105 @@ const statusSnapshot = {
       "name": "Color / Primitives",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Primitives",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Color / Semantic",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Iconography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Radius",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Spacing",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Stroke & icon",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "generated-tokens",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Foundations",
       "name": "Typography",
       "checkId": "live-parity",
       "status": "Agree",
-      "detail": "Offline token lint passed · 2026-12-01T20:27:12.774Z. Live Figma Console parity set on Check! when Bridge results are present."
+      "detail": "Offline token lint passed · 2026-12-01T20:37:09.842Z. Live Figma Console parity set on Check! when Bridge results are present."
     },
     {
       "area": "Components",
       "name": "Accordion",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -132,14 +133,14 @@ const statusSnapshot = {
       "name": "Button",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
       "name": "Button",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint clean; docs description restored; axes primary/neutral/subtle × size × state"
+      "detail": "Lint 0 findings"
     },
     {
       "area": "Components",
@@ -153,7 +154,7 @@ const statusSnapshot = {
       "name": "ButtonDanger",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -167,7 +168,7 @@ const statusSnapshot = {
       "name": "ButtonGroup",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -181,7 +182,7 @@ const statusSnapshot = {
       "name": "Calendar",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -195,7 +196,7 @@ const statusSnapshot = {
       "name": "Card",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -209,7 +210,7 @@ const statusSnapshot = {
       "name": "CheckboxField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -223,7 +224,7 @@ const statusSnapshot = {
       "name": "DateInputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -237,7 +238,7 @@ const statusSnapshot = {
       "name": "DatePickerField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -251,7 +252,7 @@ const statusSnapshot = {
       "name": "Dialog",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -265,7 +266,7 @@ const statusSnapshot = {
       "name": "Flex",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -279,7 +280,7 @@ const statusSnapshot = {
       "name": "FlexItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -293,7 +294,7 @@ const statusSnapshot = {
       "name": "Footer",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -307,14 +308,14 @@ const statusSnapshot = {
       "name": "Header",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
       "name": "Header",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Mobile closed pad 24; open gap 64 pad 32/24; docs description restored"
+      "detail": "Lint 0 findings"
     },
     {
       "area": "Components",
@@ -328,7 +329,7 @@ const statusSnapshot = {
       "name": "IconButton",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -342,7 +343,7 @@ const statusSnapshot = {
       "name": "Icons",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -356,7 +357,7 @@ const statusSnapshot = {
       "name": "Image",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -370,14 +371,14 @@ const statusSnapshot = {
       "name": "InputField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
       "name": "InputField",
       "checkId": "figma-node",
       "status": "Agree",
-      "detail": "Lint clean; docs description restored; State × valueType stable box"
+      "detail": "Lint 0 findings"
     },
     {
       "area": "Components",
@@ -391,7 +392,7 @@ const statusSnapshot = {
       "name": "Menu",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -405,7 +406,7 @@ const statusSnapshot = {
       "name": "MenuItem",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -419,7 +420,7 @@ const statusSnapshot = {
       "name": "Navigation",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -433,7 +434,7 @@ const statusSnapshot = {
       "name": "Notification",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -447,7 +448,7 @@ const statusSnapshot = {
       "name": "Pagination",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -461,7 +462,7 @@ const statusSnapshot = {
       "name": "RadioField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -475,7 +476,7 @@ const statusSnapshot = {
       "name": "Search",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -489,7 +490,7 @@ const statusSnapshot = {
       "name": "SelectField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -503,7 +504,7 @@ const statusSnapshot = {
       "name": "SliderField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -517,7 +518,7 @@ const statusSnapshot = {
       "name": "SwitchField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -531,7 +532,7 @@ const statusSnapshot = {
       "name": "Tabs",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -545,7 +546,7 @@ const statusSnapshot = {
       "name": "Tag",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -559,7 +560,7 @@ const statusSnapshot = {
       "name": "TextLink",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -573,7 +574,7 @@ const statusSnapshot = {
       "name": "TextareaField",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -587,7 +588,7 @@ const statusSnapshot = {
       "name": "Tooltip",
       "checkId": "token-rules",
       "status": "Agree",
-      "detail": "check:lint-tokens passed · 2026-12-01T20:27:12.774Z"
+      "detail": "check:lint-tokens passed · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Components",
@@ -601,434 +602,434 @@ const statusSnapshot = {
       "name": "Form Register",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Form Log In",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Form Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Form Contact",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Form Shipping",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Form Forgot Password",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Hero Basic",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Hero Actions",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Hero Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Hero Form",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Hero Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Page Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Page Accordion",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Page Product",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Page Product Results",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Icon",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Content List",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Pricing",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Testimonials",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Card Grid Reviews",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Panel Image Content",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Panel Image Content Reverse",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Panel Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Panel Image Double",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Header",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Patterns",
       "name": "Footer",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Patterns masters · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Register",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Log In",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Contact",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Shipping",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Forgot Password",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Hero Basic",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Hero Actions",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Hero Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Hero Form",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Hero Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Page Newsletter",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Page Accordion",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Page Product",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Page Product Results",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Icon",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Content List",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Pricing",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Testimonials",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Card Grid Reviews",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Panel Image Content",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Panel Image Content Reverse",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Panel Image",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Panel Image Double",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Header chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Recipes",
       "name": "Footer chrome",
       "checkId": "composition-parity",
       "status": "Agree",
-      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Recipes gallery · docs pass · interactions pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Naming",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Spacing and rhythm",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Writing style",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "storybook-docs",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     },
     {
       "area": "Guidelines",
       "name": "Composition",
       "checkId": "design-code-intent",
       "status": "Agree",
-      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:27:12.774Z"
+      "detail": "Guidelines docs · docs pass · storybook-links pass · 2026-12-01T20:37:09.842Z"
     }
   ]
 } as SystemStatusSnapshot

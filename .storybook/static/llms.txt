@@ -2,7 +2,7 @@
 
 > Contracts define the system. Tokens, React, Storybook, and Figma implement them.
 
-Generated: 2026-12-01T20:21:22.042Z
+Generated: 2026-12-01T20:32:22.851Z
 Components: 33
 Packages: @nuclearfessel/simple-ds, @nuclearfessel/simple-ds-tokens
 Machine catalog: /simple-ds.json

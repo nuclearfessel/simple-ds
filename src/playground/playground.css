@@ -177,7 +177,8 @@
 }
 
 .sds-playground__section--dialog {
-  min-height: 22rem;
+  /* 352 — former 22rem dialog stage shell */
+  min-height: calc(var(--space-800) * 11);
 }
 
 .sds-playground__dialog-stage {
@@ -185,7 +186,8 @@
   width: var(--sds-playground-notify);
   min-width: var(--sds-playground-notify);
   max-width: none;
-  min-height: 20rem;
+  /* 320 — former 20rem dialog canvas */
+  min-height: calc(var(--space-800) * 10);
   margin-inline: auto;
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);

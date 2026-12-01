@@ -40,8 +40,16 @@ import { DocsNavLink } from './docs/DocsNavLink'
       <a href="simple-ds.json" target="_blank" rel="noopener noreferrer">simple-ds.json</a>
       <span className="sds-docs-link-desc">Machine-readable contract catalog</span>
     </li>
+    <li>
+      <code>npm run dev</code>
+      <span className="sds-docs-link-desc">Component Playground — proved consumer (token-only gate)</span>
+    </li>
   </ul>
 </nav>
+
+## Proved consumer
+
+The [Component Playground](https://github.com/nuclearfessel/simple-ds/tree/master/src/playground) (`npm run dev`) is the reference app: it composes published SDS components and Foundations tokens only. `npm run check:consumer` fails if playground CSS/TSX hardcodes colors or raw px/rem chrome.
 
 ## Install for React
 
