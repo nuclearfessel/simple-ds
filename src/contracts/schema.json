@@ -4,11 +4,21 @@
   "title": "Simple DS component contract (source of truth)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "figma", "storybook", "props", "behaviors"],
+  "required": ["name", "taxonomy", "summary", "figma", "storybook", "props", "behaviors"],
   "properties": {
     "name": {
       "type": "string",
       "description": "React export name; must match a contract file basename and components/index export"
+    },
+    "taxonomy": {
+      "type": "string",
+      "enum": ["atom", "molecule", "organism"],
+      "description": "Atomic grouping for Overviews and System Status — not Storybook sidebar roots"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 8,
+      "description": "One-line when-to-use for Components Overview catalog"
     },
     "figma": {
       "type": "object",

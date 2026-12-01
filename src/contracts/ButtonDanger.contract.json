@@ -1,5 +1,7 @@
 {
   "name": "ButtonDanger",
+  "taxonomy": "atom",
+  "summary": "Destructive confirms (delete, revoke). Use sparingly.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
@@ -11,7 +13,10 @@
   "props": [
     {
       "name": "variant",
-      "values": ["primary", "subtle"],
+      "values": [
+        "primary",
+        "subtle"
+      ],
       "bindings": {
         "figma": {
           "pairWith": "variant"
@@ -20,7 +25,10 @@
     },
     {
       "name": "size",
-      "values": ["medium", "small"],
+      "values": [
+        "medium",
+        "small"
+      ],
       "bindings": {
         "figma": {
           "pairWith": "size"
@@ -116,5 +124,9 @@
       }
     }
   ],
-  "behaviors": ["disabled", "focus-visible", "hover"]
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
 }

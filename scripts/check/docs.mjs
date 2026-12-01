@@ -47,14 +47,65 @@ function collectStoryTitles() {
   return { titles, files }
 }
 
+function loadCatalogEntries() {
+  const catalogPath = path.join(ROOT, 'src/docs/generated/catalog.ts')
+  if (!fs.existsSync(catalogPath)) return null
+  const src = fs.readFileSync(catalogPath, 'utf8')
+  const m = src.match(/export const contractCatalog[^=]*=\s*(\[[\s\S]*?\n\])/m)
+  if (!m) return null
+  try {
+    return JSON.parse(m[1])
+  } catch {
+    return null
+  }
+}
+
 function main() {
   let failed = 0
   const contracts = loadContracts()
   const overviewPath = path.join(ROOT, 'src/components/Overview.mdx')
   const overview = fs.readFileSync(overviewPath, 'utf8')
-  const overviewIds = new Set(
-    [...overview.matchAll(/`(\d+:\d+)`/g)].map((m) => m[1]),
-  )
+
+  if (!overview.includes('ContractCatalogTable')) {
+    fail('Components Overview must render <ContractCatalogTable /> from contracts catalog')
+    failed++
+  }
+
+  const catalog = loadCatalogEntries()
+  if (!catalog) {
+    fail('src/docs/generated/catalog.ts missing or unparsable — run npm run docs:catalog')
+    failed++
+  } else {
+    const byName = new Map(catalog.map((e) => [e.name, e]))
+    for (const contract of contracts) {
+      const entry = byName.get(contract.name)
+      if (!entry) {
+        fail(`catalog missing contract ${contract.name} — run npm run docs:catalog`)
+        failed++
+        continue
+      }
+      if (entry.taxonomy !== contract.taxonomy) {
+        fail(`catalog taxonomy drift for ${contract.name}`)
+        failed++
+      }
+      if (entry.summary !== contract.summary) {
+        fail(`catalog summary drift for ${contract.name}`)
+        failed++
+      }
+      const expectedNode =
+        contract.figma?.source === 'figma' ? contract.figma.nodeId ?? null : null
+      if (entry.figmaNodeId !== expectedNode) {
+        fail(`catalog figmaNodeId drift for ${contract.name}`)
+        failed++
+      }
+    }
+    for (const entry of catalog) {
+      if (!contracts.some((c) => c.name === entry.name)) {
+        fail(`catalog has unknown name ${entry.name}`)
+        failed++
+      }
+    }
+  }
 
   for (const contract of contracts) {
     const source = contract.figma?.source ?? 'figma'
@@ -69,7 +120,7 @@ function main() {
     if (source === 'code') {
       const mentionsCode =
         /code-only|Composition guide|\bcode\b/i.test(story.src) ||
-        overview.includes(`[${contract.name}]`)
+        overview.includes(contract.name)
       if (!mentionsCode) {
         fail(
           `${contract.name}: code-only contract missing Composition/code mention (${path.relative(ROOT, story.file)})`,
@@ -79,22 +130,10 @@ function main() {
       continue
     }
 
-    if (!nodeId || !overviewIds.has(nodeId)) {
-      fail(`Components Overview missing Figma id ${nodeId} for ${contract.name}`)
-      failed++
-    }
-
     if (!story.src.includes(nodeId) && !story.src.includes(nodeId.replace(':', '-'))) {
       fail(
         `${contract.name}: story description missing Figma nodeId ${nodeId} (${path.relative(ROOT, story.file)})`,
       )
-      failed++
-    }
-  }
-
-  for (const id of overviewIds) {
-    if (!contracts.some((c) => c.figma.nodeId === id)) {
-      fail(`Components Overview Figma id ${id} has no contract`)
       failed++
     }
   }

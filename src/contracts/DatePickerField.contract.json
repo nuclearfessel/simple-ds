@@ -1,5 +1,7 @@
 {
   "name": "DatePickerField",
+  "taxonomy": "molecule",
+  "summary": "Date trigger paired with Calendar.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

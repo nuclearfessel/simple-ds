@@ -1,5 +1,7 @@
 {
   "name": "TextareaField",
+  "taxonomy": "molecule",
+  "summary": "Multi-line text with the same field chrome.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

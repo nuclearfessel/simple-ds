@@ -1,5 +1,7 @@
 {
   "name": "Flex",
+  "taxonomy": "atom",
+  "summary": "Responsive flex container (Composition guide).",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

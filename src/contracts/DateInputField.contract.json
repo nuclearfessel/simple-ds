@@ -1,5 +1,7 @@
 {
   "name": "DateInputField",
+  "taxonomy": "molecule",
+  "summary": "Native date entry with field chrome.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

@@ -1,5 +1,7 @@
 {
   "name": "Accordion",
+  "taxonomy": "molecule",
+  "summary": "Expand/collapse disclosure lists. Parent owns width.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

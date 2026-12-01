@@ -1,5 +1,7 @@
 {
   "name": "MenuItem",
+  "taxonomy": "atom",
+  "summary": "Menu row (default / disabled).",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
@@ -11,44 +13,88 @@
   "props": [
     {
       "name": "label",
-      "bindings": { "figma": { "pairWith": "label" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "label"
+        }
+      }
     },
     {
       "name": "description",
-      "bindings": { "figma": { "pairWith": "description" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "description"
+        }
+      }
     },
     {
       "name": "hasDescription",
-      "bindings": { "figma": { "pairWith": "showDescription" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "showDescription"
+        }
+      }
     },
     {
       "name": "shortcut",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     },
     {
       "name": "hasShortcut",
-      "bindings": { "figma": { "pairWith": "hasShortcut" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "hasShortcut"
+        }
+      }
     },
     {
       "name": "hasIcon",
-      "bindings": { "figma": { "pairWith": "hasIcon" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "hasIcon"
+        }
+      }
     },
     {
       "name": "iconName",
-      "bindings": { "figma": { "pairWith": "iconName" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "iconName"
+        }
+      }
     },
     {
       "name": "icon",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     },
     {
       "name": "disabled",
-      "bindings": { "figma": { "pairWith": "State" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
     },
     {
       "name": "className",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     }
   ],
-  "behaviors": ["disabled", "focus-visible", "hover"]
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
 }

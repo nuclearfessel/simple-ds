@@ -1,5 +1,7 @@
 {
   "name": "Pagination",
+  "taxonomy": "molecule",
+  "summary": "Page list with previous / next.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

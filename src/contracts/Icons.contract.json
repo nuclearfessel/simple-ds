@@ -1,5 +1,7 @@
 {
   "name": "Icons",
+  "taxonomy": "atom",
+  "summary": "Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

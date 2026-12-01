@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { ContractCatalogTable } from '../docs/ContractCatalogTable'
 
 <Meta title="Components/Overview" />
 
@@ -6,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 React implementations of **Simple DS - Components**, styled only with Foundations tokens. Each component has Autodocs (props, Controls) and stories for key states. Toggle **Light / Dark** in the toolbar and open the Accessibility panel while you review.
 
-Contracts under `src/contracts/` are the source of truth. Figma bindings and Storybook titles are defined there first. See [System Status](?path=/docs/system-status--docs) for foundations, components, patterns, recipes, and guidelines.
+Contracts under `src/contracts/` are the source of truth. Figma bindings, Storybook titles, and taxonomy live there first. This catalog is generated from those contracts — do not hand-edit the tables. See [System Status](?path=/docs/system-status--docs) for foundations, components, patterns, recipes, and guidelines.
 
 ## How to use this library
 
@@ -17,41 +18,9 @@ Contracts under `src/contracts/` are the source of truth. Figma bindings and Sto
 
 ## Available
 
-| Component | When to use | Figma |
-| --- | --- | --- |
-| [Accordion](?path=/docs/components-accordion--docs) | Expand/collapse disclosure lists. Parent owns width. | `7753:4779` |
-| [Button](?path=/docs/components-button--docs) | Primary actions. Variants Primary / Neutral / Subtle; sizes Medium / Small. | `4185:3778` |
-| [ButtonDanger](?path=/docs/components-buttondanger--docs) | Destructive confirms (delete, revoke). Use sparingly. | `185:852` |
-| [ButtonGroup](?path=/docs/components-buttongroup--docs) | Align primary / secondary actions in forms and dialogs. | `2072:9432` |
-| [Calendar](?path=/docs/components-calendar--docs) | Month grid for day or range selection; pairs with DatePickerField. | `4333:9262` |
-| [Card](?path=/docs/components-card--docs) | Asset × Variant × Direction content surface. | `2142:11380` |
-| [CheckboxField](?path=/docs/components-checkboxfield--docs) | Binary or indeterminate choices with label. | `9762:1441` |
-| [DateInputField](?path=/docs/components-dateinputfield--docs) | Native date entry with field chrome. | `4302:7505` |
-| [DatePickerField](?path=/docs/components-datepickerfield--docs) | Date trigger paired with [Calendar](?path=/docs/components-calendar--docs). | `4300:6892` |
-| [Dialog](?path=/docs/components-dialog--docs) | Modal overlay (card) or mobile bottom sheet. | `192:31534` |
-| [Flex](?path=/docs/components-flex--docs) | Responsive flex container (Composition guide). | `3051:11887` |
-| [FlexItem](?path=/docs/components-flexitem--docs) | Explicit flex child span. | `3051:11890` |
-| [Footer](?path=/docs/components-footer--docs) | Page footer chrome. | `321:11357` |
-| [Header](?path=/docs/components-header--docs) | Page header chrome. | `2287:22651` |
-| [IconButton](?path=/docs/components-iconbutton--docs) | Icon-only actions. Always pass an accessible name (`aria-label`). | `11:11508` |
-| [Icons](?path=/docs/components-icons--docs) | Icon catalog entry (Composition guide stub). Full glyph gallery: [Foundations/Iconography](?path=/docs/foundations-iconography--docs). | `3051:11902` |
-| [Image](?path=/docs/components-image--docs) | Aspect-aware image (Composition guide). | `3051:11901` |
-| [InputField](?path=/docs/components-inputfield--docs) | Single-line text with label, description, and error. | `2136:2263` |
-| [Menu](?path=/docs/components-menu--docs) | Composed menu surface. | `9762:720` |
-| [MenuItem](?path=/docs/components-menuitem--docs) | Menu row (default / disabled). | `9762:743` |
-| [Navigation](?path=/docs/components-navigation--docs) | Pill / link navigation lists. | `2194:14984` |
-| [Notification](?path=/docs/components-notification--docs) | Message or alert callout. | `124:8256` |
-| [Pagination](?path=/docs/components-pagination--docs) | Page list with previous / next. | `9762:899` |
-| [RadioField](?path=/docs/components-radiofield--docs) | Exclusive choice in a group (shared `name`). | `9762:1412` |
-| [Search](?path=/docs/components-search--docs) | Search field with placeholder / filled states. | `2236:14989` |
-| [SelectField](?path=/docs/components-selectfield--docs) | Native select with SDS field styling. | `2136:2336` |
-| [SliderField](?path=/docs/components-sliderfield--docs) | Numeric range control. | `589:17676` |
-| [SwitchField](?path=/docs/components-switchfield--docs) | On/off settings (`role="switch"`). | `9762:1902` |
-| [Tabs](?path=/docs/components-tabs--docs) | Tabbed content switching. | `3729:13362` |
-| [Tag](?path=/docs/components-tag--docs) | Compact status or category chips. | `56:8830` |
-| [TextareaField](?path=/docs/components-textareafield--docs) | Multi-line text with the same field chrome. | `9762:3088` |
-| [TextLink](?path=/docs/components-textlink--docs) | Inline text actions and navigation affordances. | `2087:8483` |
-| [Tooltip](?path=/docs/components-tooltip--docs) | Short contextual tip (placement). | `315:32700` |
+Grouped by atomic taxonomy (`atom` / `molecule` / `organism` on each contract). Sidebar titles stay alphabetical under Components.
+
+<ContractCatalogTable />
 
 ## Local
 

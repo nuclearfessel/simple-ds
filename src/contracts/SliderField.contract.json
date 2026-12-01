@@ -1,5 +1,7 @@
 {
   "name": "SliderField",
+  "taxonomy": "molecule",
+  "summary": "Numeric range control.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

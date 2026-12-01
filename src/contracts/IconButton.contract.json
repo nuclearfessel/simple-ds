@@ -1,5 +1,7 @@
 {
   "name": "IconButton",
+  "taxonomy": "atom",
+  "summary": "Icon-only actions. Always pass an accessible name (aria-label).",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
@@ -11,38 +13,81 @@
   "props": [
     {
       "name": "variant",
-      "values": ["primary", "neutral", "subtle"],
-      "bindings": { "figma": { "pairWith": "variant" } }
+      "values": [
+        "primary",
+        "neutral",
+        "subtle"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "variant"
+        }
+      }
     },
     {
       "name": "size",
-      "values": ["medium", "small"],
-      "bindings": { "figma": { "pairWith": "size" } }
+      "values": [
+        "medium",
+        "small"
+      ],
+      "bindings": {
+        "figma": {
+          "pairWith": "size"
+        }
+      }
     },
     {
       "name": "disabled",
-      "bindings": { "figma": { "pairWith": "State" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "State"
+        }
+      }
     },
     {
       "name": "iconName",
-      "bindings": { "figma": { "pairWith": "iconName" } }
+      "bindings": {
+        "figma": {
+          "pairWith": "iconName"
+        }
+      }
     },
     {
       "name": "icon",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     },
     {
       "name": "aria-label",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     },
     {
       "name": "className",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     },
     {
       "name": "type",
-      "bindings": { "figma": { "omit": true } }
+      "bindings": {
+        "figma": {
+          "omit": true
+        }
+      }
     }
   ],
-  "behaviors": ["disabled", "focus-visible", "hover"]
+  "behaviors": [
+    "disabled",
+    "focus-visible",
+    "hover"
+  ]
 }

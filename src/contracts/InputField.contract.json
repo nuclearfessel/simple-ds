@@ -1,5 +1,7 @@
 {
   "name": "InputField",
+  "taxonomy": "molecule",
+  "summary": "Single-line text with label, description, and error.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

@@ -1,5 +1,7 @@
 {
   "name": "Notification",
+  "taxonomy": "molecule",
+  "summary": "Message or alert callout.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

@@ -1,5 +1,7 @@
 {
   "name": "TextLink",
+  "taxonomy": "atom",
+  "summary": "Inline text actions and navigation affordances.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

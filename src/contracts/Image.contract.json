@@ -1,5 +1,7 @@
 {
   "name": "Image",
+  "taxonomy": "atom",
+  "summary": "Aspect-aware image (Composition guide).",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

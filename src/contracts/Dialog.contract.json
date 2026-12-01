@@ -1,5 +1,7 @@
 {
   "name": "Dialog",
+  "taxonomy": "molecule",
+  "summary": "Modal overlay (card) or mobile bottom sheet.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

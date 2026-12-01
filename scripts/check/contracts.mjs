@@ -45,6 +45,13 @@ function validateContractShape(contract, file) {
   if (!contract.storybook?.title?.startsWith('Components/')) {
     errors.push(`${file}: storybook.title must start with Components/`)
   }
+  const tax = contract.taxonomy
+  if (tax !== 'atom' && tax !== 'molecule' && tax !== 'organism') {
+    errors.push(`${file}: taxonomy must be atom | molecule | organism`)
+  }
+  if (typeof contract.summary !== 'string' || contract.summary.trim().length < 8) {
+    errors.push(`${file}: summary must be a non-empty when-to-use string`)
+  }
   if (!Array.isArray(contract.props)) {
     errors.push(`${file}: props must be an array`)
   } else {

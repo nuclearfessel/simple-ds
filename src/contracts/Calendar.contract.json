@@ -1,5 +1,7 @@
 {
   "name": "Calendar",
+  "taxonomy": "molecule",
+  "summary": "Month grid for day or range selection; pairs with DatePickerField.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

@@ -1,5 +1,7 @@
 {
   "name": "Menu",
+  "taxonomy": "molecule",
+  "summary": "Composed menu surface.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

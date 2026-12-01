@@ -1,5 +1,7 @@
 {
   "name": "Tooltip",
+  "taxonomy": "atom",
+  "summary": "Short contextual tip (placement).",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

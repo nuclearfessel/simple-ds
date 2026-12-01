@@ -1,5 +1,7 @@
 {
   "name": "Tag",
+  "taxonomy": "atom",
+  "summary": "Compact status or category chips.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

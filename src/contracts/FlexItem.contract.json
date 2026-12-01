@@ -1,5 +1,7 @@
 {
   "name": "FlexItem",
+  "taxonomy": "atom",
+  "summary": "Explicit flex child span.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",

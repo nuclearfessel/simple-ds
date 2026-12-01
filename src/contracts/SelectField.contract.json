@@ -1,5 +1,7 @@
 {
   "name": "SelectField",
+  "taxonomy": "molecule",
+  "summary": "Native select with SDS field styling.",
   "figma": {
     "source": "figma",
     "fileKey": "c4gC14LDU788zhrMOZQk35",
