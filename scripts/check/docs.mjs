@@ -216,6 +216,51 @@ function main() {
     }
   }
 
+  const llmsPath = path.join(ROOT, '.storybook/static/llms.txt')
+  const staticCatalogPath = path.join(ROOT, '.storybook/static/simple-ds.json')
+  const generatedCatalogPath = path.join(ROOT, 'src/docs/generated/catalog.json')
+  for (const file of [llmsPath, staticCatalogPath, generatedCatalogPath]) {
+    if (!fs.existsSync(file)) {
+      fail(`${path.relative(ROOT, file)} missing — run npm run docs:catalog`)
+      failed++
+    }
+  }
+  if (fs.existsSync(staticCatalogPath) && fs.existsSync(generatedCatalogPath)) {
+    try {
+      const staticCatalog = JSON.parse(fs.readFileSync(staticCatalogPath, 'utf8'))
+      const generatedCatalog = JSON.parse(fs.readFileSync(generatedCatalogPath, 'utf8'))
+      if (staticCatalog.count !== contracts.length || generatedCatalog.count !== contracts.length) {
+        fail(
+          `agent catalog count drift (static ${staticCatalog.count}, generated ${generatedCatalog.count}, contracts ${contracts.length})`,
+        )
+        failed++
+      }
+      const names = new Set((staticCatalog.components ?? []).map((c) => c.name))
+      for (const contract of contracts) {
+        if (!names.has(contract.name)) {
+          fail(`simple-ds.json missing ${contract.name} — run npm run docs:catalog`)
+          failed++
+        }
+      }
+    } catch {
+      fail('agent catalog JSON is invalid — run npm run docs:catalog')
+      failed++
+    }
+  }
+  if (fs.existsSync(llmsPath)) {
+    const llms = fs.readFileSync(llmsPath, 'utf8')
+    if (!llms.includes('# Simple DS') || !llms.includes('/simple-ds.json')) {
+      fail('llms.txt must introduce Simple DS and point at /simple-ds.json')
+      failed++
+    }
+    for (const contract of contracts) {
+      if (!llms.includes(`### ${contract.name}`)) {
+        fail(`llms.txt missing ### ${contract.name}`)
+        failed++
+      }
+    }
+  }
+
   if (failed === 0) {
     ok(`docs cross-links and Figma ids aligned (${contracts.length} components)`)
   } else {

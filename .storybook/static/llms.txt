@@ -1,0 +1,318 @@
+# Simple DS
+
+> Contracts define the system. Tokens, React, Storybook, and Figma implement them.
+
+Generated: 2026-12-01T20:21:22.042Z
+Components: 33
+Packages: @nuclearfessel/simple-ds, @nuclearfessel/simple-ds-tokens
+Machine catalog: /simple-ds.json
+Storybook System Status: ?path=/docs/system-status--docs
+
+## Atoms
+
+### Button
+Primary product actions. Use variants to match emphasis; sizes Medium and Small.
+- Storybook: ?path=/docs/components-button--docs
+- Figma node: 4185:3778
+- When to use:
+  - Trigger the main action on a surface (submit, save, continue).
+  - Pair with IconButton when the action is icon-only.
+- When not to:
+  - Do not use for in-page navigation — prefer TextLink or Navigation.
+  - Do not stack many primary Buttons; one primary per region.
+
+### ButtonDanger
+Destructive confirms (delete, revoke). Use sparingly.
+- Storybook: ?path=/docs/components-buttondanger--docs
+- Figma node: 185:852
+- When to use:
+  - Use ButtonDanger when the contract summary applies: Destructive confirms (delete, revoke). Use sparingly.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Flex
+Responsive flex container (Composition guide).
+- Storybook: ?path=/docs/components-flex--docs
+- Figma node: 3051:11887
+- When to use:
+  - Use Flex when the contract summary applies: Responsive flex container (Composition guide).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### FlexItem
+Explicit flex child span.
+- Storybook: ?path=/docs/components-flexitem--docs
+- Figma node: 3051:11890
+- When to use:
+  - Use FlexItem when the contract summary applies: Explicit flex child span.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### IconButton
+Icon-only actions. Always pass an accessible name (aria-label).
+- Storybook: ?path=/docs/components-iconbutton--docs
+- Figma node: 11:11508
+- When to use:
+  - Use IconButton when the contract summary applies: Icon-only actions. Always pass an accessible name (aria-label).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Icons
+Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.
+- Storybook: ?path=/docs/components-icons--docs
+- Figma node: 3051:11902
+- When to use:
+  - Use Icons when the contract summary applies: Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Image
+Aspect-aware image (Composition guide).
+- Storybook: ?path=/docs/components-image--docs
+- Figma node: 3051:11901
+- When to use:
+  - Use Image when the contract summary applies: Aspect-aware image (Composition guide).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### MenuItem
+Menu row (default / disabled).
+- Storybook: ?path=/docs/components-menuitem--docs
+- Figma node: 9762:743
+- When to use:
+  - Use MenuItem when the contract summary applies: Menu row (default / disabled).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Tag
+Compact status or category chips.
+- Storybook: ?path=/docs/components-tag--docs
+- Figma node: 56:8830
+- When to use:
+  - Use Tag when the contract summary applies: Compact status or category chips.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### TextLink
+Inline text actions and navigation affordances.
+- Storybook: ?path=/docs/components-textlink--docs
+- Figma node: 2087:8483
+- When to use:
+  - Use TextLink when the contract summary applies: Inline text actions and navigation affordances.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Tooltip
+Short contextual tip (placement).
+- Storybook: ?path=/docs/components-tooltip--docs
+- Figma node: 315:32700
+- When to use:
+  - Use Tooltip when the contract summary applies: Short contextual tip (placement).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+## Molecules
+
+### Accordion
+Expand/collapse disclosure lists. Parent owns width.
+- Storybook: ?path=/docs/components-accordion--docs
+- Figma node: 7753:4779
+- When to use:
+  - Use Accordion when the contract summary applies: Expand/collapse disclosure lists. Parent owns width.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### ButtonGroup
+Align primary / secondary actions in forms and dialogs.
+- Storybook: ?path=/docs/components-buttongroup--docs
+- Figma node: 2072:9432
+- When to use:
+  - Use ButtonGroup when the contract summary applies: Align primary / secondary actions in forms and dialogs.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Calendar
+Month grid for day or range selection; pairs with DatePickerField.
+- Storybook: ?path=/docs/components-calendar--docs
+- Figma node: 4333:9262
+- When to use:
+  - Use Calendar when the contract summary applies: Month grid for day or range selection; pairs with DatePickerField.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Card
+Asset × Variant × Direction content surface.
+- Storybook: ?path=/docs/components-card--docs
+- Figma node: 2142:11380
+- When to use:
+  - Use Card when the contract summary applies: Asset × Variant × Direction content surface.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### CheckboxField
+Binary or indeterminate choices with label.
+- Storybook: ?path=/docs/components-checkboxfield--docs
+- Figma node: 9762:1441
+- When to use:
+  - Use CheckboxField when the contract summary applies: Binary or indeterminate choices with label.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### DateInputField
+Native date entry with field chrome.
+- Storybook: ?path=/docs/components-dateinputfield--docs
+- Figma node: 4302:7505
+- When to use:
+  - Use DateInputField when the contract summary applies: Native date entry with field chrome.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### DatePickerField
+Date trigger paired with Calendar.
+- Storybook: ?path=/docs/components-datepickerfield--docs
+- Figma node: 4300:6892
+- When to use:
+  - Use DatePickerField when the contract summary applies: Date trigger paired with Calendar.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Dialog
+Modal overlay (card) or mobile bottom sheet.
+- Storybook: ?path=/docs/components-dialog--docs
+- Figma node: 192:31534
+- When to use:
+  - Use Dialog when the contract summary applies: Modal overlay (card) or mobile bottom sheet.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### InputField
+Single-line text field with label, optional description, and error message.
+- Storybook: ?path=/docs/components-inputfield--docs
+- Figma node: 2136:2263
+- When to use:
+  - Collect short free text (name, email, search query companion).
+  - Pair with SelectField/TextareaField in forms.
+- When not to:
+  - Use TextareaField for multi-line copy.
+  - Use Search when the control is a sitewide search pattern.
+
+### Menu
+Composed menu surface.
+- Storybook: ?path=/docs/components-menu--docs
+- Figma node: 9762:720
+- When to use:
+  - Use Menu when the contract summary applies: Composed menu surface.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Notification
+Message or alert callout.
+- Storybook: ?path=/docs/components-notification--docs
+- Figma node: 124:8256
+- When to use:
+  - Use Notification when the contract summary applies: Message or alert callout.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Pagination
+Page list with previous / next.
+- Storybook: ?path=/docs/components-pagination--docs
+- Figma node: 9762:899
+- When to use:
+  - Use Pagination when the contract summary applies: Page list with previous / next.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### RadioField
+Exclusive choice in a group (shared name).
+- Storybook: ?path=/docs/components-radiofield--docs
+- Figma node: 9762:1412
+- When to use:
+  - Use RadioField when the contract summary applies: Exclusive choice in a group (shared name).
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Search
+Search field with placeholder / filled states.
+- Storybook: ?path=/docs/components-search--docs
+- Figma node: 2236:14989
+- When to use:
+  - Use Search when the contract summary applies: Search field with placeholder / filled states.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### SelectField
+Native select with SDS field styling.
+- Storybook: ?path=/docs/components-selectfield--docs
+- Figma node: 2136:2336
+- When to use:
+  - Use SelectField when the contract summary applies: Native select with SDS field styling.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### SliderField
+Numeric range control.
+- Storybook: ?path=/docs/components-sliderfield--docs
+- Figma node: 589:17676
+- When to use:
+  - Use SliderField when the contract summary applies: Numeric range control.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### SwitchField
+On/off settings (role="switch").
+- Storybook: ?path=/docs/components-switchfield--docs
+- Figma node: 9762:1902
+- When to use:
+  - Use SwitchField when the contract summary applies: On/off settings (role="switch").
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Tabs
+Tabbed content switching.
+- Storybook: ?path=/docs/components-tabs--docs
+- Figma node: 3729:13362
+- When to use:
+  - Use Tabs when the contract summary applies: Tabbed content switching.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### TextareaField
+Multi-line text with the same field chrome.
+- Storybook: ?path=/docs/components-textareafield--docs
+- Figma node: 9762:3088
+- When to use:
+  - Use TextareaField when the contract summary applies: Multi-line text with the same field chrome.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+## Organisms
+
+### Footer
+Page footer chrome.
+- Storybook: ?path=/docs/components-footer--docs
+- Figma node: 321:11357
+- When to use:
+  - Use Footer when the contract summary applies: Page footer chrome.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.
+
+### Header
+Site chrome with brand, navigation, auth actions, and a mobile open menu.
+- Storybook: ?path=/docs/components-header--docs
+- Figma node: 2287:22651
+- When to use:
+  - Top-of-page product chrome on marketing or app shells.
+  - Compose with Patterns Header / Recipes chrome demos.
+- When not to:
+  - Do not use inside dense app toolbars — prefer Navigation alone.
+  - Do not nest multiple Headers on one page.
+
+### Navigation
+Pill / link navigation lists.
+- Storybook: ?path=/docs/components-navigation--docs
+- Figma node: 2194:14984
+- When to use:
+  - Use Navigation when the contract summary applies: Pill / link navigation lists.
+- When not to:
+  - Do not invent one-off variants outside the contracted props.

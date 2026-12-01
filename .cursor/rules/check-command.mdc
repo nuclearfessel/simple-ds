@@ -17,7 +17,7 @@ From the repo root, run `npm run check` with **no lanes skipped**:
 
 1. **Contracts** - `check:contracts`
 2. **Token lint** - `check:lint-tokens`
-3. **Documentation checks** - `check:docs` (includes contract `docs.*` guidance + MeasuredHome / ComponentDocPage wiring)
+3. **Documentation checks** - `check:docs` (includes contract `docs.*` guidance, MeasuredHome / ComponentDocPage wiring, and generated `llms.txt` / `simple-ds.json` agent catalog)
 4. **Storybook links / axes** - `check:storybook-links` (includes Components / Patterns / Recipes sidebars: Overview pinned, remaining titles alphabetical — no hand-maintained order lists)
 5. **Interactions** - `check:interactions` (Playwright + a11y, including Get started / Introduction docs smoke)
 6. **System Status** - `check:system-status` (rewrites `src/system/system-status.snapshot.json` and `src/system/metrics/latest.{json,ts}` so Storybook **System Status**, **Introduction** MeasuredHome, and per-component SurfaceStatusBanner reflect this gate)

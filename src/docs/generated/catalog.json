@@ -1,0 +1,2650 @@
+{
+  "name": "Simple DS",
+  "generatedBy": "scripts/docs/generate-from-contracts.mjs",
+  "generatedAt": "2026-12-01T20:21:22.040Z",
+  "package": "@nuclearfessel/simple-ds",
+  "tokensPackage": "@nuclearfessel/simple-ds-tokens",
+  "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
+  "foundationsFileKey": "tb6xrgqtemqZobLxnZw1Dd",
+  "count": 33,
+  "taxonomyOrder": [
+    "atom",
+    "molecule",
+    "organism"
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "taxonomy": "atom",
+      "summary": "Primary actions. Variants Primary / Neutral / Subtle; sizes Medium / Small.",
+      "storybookTitle": "Components/Button",
+      "figmaNodeId": "4185:3778",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-button--docs",
+      "docs": {
+        "summary": "Primary product actions. Use variants to match emphasis; sizes Medium and Small.",
+        "whenToUse": [
+          "Trigger the main action on a surface (submit, save, continue).",
+          "Pair with IconButton when the action is icon-only."
+        ],
+        "whenNotToUse": [
+          "Do not use for in-page navigation — prefer TextLink or Navigation.",
+          "Do not stack many primary Buttons; one primary per region."
+        ],
+        "related": [
+          "ButtonGroup",
+          "IconButton",
+          "ButtonDanger",
+          "Guidelines/Composition"
+        ]
+      },
+      "props": [
+        {
+          "name": "variant",
+          "values": [
+            "primary",
+            "neutral",
+            "subtle"
+          ],
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "size",
+          "values": [
+            "medium",
+            "small"
+          ],
+          "omit": false,
+          "pairWith": "size"
+        },
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "hasIconStart",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIconStart"
+        },
+        {
+          "name": "hasIconEnd",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIconEnd"
+        },
+        {
+          "name": "iconStartName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconStartName"
+        },
+        {
+          "name": "iconEndName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconEndName"
+        },
+        {
+          "name": "iconStart",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "iconEnd",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "type",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "ButtonDanger",
+      "taxonomy": "atom",
+      "summary": "Destructive confirms (delete, revoke). Use sparingly.",
+      "storybookTitle": "Components/ButtonDanger",
+      "figmaNodeId": "185:852",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-buttondanger--docs",
+      "docs": {
+        "summary": "Destructive confirms (delete, revoke). Use sparingly.",
+        "whenToUse": [
+          "Use ButtonDanger when the contract summary applies: Destructive confirms (delete, revoke). Use sparingly."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "variant",
+          "values": [
+            "primary",
+            "subtle"
+          ],
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "size",
+          "values": [
+            "medium",
+            "small"
+          ],
+          "omit": false,
+          "pairWith": "size"
+        },
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "hasIconStart",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIconStart"
+        },
+        {
+          "name": "hasIconEnd",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIconEnd"
+        },
+        {
+          "name": "iconStartName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconStartName"
+        },
+        {
+          "name": "iconEndName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconEndName"
+        },
+        {
+          "name": "iconStart",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "iconEnd",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "type",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Flex",
+      "taxonomy": "atom",
+      "summary": "Responsive flex container (Composition guide).",
+      "storybookTitle": "Components/Flex",
+      "figmaNodeId": "3051:11887",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-flex--docs",
+      "docs": {
+        "summary": "Responsive flex container (Composition guide).",
+        "whenToUse": [
+          "Use Flex when the contract summary applies: Responsive flex container (Composition guide)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "grid",
+          "values": [
+            "auto",
+            "quarter",
+            "third",
+            "half"
+          ],
+          "omit": false,
+          "pairWith": "grid"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "FlexItem",
+      "taxonomy": "atom",
+      "summary": "Explicit flex child span.",
+      "storybookTitle": "Components/FlexItem",
+      "figmaNodeId": "3051:11890",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-flexitem--docs",
+      "docs": {
+        "summary": "Explicit flex child span.",
+        "whenToUse": [
+          "Use FlexItem when the contract summary applies: Explicit flex child span."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "span",
+          "values": [
+            "minor",
+            "major",
+            "half",
+            "full"
+          ],
+          "omit": false,
+          "pairWith": "Span"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "IconButton",
+      "taxonomy": "atom",
+      "summary": "Icon-only actions. Always pass an accessible name (aria-label).",
+      "storybookTitle": "Components/IconButton",
+      "figmaNodeId": "11:11508",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-iconbutton--docs",
+      "docs": {
+        "summary": "Icon-only actions. Always pass an accessible name (aria-label).",
+        "whenToUse": [
+          "Use IconButton when the contract summary applies: Icon-only actions. Always pass an accessible name (aria-label)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "variant",
+          "values": [
+            "primary",
+            "neutral",
+            "subtle"
+          ],
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "size",
+          "values": [
+            "medium",
+            "small"
+          ],
+          "omit": false,
+          "pairWith": "size"
+        },
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "iconName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconName"
+        },
+        {
+          "name": "icon",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "aria-label",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "type",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Icons",
+      "taxonomy": "atom",
+      "summary": "Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.",
+      "storybookTitle": "Components/Icons",
+      "figmaNodeId": "3051:11902",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-icons--docs",
+      "docs": {
+        "summary": "Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.",
+        "whenToUse": [
+          "Use Icons when the contract summary applies: Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "size",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "strokeWidth",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "Image",
+      "taxonomy": "atom",
+      "summary": "Aspect-aware image (Composition guide).",
+      "storybookTitle": "Components/Image",
+      "figmaNodeId": "3051:11901",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-image--docs",
+      "docs": {
+        "summary": "Aspect-aware image (Composition guide).",
+        "whenToUse": [
+          "Use Image when the contract summary applies: Aspect-aware image (Composition guide)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "aspect",
+          "values": [
+            "1-1",
+            "16-9",
+            "4-3",
+            "fill",
+            "natural"
+          ],
+          "omit": false,
+          "pairWith": "aspect"
+        },
+        {
+          "name": "alt",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "src",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "MenuItem",
+      "taxonomy": "atom",
+      "summary": "Menu row (default / disabled).",
+      "storybookTitle": "Components/MenuItem",
+      "figmaNodeId": "9762:743",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-menuitem--docs",
+      "docs": {
+        "summary": "Menu row (default / disabled).",
+        "whenToUse": [
+          "Use MenuItem when the contract summary applies: Menu row (default / disabled)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "hasDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "shortcut",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "hasShortcut",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasShortcut"
+        },
+        {
+          "name": "hasIcon",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIcon"
+        },
+        {
+          "name": "iconName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconName"
+        },
+        {
+          "name": "icon",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Tag",
+      "taxonomy": "atom",
+      "summary": "Compact status or category chips.",
+      "storybookTitle": "Components/Tag",
+      "figmaNodeId": "56:8830",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-tag--docs",
+      "docs": {
+        "summary": "Compact status or category chips.",
+        "whenToUse": [
+          "Use Tag when the contract summary applies: Compact status or category chips."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "scheme",
+          "values": [
+            "brand",
+            "neutral",
+            "positive",
+            "danger",
+            "warning"
+          ],
+          "omit": false,
+          "pairWith": "scheme"
+        },
+        {
+          "name": "variant",
+          "values": [
+            "primary",
+            "secondary"
+          ],
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "removable",
+          "values": null,
+          "omit": false,
+          "pairWith": "Removable"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onRemove",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "hover"
+      ]
+    },
+    {
+      "name": "TextLink",
+      "taxonomy": "atom",
+      "summary": "Inline text actions and navigation affordances.",
+      "storybookTitle": "Components/TextLink",
+      "figmaNodeId": "2087:8483",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-textlink--docs",
+      "docs": {
+        "summary": "Inline text actions and navigation affordances.",
+        "whenToUse": [
+          "Use TextLink when the contract summary applies: Inline text actions and navigation affordances."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "Text"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "href",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "taxonomy": "atom",
+      "summary": "Short contextual tip (placement).",
+      "storybookTitle": "Components/Tooltip",
+      "figmaNodeId": "315:32700",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-tooltip--docs",
+      "docs": {
+        "summary": "Short contextual tip (placement).",
+        "whenToUse": [
+          "Use Tooltip when the contract summary applies: Short contextual tip (placement)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "placement",
+          "values": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "omit": false,
+          "pairWith": "placement"
+        },
+        {
+          "name": "title",
+          "values": null,
+          "omit": false,
+          "pairWith": "title"
+        },
+        {
+          "name": "body",
+          "values": null,
+          "omit": false,
+          "pairWith": "body"
+        },
+        {
+          "name": "hasBody",
+          "values": null,
+          "omit": false,
+          "pairWith": "Has Body"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "hover"
+      ]
+    },
+    {
+      "name": "Accordion",
+      "taxonomy": "molecule",
+      "summary": "Expand/collapse disclosure lists. Parent owns width.",
+      "storybookTitle": "Components/Accordion",
+      "figmaNodeId": "7753:4779",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-accordion--docs",
+      "docs": {
+        "summary": "Expand/collapse disclosure lists. Parent owns width.",
+        "whenToUse": [
+          "Use Accordion when the contract summary applies: Expand/collapse disclosure lists. Parent owns width."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "title",
+          "values": null,
+          "omit": false,
+          "pairWith": "title"
+        },
+        {
+          "name": "content",
+          "values": null,
+          "omit": false,
+          "pairWith": "Content"
+        },
+        {
+          "name": "items",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "allowMultiple",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultOpenIndexes",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "ButtonGroup",
+      "taxonomy": "molecule",
+      "summary": "Align primary / secondary actions in forms and dialogs.",
+      "storybookTitle": "Components/ButtonGroup",
+      "figmaNodeId": "2072:9432",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-buttongroup--docs",
+      "docs": {
+        "summary": "Align primary / secondary actions in forms and dialogs.",
+        "whenToUse": [
+          "Use ButtonGroup when the contract summary applies: Align primary / secondary actions in forms and dialogs."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "align",
+          "values": [
+            "justify",
+            "start",
+            "end",
+            "center",
+            "stack"
+          ],
+          "omit": false,
+          "pairWith": "align"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "Calendar",
+      "taxonomy": "molecule",
+      "summary": "Month grid for day or range selection; pairs with DatePickerField.",
+      "storybookTitle": "Components/Calendar",
+      "figmaNodeId": "4333:9262",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-calendar--docs",
+      "docs": {
+        "summary": "Month grid for day or range selection; pairs with DatePickerField.",
+        "whenToUse": [
+          "Use Calendar when the contract summary applies: Month grid for day or range selection; pairs with DatePickerField."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "month",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "rangeEnd",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onSelect",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onMonthChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Card",
+      "taxonomy": "molecule",
+      "summary": "Asset × Variant × Direction content surface.",
+      "storybookTitle": "Components/Card",
+      "figmaNodeId": "2142:11380",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-card--docs",
+      "docs": {
+        "summary": "Asset × Variant × Direction content surface.",
+        "whenToUse": [
+          "Use Card when the contract summary applies: Asset × Variant × Direction content surface."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "heading",
+          "values": null,
+          "omit": false,
+          "pairWith": "heading"
+        },
+        {
+          "name": "body",
+          "values": null,
+          "omit": false,
+          "pairWith": "body"
+        },
+        {
+          "name": "assetType",
+          "values": null,
+          "omit": false,
+          "pairWith": "assetType"
+        },
+        {
+          "name": "variant",
+          "values": null,
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "direction",
+          "values": null,
+          "omit": false,
+          "pairWith": "direction"
+        },
+        {
+          "name": "iconTrue",
+          "values": null,
+          "omit": false,
+          "pairWith": "IconTrue"
+        },
+        {
+          "name": "iconName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconName"
+        },
+        {
+          "name": "showButton",
+          "values": null,
+          "omit": false,
+          "pairWith": "Button"
+        },
+        {
+          "name": "icon",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "image",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "buttonLabel",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "secondaryButtonLabel",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "CheckboxField",
+      "taxonomy": "molecule",
+      "summary": "Binary or indeterminate choices with label.",
+      "storybookTitle": "Components/CheckboxField",
+      "figmaNodeId": "9762:1441",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-checkboxfield--docs",
+      "docs": {
+        "summary": "Binary or indeterminate choices with label.",
+        "whenToUse": [
+          "Use CheckboxField when the contract summary applies: Binary or indeterminate choices with label."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "unchecked",
+            "checked",
+            "indeterminate"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "checked",
+        "indeterminate",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "DateInputField",
+      "taxonomy": "molecule",
+      "summary": "Native date entry with field chrome.",
+      "storybookTitle": "Components/DateInputField",
+      "figmaNodeId": "4302:7505",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-dateinputfield--docs",
+      "docs": {
+        "summary": "Native date entry with field chrome.",
+        "whenToUse": [
+          "Use DateInputField when the contract summary applies: Native date entry with field chrome."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "showError",
+          "values": null,
+          "omit": false,
+          "pairWith": "showError"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "error",
+          "values": null,
+          "omit": false,
+          "pairWith": "error"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "error"
+      ]
+    },
+    {
+      "name": "DatePickerField",
+      "taxonomy": "molecule",
+      "summary": "Date trigger paired with Calendar.",
+      "storybookTitle": "Components/DatePickerField",
+      "figmaNodeId": "4300:6892",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-datepickerfield--docs",
+      "docs": {
+        "summary": "Date trigger paired with Calendar.",
+        "whenToUse": [
+          "Use DatePickerField when the contract summary applies: Date trigger paired with Calendar."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "showError",
+          "values": null,
+          "omit": false,
+          "pairWith": "showError"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "error",
+          "values": null,
+          "omit": false,
+          "pairWith": "error"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "error"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "taxonomy": "molecule",
+      "summary": "Modal overlay (card) or mobile bottom sheet.",
+      "storybookTitle": "Components/Dialog",
+      "figmaNodeId": "192:31534",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-dialog--docs",
+      "docs": {
+        "summary": "Modal overlay (card) or mobile bottom sheet.",
+        "whenToUse": [
+          "Use Dialog when the contract summary applies: Modal overlay (card) or mobile bottom sheet."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "type",
+          "values": [
+            "card",
+            "bottomSheet"
+          ],
+          "omit": false,
+          "pairWith": "Type"
+        },
+        {
+          "name": "open",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "title",
+          "values": null,
+          "omit": false,
+          "pairWith": "heading"
+        },
+        {
+          "name": "dismissible",
+          "values": null,
+          "omit": false,
+          "pairWith": "Dismissible"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onClose",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "contained",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "InputField",
+      "taxonomy": "molecule",
+      "summary": "Single-line text with label, description, and error.",
+      "storybookTitle": "Components/InputField",
+      "figmaNodeId": "2136:2263",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-inputfield--docs",
+      "docs": {
+        "summary": "Single-line text field with label, optional description, and error message.",
+        "whenToUse": [
+          "Collect short free text (name, email, search query companion).",
+          "Pair with SelectField/TextareaField in forms."
+        ],
+        "whenNotToUse": [
+          "Use TextareaField for multi-line copy.",
+          "Use Search when the control is a sitewide search pattern."
+        ],
+        "related": [
+          "TextareaField",
+          "SelectField",
+          "Search",
+          "Recipes/Register"
+        ]
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "showError",
+          "values": null,
+          "omit": false,
+          "pairWith": "showError"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "error",
+          "values": null,
+          "omit": false,
+          "pairWith": "error"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "type",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "error"
+      ]
+    },
+    {
+      "name": "Menu",
+      "taxonomy": "molecule",
+      "summary": "Composed menu surface.",
+      "storybookTitle": "Components/Menu",
+      "figmaNodeId": "9762:720",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-menu--docs",
+      "docs": {
+        "summary": "Composed menu surface.",
+        "whenToUse": [
+          "Use Menu when the contract summary applies: Composed menu surface."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Notification",
+      "taxonomy": "molecule",
+      "summary": "Message or alert callout.",
+      "storybookTitle": "Components/Notification",
+      "figmaNodeId": "124:8256",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-notification--docs",
+      "docs": {
+        "summary": "Message or alert callout.",
+        "whenToUse": [
+          "Use Notification when the contract summary applies: Message or alert callout."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "variant",
+          "values": [
+            "message",
+            "alert"
+          ],
+          "omit": false,
+          "pairWith": "variant"
+        },
+        {
+          "name": "dismissible",
+          "values": null,
+          "omit": false,
+          "pairWith": "Dismissible"
+        },
+        {
+          "name": "hasIcon",
+          "values": null,
+          "omit": false,
+          "pairWith": "hasIcon"
+        },
+        {
+          "name": "iconName",
+          "values": null,
+          "omit": false,
+          "pairWith": "iconName"
+        },
+        {
+          "name": "icon",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "hasButton",
+          "values": null,
+          "omit": false,
+          "pairWith": "Has Button"
+        },
+        {
+          "name": "title",
+          "values": null,
+          "omit": false,
+          "pairWith": "title"
+        },
+        {
+          "name": "body",
+          "values": null,
+          "omit": false,
+          "pairWith": "body"
+        },
+        {
+          "name": "buttonLabel",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onDismiss",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onButtonClick",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "taxonomy": "molecule",
+      "summary": "Page list with previous / next.",
+      "storybookTitle": "Components/Pagination",
+      "figmaNodeId": "9762:899",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-pagination--docs",
+      "docs": {
+        "summary": "Page list with previous / next.",
+        "whenToUse": [
+          "Use Pagination when the contract summary applies: Page list with previous / next."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "current",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "total",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "hover"
+      ]
+    },
+    {
+      "name": "RadioField",
+      "taxonomy": "molecule",
+      "summary": "Exclusive choice in a group (shared name).",
+      "storybookTitle": "Components/RadioField",
+      "figmaNodeId": "9762:1412",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-radiofield--docs",
+      "docs": {
+        "summary": "Exclusive choice in a group (shared name).",
+        "whenToUse": [
+          "Use RadioField when the contract summary applies: Exclusive choice in a group (shared name)."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "checked",
+            "unchecked"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "checked",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "Search",
+      "taxonomy": "molecule",
+      "summary": "Search field with placeholder / filled states.",
+      "storybookTitle": "Components/Search",
+      "figmaNodeId": "2236:14989",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-search--docs",
+      "docs": {
+        "summary": "Search field with placeholder / filled states.",
+        "whenToUse": [
+          "Use Search when the contract summary applies: Search field with placeholder / filled states."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "placeholder",
+          "values": null,
+          "omit": false,
+          "pairWith": "value"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onClear",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "type",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "SelectField",
+      "taxonomy": "molecule",
+      "summary": "Native select with SDS field styling.",
+      "storybookTitle": "Components/SelectField",
+      "figmaNodeId": "2136:2336",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-selectfield--docs",
+      "docs": {
+        "summary": "Native select with SDS field styling.",
+        "whenToUse": [
+          "Use SelectField when the contract summary applies: Native select with SDS field styling."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "showError",
+          "values": null,
+          "omit": false,
+          "pairWith": "showError"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "error",
+          "values": null,
+          "omit": false,
+          "pairWith": "error"
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "error"
+      ]
+    },
+    {
+      "name": "SliderField",
+      "taxonomy": "molecule",
+      "summary": "Numeric range control.",
+      "storybookTitle": "Components/SliderField",
+      "figmaNodeId": "589:17676",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-sliderfield--docs",
+      "docs": {
+        "summary": "Numeric range control.",
+        "whenToUse": [
+          "Use SliderField when the contract summary applies: Numeric range control."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "prefix",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "min",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "max",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "step",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "SwitchField",
+      "taxonomy": "molecule",
+      "summary": "On/off settings (role=\"switch\").",
+      "storybookTitle": "Components/SwitchField",
+      "figmaNodeId": "9762:1902",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-switchfield--docs",
+      "docs": {
+        "summary": "On/off settings (role=\"switch\").",
+        "whenToUse": [
+          "Use SwitchField when the contract summary applies: On/off settings (role=\"switch\")."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "checked",
+            "unchecked"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "checked",
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "taxonomy": "molecule",
+      "summary": "Tabbed content switching.",
+      "storybookTitle": "Components/Tabs",
+      "figmaNodeId": "3729:13362",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-tabs--docs",
+      "docs": {
+        "summary": "Tabbed content switching.",
+        "whenToUse": [
+          "Use Tabs when the contract summary applies: Tabbed content switching."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "items",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "selectedIndex",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultSelectedIndex",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onSelectedIndexChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "children",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible"
+      ]
+    },
+    {
+      "name": "TextareaField",
+      "taxonomy": "molecule",
+      "summary": "Multi-line text with the same field chrome.",
+      "storybookTitle": "Components/TextareaField",
+      "figmaNodeId": "9762:3088",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-textareafield--docs",
+      "docs": {
+        "summary": "Multi-line text with the same field chrome.",
+        "whenToUse": [
+          "Use TextareaField when the contract summary applies: Multi-line text with the same field chrome."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "disabled",
+          "values": null,
+          "omit": false,
+          "pairWith": "State"
+        },
+        {
+          "name": "valueType",
+          "values": [
+            "placeholder",
+            "filled"
+          ],
+          "omit": false,
+          "pairWith": "valueType"
+        },
+        {
+          "name": "showError",
+          "values": null,
+          "omit": false,
+          "pairWith": "showError"
+        },
+        {
+          "name": "label",
+          "values": null,
+          "omit": false,
+          "pairWith": "label"
+        },
+        {
+          "name": "description",
+          "values": null,
+          "omit": false,
+          "pairWith": "description"
+        },
+        {
+          "name": "error",
+          "values": null,
+          "omit": false,
+          "pairWith": "error"
+        },
+        {
+          "name": "showLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "showLabel"
+        },
+        {
+          "name": "showDescription",
+          "values": null,
+          "omit": false,
+          "pairWith": "showDescription"
+        },
+        {
+          "name": "value",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultValue",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "onChange",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "name",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "id",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "rows",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "disabled",
+        "focus-visible",
+        "error"
+      ]
+    },
+    {
+      "name": "Footer",
+      "taxonomy": "organism",
+      "summary": "Page footer chrome.",
+      "storybookTitle": "Components/Footer",
+      "figmaNodeId": "321:11357",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-footer--docs",
+      "docs": {
+        "summary": "Page footer chrome.",
+        "whenToUse": [
+          "Use Footer when the contract summary applies: Page footer chrome."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "brand",
+          "values": null,
+          "omit": false,
+          "pairWith": "Brand"
+        },
+        {
+          "name": "columns",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "Header",
+      "taxonomy": "organism",
+      "summary": "Page header chrome.",
+      "storybookTitle": "Components/Header",
+      "figmaNodeId": "2287:22651",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-header--docs",
+      "docs": {
+        "summary": "Site chrome with brand, navigation, auth actions, and a mobile open menu.",
+        "whenToUse": [
+          "Top-of-page product chrome on marketing or app shells.",
+          "Compose with Patterns Header / Recipes chrome demos."
+        ],
+        "whenNotToUse": [
+          "Do not use inside dense app toolbars — prefer Navigation alone.",
+          "Do not nest multiple Headers on one page."
+        ],
+        "related": [
+          "Navigation",
+          "Footer",
+          "IconButton",
+          "Button",
+          "Patterns/Header"
+        ]
+      },
+      "props": [
+        {
+          "name": "brand",
+          "values": null,
+          "omit": false,
+          "pairWith": "Brand"
+        },
+        {
+          "name": "signInLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "Sign in"
+        },
+        {
+          "name": "signUpLabel",
+          "values": null,
+          "omit": false,
+          "pairWith": "Sign up"
+        },
+        {
+          "name": "navItems",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "defaultOpen",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": []
+    },
+    {
+      "name": "Navigation",
+      "taxonomy": "organism",
+      "summary": "Pill / link navigation lists.",
+      "storybookTitle": "Components/Navigation",
+      "figmaNodeId": "2194:14984",
+      "figmaSource": "figma",
+      "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
+      "docsHref": "?path=/docs/components-navigation--docs",
+      "docs": {
+        "summary": "Pill / link navigation lists.",
+        "whenToUse": [
+          "Use Navigation when the contract summary applies: Pill / link navigation lists."
+        ],
+        "whenNotToUse": [
+          "Do not invent one-off variants outside the contracted props."
+        ],
+        "related": []
+      },
+      "props": [
+        {
+          "name": "direction",
+          "values": [
+            "row",
+            "column"
+          ],
+          "omit": false,
+          "pairWith": "direction"
+        },
+        {
+          "name": "links",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        },
+        {
+          "name": "className",
+          "values": null,
+          "omit": true,
+          "pairWith": null
+        }
+      ],
+      "behaviors": [
+        "focus-visible",
+        "hover"
+      ]
+    }
+  ]
+}
