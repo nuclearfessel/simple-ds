@@ -163,32 +163,36 @@ export function Calendar({
           onClick={() => shiftMonth(-1)}
         />
         <div className="sds-calendar__selects">
-          <select
-            className="sds-calendar__select"
-            aria-label="Month"
-            disabled={disabled}
-            value={view.getMonth()}
-            onChange={(event) => setMonthIndex(Number(event.target.value))}
-          >
-            {MONTHS.map((label, index) => (
-              <option key={label} value={index}>
-                {MONTH_SHORT[index]}
-              </option>
-            ))}
-          </select>
-          <select
-            className="sds-calendar__select"
-            aria-label="Year"
-            disabled={disabled}
-            value={view.getFullYear()}
-            onChange={(event) => setYear(Number(event.target.value))}
-          >
-            {yearOptions.map((year) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
+          <div className="sds-calendar__select-wrap">
+            <select
+              className="sds-calendar__select"
+              aria-label="Month"
+              disabled={disabled}
+              value={view.getMonth()}
+              onChange={(event) => setMonthIndex(Number(event.target.value))}
+            >
+              {MONTHS.map((label, index) => (
+                <option key={label} value={index}>
+                  {MONTH_SHORT[index]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="sds-calendar__select-wrap">
+            <select
+              className="sds-calendar__select"
+              aria-label="Year"
+              disabled={disabled}
+              value={view.getFullYear()}
+              onChange={(event) => setYear(Number(event.target.value))}
+            >
+              {yearOptions.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <IconButton
           aria-label="Next month"
