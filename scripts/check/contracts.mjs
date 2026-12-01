@@ -76,6 +76,22 @@ function validateContractShape(contract, file) {
       if (!BEHAVIORS.has(b)) errors.push(`${file}: unknown behavior ${b}`)
     }
   }
+  const docs = contract.docs
+  if (!docs || typeof docs !== 'object') {
+    errors.push(`${file}: docs object required`)
+  } else {
+    if (typeof docs.summary !== 'string' || docs.summary.trim().length < 12) {
+      errors.push(`${file}: docs.summary must be at least 12 characters`)
+    }
+    for (const key of ['whenToUse', 'whenNotToUse', 'a11y', 'do', 'dont']) {
+      if (!Array.isArray(docs[key]) || docs[key].length < 1) {
+        errors.push(`${file}: docs.${key} must be a non-empty array`)
+      }
+    }
+    if (!Array.isArray(docs.related)) {
+      errors.push(`${file}: docs.related must be an array`)
+    }
+  }
   return errors
 }
 

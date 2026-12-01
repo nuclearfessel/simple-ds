@@ -203,6 +203,18 @@ function main() {
     fail('DocsContainer must render SurfaceStatusBanner on component Docs pages')
     failed++
   }
+  if (!docsContainer.includes('ComponentDocPage')) {
+    fail('DocsContainer must render ComponentDocPage guidance on component Docs pages')
+    failed++
+  }
+
+  for (const contract of contracts) {
+    const docs = contract.docs
+    if (!docs?.summary || !Array.isArray(docs.whenToUse) || docs.whenToUse.length < 1) {
+      fail(`${contract.name}: docs.summary + docs.whenToUse required`)
+      failed++
+    }
+  }
 
   if (failed === 0) {
     ok(`docs cross-links and Figma ids aligned (${contracts.length} components)`)

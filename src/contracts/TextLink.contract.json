@@ -47,5 +47,26 @@
   "behaviors": [
     "focus-visible",
     "hover"
-  ]
+  ],
+  "docs": {
+    "summary": "Inline text actions and navigation affordances.",
+    "whenToUse": [
+      "Use TextLink when the contract summary applies: Inline text actions and navigation affordances."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: focus-visible, hover. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

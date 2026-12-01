@@ -43,5 +43,26 @@
   "behaviors": [
     "focus-visible",
     "hover"
-  ]
+  ],
+  "docs": {
+    "summary": "Pill / link navigation lists.",
+    "whenToUse": [
+      "Use Navigation when the contract summary applies: Pill / link navigation lists."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: focus-visible, hover. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

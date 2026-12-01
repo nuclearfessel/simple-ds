@@ -4,7 +4,7 @@
   "title": "Simple DS component contract (source of truth)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "taxonomy", "summary", "figma", "storybook", "props", "behaviors"],
+  "required": ["name", "taxonomy", "summary", "figma", "storybook", "props", "behaviors", "docs"],
   "properties": {
     "name": {
       "type": "string",
@@ -110,6 +110,45 @@
         ]
       },
       "uniqueItems": true
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "whenToUse", "whenNotToUse", "a11y", "do", "dont", "related"],
+      "description": "Authored guidance for Storybook Component Docs (Altitude-style)",
+      "properties": {
+        "summary": { "type": "string", "minLength": 12 },
+        "whenToUse": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "whenNotToUse": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "a11y": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "do": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "dont": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 4 },
+          "minItems": 1
+        },
+        "related": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 },
+          "minItems": 0
+        }
+      }
     }
   }
 }

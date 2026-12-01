@@ -1,0 +1,75 @@
+.sds-component-doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  margin: 0 0 var(--space-800);
+  max-width: 48rem;
+  color: var(--text-default-default);
+  font-size: var(--scale-03);
+  line-height: var(--line-height-normal);
+}
+
+.sds-component-doc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+}
+
+.sds-component-doc__taxonomy {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-100) var(--space-200);
+  border-radius: var(--radius-100);
+  background: var(--background-default-secondary-default);
+  color: var(--text-default-secondary);
+  font-size: var(--scale-02);
+  font-weight: var(--weight-medium);
+}
+
+.sds-component-doc__summary {
+  margin: 0;
+  font-size: var(--scale-03);
+  color: var(--text-default-default);
+}
+
+.sds-component-doc h3 {
+  margin: 0 0 var(--space-200);
+  font-size: var(--scale-03);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.sds-component-doc ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.sds-component-doc li + li {
+  margin-top: var(--space-100);
+}
+
+.sds-component-doc__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-600);
+}
+
+.sds-component-doc__do {
+  border-left: 2px solid var(--border-positive-default);
+  padding-left: var(--space-300);
+  list-style: disc;
+}
+
+.sds-component-doc__dont {
+  border-left: 2px solid var(--border-danger-default);
+  padding-left: var(--space-300);
+  list-style: disc;
+}
+
+.sds-component-doc__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200) var(--space-400);
+  list-style: none;
+  padding: 0;
+}

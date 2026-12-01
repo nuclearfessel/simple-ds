@@ -68,5 +68,26 @@
   ],
   "behaviors": [
     "hover"
-  ]
+  ],
+  "docs": {
+    "summary": "Short contextual tip (placement).",
+    "whenToUse": [
+      "Use Tooltip when the contract summary applies: Short contextual tip (placement)."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: hover. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
+import { ComponentDocPage } from '../src/docs/ComponentDocPage'
 import { SurfaceStatusBanner } from '../src/docs/SurfaceStatusBanner'
 import { BackToTop } from './BackToTop'
 import { docsThemeForSds } from './theme'
@@ -106,6 +107,7 @@ export function DocsContainer(props: DocsContainerProps) {
     <>
       <StorybookDocsContainer {...rest} theme={docsThemeForSds(theme)}>
         {componentName ? <SurfaceStatusBanner name={componentName} /> : null}
+        {componentName ? <ComponentDocPage name={componentName} /> : null}
         {children}
       </StorybookDocsContainer>
       {showBackToTop ? <BackToTop /> : null}

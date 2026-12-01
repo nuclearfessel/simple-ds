@@ -129,5 +129,36 @@
     "disabled",
     "focus-visible",
     "hover"
-  ]
+  ],
+  "docs": {
+    "summary": "Primary product actions. Use variants to match emphasis; sizes Medium and Small.",
+    "whenToUse": [
+      "Trigger the main action on a surface (submit, save, continue).",
+      "Pair with IconButton when the action is icon-only."
+    ],
+    "whenNotToUse": [
+      "Do not use for in-page navigation — prefer TextLink or Navigation.",
+      "Do not stack many primary Buttons; one primary per region."
+    ],
+    "a11y": [
+      "Always provide a clear label (visible text or aria-label when icon-only via IconButton).",
+      "Disabled removes pointer events; keep focus order logical around it.",
+      "Focus-visible ring uses brand/default border tokens."
+    ],
+    "do": [
+      "Use Primary for the single strongest action.",
+      "Use Neutral/Subtle for secondary actions.",
+      "Keep labels short verbs (Save, Continue)."
+    ],
+    "dont": [
+      "Hard-code hex or px for chrome — use surface/text/border tokens.",
+      "Change outer size between hover/focus/disabled."
+    ],
+    "related": [
+      "ButtonGroup",
+      "IconButton",
+      "ButtonDanger",
+      "Guidelines/Composition"
+    ]
+  }
 }

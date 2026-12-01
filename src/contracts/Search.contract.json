@@ -107,5 +107,26 @@
   "behaviors": [
     "disabled",
     "focus-visible"
-  ]
+  ],
+  "docs": {
+    "summary": "Search field with placeholder / filled states.",
+    "whenToUse": [
+      "Use Search when the contract summary applies: Search field with placeholder / filled states."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: disabled, focus-visible. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

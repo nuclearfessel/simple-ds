@@ -94,5 +94,26 @@
     "checked",
     "indeterminate",
     "focus-visible"
-  ]
+  ],
+  "docs": {
+    "summary": "Binary or indeterminate choices with label.",
+    "whenToUse": [
+      "Use CheckboxField when the contract summary applies: Binary or indeterminate choices with label."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: disabled, checked, indeterminate, focus-visible. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

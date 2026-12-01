@@ -60,5 +60,35 @@
       }
     }
   ],
-  "behaviors": []
+  "behaviors": [],
+  "docs": {
+    "summary": "Site chrome with brand, navigation, auth actions, and a mobile open menu.",
+    "whenToUse": [
+      "Top-of-page product chrome on marketing or app shells.",
+      "Compose with Patterns Header / Recipes chrome demos."
+    ],
+    "whenNotToUse": [
+      "Do not use inside dense app toolbars — prefer Navigation alone.",
+      "Do not nest multiple Headers on one page."
+    ],
+    "a11y": [
+      "Menu toggle exposes aria-expanded and controls the mobile nav id.",
+      "Mobile open stacks nav and auth; keep focus order brand → toggle → links → auth."
+    ],
+    "do": [
+      "Desktop: pad 32. Mobile closed: pad 24, hide auth/nav.",
+      "Mobile open: vertical stack, gap 64, pad 32/24, auth buttons fill width."
+    ],
+    "dont": [
+      "Leave auth visible in the mobile closed bar.",
+      "Shift the closed bar height when toggling icons."
+    ],
+    "related": [
+      "Navigation",
+      "Footer",
+      "IconButton",
+      "Button",
+      "Patterns/Header"
+    ]
+  }
 }

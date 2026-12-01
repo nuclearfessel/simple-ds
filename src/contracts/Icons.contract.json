@@ -44,5 +44,26 @@
       }
     }
   ],
-  "behaviors": []
+  "behaviors": [],
+  "docs": {
+    "summary": "Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography.",
+    "whenToUse": [
+      "Use Icons when the contract summary applies: Icon catalog entry (Composition guide stub). Full glyph gallery: Foundations/Iconography."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Provide accessible names; keep focus-visible rings from tokens."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

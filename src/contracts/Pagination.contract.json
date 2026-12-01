@@ -48,5 +48,26 @@
     "disabled",
     "focus-visible",
     "hover"
-  ]
+  ],
+  "docs": {
+    "summary": "Page list with previous / next.",
+    "whenToUse": [
+      "Use Pagination when the contract summary applies: Page list with previous / next."
+    ],
+    "whenNotToUse": [
+      "Do not invent one-off variants outside the contracted props."
+    ],
+    "a11y": [
+      "Supports: disabled, focus-visible, hover. Keep labels and focus-visible rings."
+    ],
+    "do": [
+      "Follow Foundations tokens for color, space, and type.",
+      "Keep outer box metrics stable across states."
+    ],
+    "dont": [
+      "Hard-code colors or spacing outside tokens.",
+      "Bypass the contract props for published API."
+    ],
+    "related": []
+  }
 }

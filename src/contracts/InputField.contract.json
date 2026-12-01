@@ -140,5 +140,35 @@
     "disabled",
     "focus-visible",
     "error"
-  ]
+  ],
+  "docs": {
+    "summary": "Single-line text field with label, optional description, and error message.",
+    "whenToUse": [
+      "Collect short free text (name, email, search query companion).",
+      "Pair with SelectField/TextareaField in forms."
+    ],
+    "whenNotToUse": [
+      "Use TextareaField for multi-line copy.",
+      "Use Search when the control is a sitewide search pattern."
+    ],
+    "a11y": [
+      "Label is required and associated with the control.",
+      "Surface errors in text, not color alone.",
+      "Disabled and error states keep the control box size stable."
+    ],
+    "do": [
+      "Indent description under the label row.",
+      "Use semantic border/text tokens for error."
+    ],
+    "dont": [
+      "Omit the label for placeholder-only fields.",
+      "Animate layout when error text mounts."
+    ],
+    "related": [
+      "TextareaField",
+      "SelectField",
+      "Search",
+      "Recipes/Register"
+    ]
+  }
 }
