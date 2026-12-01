@@ -56,64 +56,66 @@ export const iconSizes = Object.entries(tokens.Icon)
   })
 
 export const typeFamilies = [
-  { name: 'family-sans', cssVar: '--family-sans', value: tokens['Family Sans'] },
-  { name: 'family-serif', cssVar: '--family-serif', value: tokens['Family Serif'] },
-  { name: 'family-mono', cssVar: '--family-mono', value: tokens['Family Mono'] },
+  { name: 'family-sans', cssVar: '--family-sans', value: tokens.Family.Sans },
+  { name: 'family-serif', cssVar: '--family-serif', value: tokens.Family.Serif },
+  { name: 'family-mono', cssVar: '--family-mono', value: tokens.Family.Mono },
 ]
 
 export const typeScale = Array.from({ length: 10 }, (_, i) => {
   const n = String(i + 1).padStart(2, '0')
-  const key = `Scale ${n}` as keyof typeof tokens
+  const value = tokens.Scale[n as keyof typeof tokens.Scale]
   return {
     name: `scale-${n}`,
     cssVar: `--scale-${n}`,
-    value: String(tokens[key]),
+    value: String(value),
   }
 })
 
 export const typeWeights = [
-  ['thin', tokens['Weight Thin']],
-  ['extra-light', tokens['Weight Extra Light']],
-  ['light', tokens['Weight Light']],
-  ['regular', tokens['Weight Regular']],
-  ['medium', tokens['Weight Medium']],
-  ['semibold', tokens['Weight Semibold']],
-  ['bold', tokens['Weight Bold']],
-  ['extra-bold', tokens['Weight Extra Bold']],
-  ['black', tokens['Weight Black']],
+  ['thin', tokens.Weight.Thin],
+  ['extra-light', tokens.Weight['Extra Light']],
+  ['light', tokens.Weight.Light],
+  ['regular', tokens.Weight.Regular],
+  ['medium', tokens.Weight.Medium],
+  ['semibold', tokens.Weight.Semibold],
+  ['bold', tokens.Weight.Bold],
+  ['extra-bold', tokens.Weight['Extra Bold']],
+  ['black', tokens.Weight.Black],
 ].map(([name, value]) => ({
   name: `weight-${name}`,
   cssVar: `--weight-${name}`,
   value: String(value),
 }))
 
-/** Semantic CSS variable stems used by components (theme-aware). */
+/** Semantic CSS variable stems used by components (theme-aware). Tier 2. */
 export const semanticGroups = {
   Background: [
-    'background-default-default',
-    'background-default-secondary',
-    'background-default-tertiary',
-    'background-brand-default',
-    'background-brand-secondary',
-    'background-brand-tertiary',
-    'background-neutral-default',
-    'background-neutral-tertiary',
-    'background-positive-default',
-    'background-warning-default',
-    'background-danger-default',
+    'background-default',
+    'background-default-secondary-default',
+    'background-default-tertiary-default',
     'background-disabled-default',
+  ],
+  Surface: [
+    'surface-brand-default',
+    'surface-brand-secondary-default',
+    'surface-brand-tertiary-default',
+    'surface-neutral-default',
+    'surface-neutral-tertiary-default',
+    'surface-positive-default',
+    'surface-warning-default',
+    'surface-danger-default',
   ],
   Text: [
     'text-default-default',
     'text-default-secondary',
     'text-default-tertiary',
     'text-brand-default',
-    'text-brand-on-brand',
+    'text-brand-on-fill',
     'text-neutral-default',
     'text-positive-default',
     'text-warning-default',
     'text-danger-default',
-    'text-disabled-on-disabled',
+    'text-disabled-on-fill',
   ],
   Border: [
     'border-default-default',

@@ -11,7 +11,7 @@ body {
   font-family: var(--family-sans), system-ui, sans-serif;
   font-size: var(--scale-03);
   font-weight: var(--weight-regular);
-  background: var(--background-default-default);
+  background: var(--background-default);
   color: var(--text-default-default);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -31,7 +31,7 @@ body {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--background-default-secondary) 88%, transparent) 0%,
+      color-mix(in srgb, var(--background-default-secondary-default) 88%, transparent) 0%,
       transparent calc(var(--space-4000) * 1.75)
     ),
     radial-gradient(
@@ -53,7 +53,7 @@ body {
       color-mix(in srgb, var(--border-default-default) 35%, transparent) calc(var(--space-800) - 1px),
       color-mix(in srgb, var(--border-default-default) 35%, transparent) var(--space-800)
     ),
-    var(--background-default-default);
+    var(--background-default);
   background-attachment: local;
   color: var(--text-default-default);
 }
@@ -62,7 +62,7 @@ body {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--background-default-secondary) 44%, transparent) 0%,
+      color-mix(in srgb, var(--background-default-secondary-default) 44%, transparent) 0%,
       transparent calc(var(--space-4000) * 1.75)
     ),
     radial-gradient(
@@ -84,7 +84,7 @@ body {
       color-mix(in srgb, var(--border-default-default) 17.5%, transparent) calc(var(--space-800) - 1px),
       color-mix(in srgb, var(--border-default-default) 17.5%, transparent) var(--space-800)
     ),
-    var(--background-default-default);
+    var(--background-default);
   background-attachment: local;
 }
 
@@ -287,7 +287,7 @@ body {
 .sbdocs table:not([class*='sb-']):not([class*='sds-']) th {
   font-weight: var(--weight-semibold);
   color: var(--text-default-default);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sbdocs table:not([class*='sb-']):not([class*='sds-']) td {
@@ -304,7 +304,7 @@ body {
   overflow-x: auto;
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   font-family: var(--family-mono, 'Roboto Mono'), ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.6;
@@ -321,7 +321,7 @@ body {
   padding: 0.1em 0.4em;
   margin-inline: 0.15em;
   border-radius: var(--radius-100);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-default-default);
   border: 1px solid var(--border-default-default);
   white-space: nowrap;
@@ -345,7 +345,7 @@ body {
    flush with the bottom radius (Light + Dark). */
 .sbdocs .sbdocs-preview {
   margin: var(--space-600) 0 var(--space-800);
-  background: var(--background-default-default) !important;
+  background: var(--background-default) !important;
   color: var(--text-default-default);
   overflow: hidden;
   max-height: none;
@@ -404,7 +404,7 @@ body {
 .sbdocs .docblock-argstable input:not([type='checkbox']):not([type='radio']):not([type='range']) {
   color-scheme: light;
   color: var(--text-default-default, #111111) !important;
-  background-color: var(--background-default-default, #ffffff) !important;
+  background-color: var(--background-default, #ffffff) !important;
   -webkit-text-fill-color: var(--text-default-default, #111111);
 }
 
@@ -412,7 +412,7 @@ body {
 .sbdocs .docblock-argstable select optgroup {
   color-scheme: light;
   color: var(--text-default-default, #111111) !important;
-  background-color: var(--background-default-default, #ffffff) !important;
+  background-color: var(--background-default, #ffffff) !important;
   -webkit-text-fill-color: var(--text-default-default, #111111);
 }
 
@@ -737,7 +737,7 @@ body {
   padding: var(--space-400) var(--space-600);
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
 }
 
 .sds-docs-panel p:last-child {
@@ -757,7 +757,7 @@ body {
   padding: var(--space-400) var(--space-400) var(--space-400) calc(var(--space-800) + var(--space-200));
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-default);
+  background: var(--background-default);
 }
 
 .sds-docs-steps li::before {

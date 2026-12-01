@@ -8,7 +8,7 @@
   overflow: hidden;
   border: var(--stroke-border) solid var(--border-default-default);
   border-radius: var(--radius-200);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-default-default);
   box-sizing: border-box;
 }
@@ -20,7 +20,7 @@
   justify-content: space-between;
   gap: var(--space-200);
   padding: var(--space-200) var(--space-300) var(--space-200) var(--space-400);
-  background: var(--background-default-default);
+  background: var(--background-default);
   border-bottom: var(--stroke-border) solid var(--border-default-default);
   box-sizing: border-box;
 }
@@ -112,7 +112,7 @@
   padding: 0.1em 0.4em;
   margin-inline: 0.15em;
   border-radius: var(--radius-100);
-  background: var(--background-default-secondary);
+  background: var(--background-default-secondary-default);
   color: var(--text-default-default);
   /* Hairline instead of --stroke-border (2px) so stacked lines don’t collide */
   border: 1px solid var(--border-default-default);
