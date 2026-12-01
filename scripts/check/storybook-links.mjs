@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import fs from 'node:fs'
 import path from 'node:path'
 import {
   ROOT,
@@ -11,6 +12,7 @@ import {
 } from './_shared.mjs'
 
 const AXIS_PROPS = new Set(['variant', 'size', 'scheme'])
+const PREVIEW_PATH = path.join(ROOT, '.storybook/preview.tsx')
 
 function storyCoversValue(exports, src, value) {
   const pascal = pascalCase(value)
@@ -18,6 +20,59 @@ function storyCoversValue(exports, src, value) {
   // args: { variant: 'subtle' } etc.
   const re = new RegExp(`['"]${value}['"]`)
   return re.test(src)
+}
+
+const ALPHA_SIDEBAR_SECTIONS = ['Components', 'Patterns', 'Recipes']
+
+/**
+ * Components / Patterns / Recipes sidebars pin Overview only; remaining titles
+ * stay alphabetical via Storybook (hand lists drop new surfaces to the bottom).
+ */
+function checkAlphaSidebarStorySort() {
+  let failed = 0
+  if (!fs.existsSync(PREVIEW_PATH)) {
+    fail('missing .storybook/preview.tsx (cannot verify storySort)')
+    return 1
+  }
+  const src = fs.readFileSync(PREVIEW_PATH, 'utf8')
+
+  for (const section of ALPHA_SIDEBAR_SECTIONS) {
+    const marker = src.match(
+      new RegExp(`['"]${section}['"]\\s*,\\s*\\[([\\s\\S]*?)\\]`),
+    )
+    if (!marker) {
+      fail(
+        `.storybook/preview.tsx: storySort must list '${section}' followed by an order array (expected ['Overview'] only)`,
+      )
+      failed++
+      continue
+    }
+    const entries = [...marker[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1])
+    if (entries.length === 1 && entries[0] === 'Overview') {
+      ok(`${section} storySort pins Overview only (rest alphabetical)`)
+      continue
+    }
+    if (entries[0] !== 'Overview') {
+      fail(
+        `.storybook/preview.tsx: ${section} storySort must start with 'Overview' (got ${JSON.stringify(entries)})`,
+      )
+      failed++
+    }
+    const extras = entries.filter((e) => e !== 'Overview')
+    if (extras.length) {
+      fail(
+        `.storybook/preview.tsx: ${section} storySort must not hand-list entries (${extras.join(', ')}); pin Overview only so titles stay alphabetical`,
+      )
+      failed++
+    }
+    if (!entries.length) {
+      fail(
+        `.storybook/preview.tsx: ${section} storySort array is empty — expected ['Overview']`,
+      )
+      failed++
+    }
+  }
+  return failed
 }
 
 function main() {
@@ -60,6 +115,8 @@ function main() {
       failed++
     }
   }
+
+  failed += checkAlphaSidebarStorySort()
 
   if (failed === 0) {
     ok(`storybook links/axes covered for ${contracts.length} contracts`)
