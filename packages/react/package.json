@@ -1,6 +1,6 @@
 {
   "name": "@nuclearfessel/simple-ds",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Simple DS React components built on Foundations tokens",
   "license": "MIT",
   "type": "module",
@@ -38,7 +38,7 @@
     }
   },
   "dependencies": {
-    "@nuclearfessel/simple-ds-tokens": "0.5.0"
+    "@nuclearfessel/simple-ds-tokens": "0.5.1"
   },
   "devDependencies": {
     "@types/react": "^19.1.2",
