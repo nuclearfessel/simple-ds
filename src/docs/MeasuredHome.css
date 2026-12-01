@@ -68,6 +68,13 @@
   color: var(--text-default-default);
 }
 
+.sds-measured-home__adoption {
+  margin: 0;
+  font-size: var(--scale-02);
+  line-height: var(--line-height-normal);
+  color: var(--text-default-secondary);
+}
+
 .sds-measured-home__link {
   margin: 0;
   font-size: var(--scale-03);

@@ -94,7 +94,7 @@ For each in-scope contract component (default: **all** contracts with a `figma.n
 
 1. `figma_analyze_component_set` (or equivalent) for variant axes / state machine
 2. `figma_get_component_for_development_deep` on the default (and divergent) variants with `css: true` when layout or chrome is in question
-3. `figma_check_design_parity` and/or `figma_audit_code_adherence` against local source under `src/components/`. When reading `figma_check_library_parity`, **ignore `figmaOnly` glyph entries from the Foundations Icons catalog** (per-glyph components in Simple DS - Foundations; code uses `Icons` / `CatalogIcon`). Do not treat those as missing React components. Icon INSTANCE_SWAP targets in Components must resolve to that Foundations library, not a local Components Icons page.
+3. `figma_check_design_parity` against local source under `src/components/` (design ↔ implementation). For `figma_audit_code_adherence`, audit **consumer** surfaces only (`src/playground/`, demos, app code) with `designSystem.componentsDir` / packages pointing at this library and `tokensPath` `src/styles/check-adherence-tokens.css` (Foundations export + type-rhythm) — **never** pass `src/components/**` as the files under test (library sources define the system and false-fail as “reimplements” / raw `<button>`/`<input>`). When reading `figma_check_library_parity`, **ignore `figmaOnly` glyph entries from the Foundations Icons catalog** (per-glyph components in Simple DS - Foundations; code uses `Icons` / `CatalogIcon`). Do not treat those as missing React components. Icon INSTANCE_SWAP targets in Components must resolve to that Foundations library, not a local Components Icons page.
 4. `figma_capture_screenshot` (or `figma_take_screenshot`) of key variants; visually compare to Storybook when adherence is unclear
 5. `figma_audit_component_accessibility` / `figma_scan_code_accessibility` when a11y states (focus, disabled, error) are part of the component. Missing error/active/loading variants are **not** failures when the component description/a11y notes document those states as N/A (e.g. Menu Item).
 
@@ -118,10 +118,10 @@ Fail the gate when code uses the wrong token role, wrong control size, wrong str
 #### B4. Recipes + Patterns composed surfaces
 
 - `figma_lint_design` on Recipes (`370:5433`) and Patterns (`3069:4685`) as in B1
-- `figma_audit_adherence` on a **composed instance frame** when available (Recipes compositions, Card Grid / Hero / Panel / Header / Footer)
+- `figma_audit_adherence` **only** on a **composed instance frame** (prefer Recipes `370:5433`, or a Card Grid / Hero / Panel / Header / Footer **instance** gallery). **Never** run adherence on the Patterns page root (`3069:4685`) or any section that hosts pattern **COMPONENT / COMPONENT_SET masters** — that tool flags library definitions as `new-component` errors and is the wrong target.
 - Do **not** fail solely because Patterns/Recipes define pattern components (`Form Register`, section masters, etc.) - those are library definitions, not off-system one-offs. Still report hardcoded fills/strokes and foundation mismatches on instances
 - Spot-check Storybook **Recipes** and **Patterns** stories against Figma screenshots for padding, stack gaps, horizontal rhythm, and field/section chrome
-- Ignore unpublished `_` / `.` masters (`_Form (Slot)`, `_Hero (Slot)`, `_Header Auth`)
+- Ignore unpublished `_` / `.` masters (`_Form (Slot)`, `_Hero (Slot)`, `_Header Auth`). Docs helpers `_Component Note` / `_Component Annotation` must carry copy via **component text properties** (not layer style overrides)
 
 #### B5. Storybook controls sanity (when Controls were touched)
 

@@ -1,0 +1,6 @@
+/**
+ * Token surface for `figma_audit_code_adherence` during Check!.
+ * Foundations export + local type-rhythm until LH ships in Foundations.
+ */
+@import './generated/tokens.css';
+@import './type-rhythm.css';

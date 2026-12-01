@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-01",
+  "overall": 88,
+  "status": "good",
+  "stations": [
+    {
+      "id": "01-coverage",
+      "label": "Coverage gaps",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "02-best-practices",
+      "label": "Best practices",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "03-accessibility",
+      "label": "Accessibility",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "04-shared-language",
+      "label": "Shared language",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "05-testing",
+      "label": "Testing / validation",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "06-orchestration",
+      "label": "Orchestration",
+      "score": 8,
+      "status": "green"
+    },
+    {
+      "id": "07-governance",
+      "label": "Governance / VCS",
+      "score": 8,
+      "status": "green"
+    },
+    {
+      "id": "08-feedback",
+      "label": "Feedback / adoption",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "09-machine-docs",
+      "label": "Machine-readable docs",
+      "score": 9,
+      "status": "green"
+    },
+    {
+      "id": "10-agent-access",
+      "label": "Agent access",
+      "score": 9,
+      "status": "green"
+    }
+  ],
+  "workOrderPath": "ds-inspection/work-orders/2026-12-01-work-order.md",
+  "reportPath": "ds-inspection/reports/2026-12-01-inspection.md",
+  "source": "check-evidence",
+  "placeholder": false,
+  "cadenceDays": 90,
+  "ageDays": 0,
+  "due": false,
+  "daysOverdue": 0,
+  "gapPolicy": {
+    "uncovered": "extend",
+    "notes": "Compose from the catalog and contracts first. Local extensions need an exception note until contributed upstream.",
+    "updatedAt": "2026-12-01T21:37:00.000Z"
+  }
+}

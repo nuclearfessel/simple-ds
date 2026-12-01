@@ -3,6 +3,7 @@ import { SystemStatusChip } from '../system/SystemStatusChip'
 import type { StatusTag } from '../system/designSystemStatus'
 import latestMetrics from '../system/metrics/latest'
 import type { CheckMetrics } from '../system/metrics/types'
+import adoption from '../system/adoption.json'
 import './MeasuredHome.css'
 
 function asStatus(value: string | undefined): StatusTag {
@@ -82,6 +83,11 @@ export function MeasuredHome() {
           <SystemStatusChip status={asStatus(figma.recipesCompositionParity)} />
         </li>
       </ul>
+
+      <p className="sds-measured-home__adoption">
+        Adoption · {adoption.packages.map((p) => `${p.name}@${p.version}`).join(' · ')} ·{' '}
+        <DocsNavLink href="?path=/docs/guidelines-adoption--docs">Guidelines/Adoption</DocsNavLink>
+      </p>
 
       <p className="sds-measured-home__link">
         Full matrix on{' '}

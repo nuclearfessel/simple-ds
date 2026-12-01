@@ -153,22 +153,24 @@ export function ComponentPlayground() {
       <div className="sds-playground__toolbar">
         <p className="sds-playground__toolbar-label">Component Playground</p>
         <div className="sds-playground__theme-switch" role="group" aria-label="Color theme">
-          <button
+          <Button
             type="button"
-            className={!isDark ? 'is-active' : undefined}
+            size="small"
+            variant={!isDark ? 'neutral' : 'subtle'}
             aria-pressed={!isDark}
             onClick={() => setTheme('sds-light')}
           >
             Light
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className={isDark ? 'is-active' : undefined}
+            size="small"
+            variant={isDark ? 'neutral' : 'subtle'}
             aria-pressed={isDark}
             onClick={() => setTheme('sds-dark')}
           >
             Dark
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -96,7 +96,13 @@ const RECIPES = [
   'Footer chrome',
 ]
 
-const GUIDELINES = ['Naming', 'Spacing and rhythm', 'Writing style', 'Composition']
+const GUIDELINES = [
+  'Adoption',
+  'Composition',
+  'Naming',
+  'Spacing and rhythm',
+  'Writing style',
+]
 
 function runLane(script) {
   const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check', script)], {

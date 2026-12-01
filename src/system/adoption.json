@@ -1,0 +1,53 @@
+{
+  "updatedAt": "2026-12-01T21:37:00.000Z",
+  "summary": "Published packages plus in-repo consumers prove Simple DS is installable and exercised continuously.",
+  "packages": [
+    {
+      "name": "@nuclearfessel/simple-ds-tokens",
+      "version": "0.6.1",
+      "role": "Foundations tokens (any stack)"
+    },
+    {
+      "name": "@nuclearfessel/simple-ds",
+      "version": "0.6.1",
+      "role": "React components"
+    }
+  ],
+  "signals": [
+    {
+      "id": "contracts",
+      "label": "Published contracts",
+      "value": 33,
+      "unit": "components",
+      "detail": "Each contract ships React + Storybook + Figma binding"
+    },
+    {
+      "id": "storybook-interactions",
+      "label": "Storybook interaction coverage",
+      "value": 143,
+      "unit": "stories",
+      "detail": "Playwright + axe gate on every Check!"
+    },
+    {
+      "id": "consumer-playground",
+      "label": "In-repo consumer",
+      "value": "Component Playground",
+      "detail": "Token-only honesty gate (check:consumer)"
+    },
+    {
+      "id": "monitor",
+      "label": "Live Monitor pack",
+      "value": "simple-ds",
+      "detail": "System Status reported to Figma Console Monitor after Check!"
+    }
+  ],
+  "feedback": {
+    "channel": "GitHub Issues / PRs on the Simple DS repo",
+    "policy": "Contract-first changes; run Check! before merge"
+  },
+  "howTeamsUse": [
+    "Install @nuclearfessel/simple-ds for React apps, or tokens-only via @nuclearfessel/simple-ds-tokens",
+    "Compose UI from contracts and Storybook docs; extend Patterns/Recipes before inventing one-offs",
+    "Track design ↔ code agree/drift on System Status; burn findings with Check!"
+  ]
+}

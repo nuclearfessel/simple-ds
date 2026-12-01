@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import adoption from '../system/adoption.json'
+
+<Meta title="Guidelines/Adoption" />
+
+# Adoption
+
+How teams use Simple DS, and the light signals we track so Feedback / adoption is not guesswork.
+
+## How teams use it
+
+1. {adoption.howTeamsUse[0]}
+2. {adoption.howTeamsUse[1]}
+3. {adoption.howTeamsUse[2]}
+
+## Adoption signal
+
+Snapshot from `src/system/adoption.json` (update when packages or consumers change):
+
+| Signal | Value | Detail |
+| --- | --- | --- |
+| {adoption.signals[0].label} | {adoption.signals[0].value} {adoption.signals[0].unit} | {adoption.signals[0].detail} |
+| {adoption.signals[1].label} | {adoption.signals[1].value} {adoption.signals[1].unit} | {adoption.signals[1].detail} |
+| {adoption.signals[2].label} | {adoption.signals[2].value} | {adoption.signals[2].detail} |
+| {adoption.signals[3].label} | {adoption.signals[3].value} | {adoption.signals[3].detail} |
+
+### Published packages
+
+| Package | Version | Role |
+| --- | --- | --- |
+| `{adoption.packages[0].name}` | {adoption.packages[0].version} | {adoption.packages[0].role} |
+| `{adoption.packages[1].name}` | {adoption.packages[1].version} | {adoption.packages[1].role} |
+
+## Feedback
+
+**Channel:** {adoption.feedback.channel}
+
+**Policy:** {adoption.feedback.policy}

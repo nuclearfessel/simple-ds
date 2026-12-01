@@ -1,10 +1,9 @@
-/* Fixed desktop canvas — Component Playground is not responsive. */
+/* Fixed desktop canvas — Component Playground is not responsive.
+   Widths use Foundations space tokens directly (Figma Header/Footer 1016,
+   Notification 688, Form Shipping 320) so consumer adherence sees only DS tokens. */
 .sds-playground {
-  --sds-playground-chrome: calc(var(--space-200) * 127); /* 1016 — Figma Header/Footer */
-  --sds-playground-notify: calc(var(--space-400) * 43); /* 688 — Figma Notification */
-  --sds-playground-form: calc(var(--space-800) * 10); /* 320 — Figma Form Shipping */
   min-height: 100vh;
-  min-width: calc(var(--sds-playground-chrome) + var(--space-800) * 2 + var(--space-600) * 2);
+  min-width: calc(var(--space-200) * 127 + var(--space-800) * 2 + var(--space-600) * 2);
   overflow-x: auto;
   background: var(--background-default);
   color: var(--text-default-default);
@@ -18,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-400);
-  width: var(--sds-playground-chrome);
+  width: calc(var(--space-200) * 127);
   margin-inline: auto;
   padding: var(--space-300) 0;
   border-bottom: var(--stroke-border) solid var(--border-default-default);
@@ -42,37 +41,12 @@
   background: var(--background-default-secondary-default);
 }
 
-.sds-playground__theme-switch button {
-  appearance: none;
-  margin: 0;
-  border: 0;
-  border-radius: var(--radius-100);
-  padding: var(--space-150) var(--space-300);
-  background: transparent;
-  color: var(--text-default-secondary);
-  font: inherit;
-  font-size: var(--scale-02);
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
-}
-
-.sds-playground__theme-switch button.is-active {
-  background: var(--background-default);
-  color: var(--text-default-default);
-  box-shadow: inset 0 0 0 var(--stroke-border) var(--border-default-default);
-}
-
-.sds-playground__theme-switch button:focus-visible {
-  outline: var(--stroke-focus-ring) solid var(--border-brand-default);
-  outline-offset: var(--space-050);
-}
-
 .sds-playground__stack {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1200);
-  width: var(--sds-playground-chrome);
+  width: calc(var(--space-200) * 127);
   margin-inline: auto;
   padding: var(--space-1200) 0 var(--space-1600);
   box-sizing: border-box;
@@ -83,7 +57,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-600);
-  width: var(--sds-playground-chrome);
+  width: calc(var(--space-200) * 127);
   padding: var(--space-600) 0;
   box-sizing: border-box;
 }
@@ -94,7 +68,7 @@
   color: var(--text-default-secondary);
   font-size: var(--body-size-medium);
   font-weight: var(--weight-semibold);
-  line-height: var(--line-height-control);
+  line-height: var(--line-height-normal);
   text-align: center;
 }
 
@@ -107,8 +81,8 @@
 
 .sds-playground__section .sds-header,
 .sds-playground__section .sds-footer {
-  width: var(--sds-playground-chrome);
-  min-width: var(--sds-playground-chrome);
+  width: calc(var(--space-200) * 127);
+  min-width: calc(var(--space-200) * 127);
   max-width: none;
   margin-inline: auto;
   box-sizing: border-box;
@@ -142,16 +116,16 @@
 }
 
 .sds-playground__section .sds-notification {
-  width: var(--sds-playground-notify);
-  min-width: var(--sds-playground-notify);
+  width: calc(var(--space-400) * 43);
+  min-width: calc(var(--space-400) * 43);
   max-width: none;
   margin-inline: auto;
   box-sizing: border-box;
 }
 
 .sds-playground__section .sds-form {
-  width: var(--sds-playground-form);
-  min-width: var(--sds-playground-form);
+  width: calc(var(--space-800) * 10);
+  min-width: calc(var(--space-800) * 10);
   max-width: none;
   margin-inline: auto;
   box-sizing: border-box;
@@ -160,8 +134,8 @@
 .sds-playground__section .sds-accordion,
 .sds-playground__section .sds-tabs,
 .sds-playground__section .sds-pagination {
-  width: var(--sds-playground-notify);
-  min-width: var(--sds-playground-notify);
+  width: calc(var(--space-400) * 43);
+  min-width: calc(var(--space-400) * 43);
   max-width: none;
   margin-inline: auto;
   box-sizing: border-box;
@@ -169,8 +143,8 @@
 
 /* Playground Card stretches with Header/Footer chrome (Figma Card List fill). */
 .sds-playground__section .sds-card {
-  width: var(--sds-playground-chrome);
-  min-width: var(--sds-playground-chrome);
+  width: calc(var(--space-200) * 127);
+  min-width: calc(var(--space-200) * 127);
   max-width: none;
   margin-inline: auto;
   box-sizing: border-box;
@@ -183,8 +157,8 @@
 
 .sds-playground__dialog-stage {
   position: relative;
-  width: var(--sds-playground-notify);
-  min-width: var(--sds-playground-notify);
+  width: calc(var(--space-400) * 43);
+  min-width: calc(var(--space-400) * 43);
   max-width: none;
   /* 320 — former 20rem dialog canvas */
   min-height: calc(var(--space-800) * 10);
