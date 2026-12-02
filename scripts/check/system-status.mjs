@@ -5,6 +5,10 @@
  *
  * System Status Storybook page merges this snapshot over its static catalog so
  * "Not checked" lanes become Agree/Drift after a real gate run.
+ *
+ * When the Bridge overlay is absent (CI `npm run check` before Pages build),
+ * prior committed Figma parity in latest.json / snapshot overrides is carried
+ * forward — otherwise Introduction chips reset to "Not checked" on every deploy.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -120,12 +124,47 @@ function override(area, name, checkId, status, detail) {
   return { area, name, checkId, status, detail }
 }
 
+/** Offline lane stamps win; prior Bridge-only rows (e.g. figma-node) survive CI. */
+function mergeOverrides(priorOverrides, nextOverrides) {
+  const map = new Map()
+  for (const item of priorOverrides ?? []) {
+    map.set(`${item.area}::${item.name}::${item.checkId}`, item)
+  }
+  for (const item of nextOverrides) {
+    map.set(`${item.area}::${item.name}::${item.checkId}`, item)
+  }
+  return [...map.values()]
+}
+
+function readPriorSnapshot() {
+  if (!fs.existsSync(SNAPSHOT_JSON_PATH)) return null
+  try {
+    return JSON.parse(fs.readFileSync(SNAPSHOT_JSON_PATH, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
 function readFigmaResults() {
   if (!fs.existsSync(FIGMA_RESULTS_PATH)) return null
   try {
     return JSON.parse(fs.readFileSync(FIGMA_RESULTS_PATH, 'utf8'))
   } catch {
     fail('Could not parse .tmp/figma-system-status.json — ignoring Figma overlay')
+    return null
+  }
+}
+
+/**
+ * Last committed Check! metrics. CI / offline `npm run check` has no Bridge
+ * overlay; without this carry-forward, Pages would bake Foundations / Patterns /
+ * Recipes chips back to "Not checked" after every deploy.
+ */
+function readPriorMetrics() {
+  if (!fs.existsSync(METRICS_JSON_PATH)) return null
+  try {
+    return JSON.parse(fs.readFileSync(METRICS_JSON_PATH, 'utf8'))
+  } catch {
     return null
   }
 }
@@ -334,8 +373,10 @@ function summarizeOverrideSurfaces(overrides) {
   }
 }
 
-function writeMetrics({ snapshot, figma, interactions }) {
+function writeMetrics({ snapshot, figma, interactions, prior }) {
   const summary = summarizeOverrideSurfaces(snapshot.overrides)
+  const priorFigma = prior?.figma
+  const priorInteractions = prior?.interactions
   const metrics = {
     generatedAt: snapshot.generatedAt,
     measured: true,
@@ -358,19 +399,28 @@ function writeMetrics({ snapshot, figma, interactions }) {
         }
       : {
           pass: snapshot.lanes.interactions === 'pass',
-          storyCount: null,
-          axe: snapshot.lanes.interactions === 'pass' ? 'pass' : 'not-run',
-          generatedAt: null,
+          storyCount: priorInteractions?.storyCount ?? null,
+          axe:
+            priorInteractions?.axe ??
+            (snapshot.lanes.interactions === 'pass' ? 'pass' : 'not-run'),
+          generatedAt: priorInteractions?.generatedAt ?? null,
         },
     figma: {
-      overall: figma?.overall ?? snapshot.lanes.figma ?? 'not-run',
-      foundationsLiveParity: figma?.foundationsLiveParity ?? 'Not checked',
+      overall: figma?.overall ?? priorFigma?.overall ?? snapshot.lanes.figma ?? 'not-run',
+      foundationsLiveParity:
+        figma?.foundationsLiveParity ?? priorFigma?.foundationsLiveParity ?? 'Not checked',
       patternsCompositionParity:
-        figma?.patternsCompositionParity ?? figma?.sectionsCompositionParity ?? 'Not checked',
+        figma?.patternsCompositionParity ??
+        figma?.sectionsCompositionParity ??
+        priorFigma?.patternsCompositionParity ??
+        'Not checked',
       recipesCompositionParity:
-        figma?.recipesCompositionParity ?? figma?.formsCompositionParity ?? 'Not checked',
-      foundationsHealth: figma?.foundationsHealth ?? null,
-      libraryParity: figma?.libraryParity ?? null,
+        figma?.recipesCompositionParity ??
+        figma?.formsCompositionParity ??
+        priorFigma?.recipesCompositionParity ??
+        'Not checked',
+      foundationsHealth: figma?.foundationsHealth ?? priorFigma?.foundationsHealth ?? null,
+      libraryParity: figma?.libraryParity ?? priorFigma?.libraryParity ?? null,
     },
   }
 
@@ -385,7 +435,14 @@ function writeMetrics({ snapshot, figma, interactions }) {
       `export default latestMetrics\n`,
     'utf8',
   )
-  ok(`metrics artifact updated → src/system/metrics/latest.json`)
+  ok(
+    `metrics artifact updated → src/system/metrics/latest.json` +
+      (figma
+        ? ''
+        : priorFigma
+          ? ' (carried forward prior Figma parity — no Bridge overlay)'
+          : ''),
+  )
 }
 
 function main() {
@@ -418,10 +475,24 @@ function main() {
     }
   }
 
+  const prior = readPriorMetrics()
+  const priorSnapshot = readPriorSnapshot()
   const figma = readFigmaResults()
   const interactions = readInteractionsResult()
-  const overrides = buildOverrides(lanes, figma)
-  const accessibility = accessibilityLane(figma, lanes)
+  const builtOverrides = buildOverrides(lanes, figma)
+  // Without a live Bridge overlay (CI Pages / offline check), keep prior
+  // Figma-stamped rows so deploy does not wipe Check! results.
+  const overrides = figma
+    ? builtOverrides
+    : mergeOverrides(priorSnapshot?.overrides, builtOverrides)
+  const accessibility = figma
+    ? accessibilityLane(figma, lanes)
+    : (prior?.lanes?.accessibility ?? accessibilityLane(figma, lanes))
+  const figmaLane = figma
+    ? figma.overall ?? 'recorded'
+    : prior?.lanes?.figma && prior.lanes.figma !== 'not-run'
+      ? prior.lanes.figma
+      : 'not-run'
 
   const snapshot = {
     generatedAt: new Date().toISOString(),
@@ -435,7 +506,7 @@ function main() {
       interactions: lanes.interactions.status,
       consumer: lanes.consumer?.status ?? 'not-run',
       accessibility,
-      figma: figma ? figma.overall ?? 'recorded' : 'not-run',
+      figma: figmaLane,
     },
     overrides,
   }
@@ -455,7 +526,7 @@ function main() {
     `system status snapshot updated (${overrides.length} overrides · figma ${snapshot.lanes.figma}) → src/system/system-status.snapshot.json`,
   )
 
-  writeMetrics({ snapshot, figma, interactions })
+  writeMetrics({ snapshot, figma, interactions, prior })
 
   // Push the refreshed pack into Figma Console Monitor (sibling app) so the
   // desktop/phone board matches this Check! run. Soft-fail if monitor absent.
