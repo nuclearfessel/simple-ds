@@ -4,7 +4,7 @@ Episodic grade for the design system — **not** the same as live Monitor System
 
 ## Quick path (what was set up)
 
-1. Evidence came from a full **Check!** (offline lanes + Figma Console MCP) on **2026-12-01**.
+1. Latest deep pass: full Brad Mode 1 with Monitor Copy preflight on **2026-12-02** (**91/100**). Prior Check!-evidence baseline was 2026-12-01 (88/100).
 2. Scores live in [`monitor-summary.json`](./monitor-summary.json).
 3. Sync into Figma Console Monitor:
 
@@ -15,6 +15,8 @@ npm run sync-inspection -- --ds-root d:\ClaudeLocalExperiments\simple-ds
 
 Then refresh the Monitor (or restart `npm start`) so **Last inspection** picks up the summary.
 
+**Preflight sequence:** start Figma Console Monitor → Desktop Bridge connected to Foundations + Components → **Copy preflight** / `export-inspection-snapshot` → run Brad → update summary → `sync-inspection`. If the Monitor CLI export shows `bridgeConnected: false` while Console MCP is live, enrich the preflight from Console MCP before scoring Station 06/10.
+
 ## Full Brad pass (next time)
 
 ```bash
@@ -22,7 +24,7 @@ Then refresh the Monitor (or restart `npm start`) so **Last inspection** picks u
 npx skills add bradfrost/skills -g -a cursor
 ```
 
-1. Open Foundations + Components with Desktop Bridge connected.
+1. Open Foundations + Components with Desktop Bridge connected; keep Monitor running.
 2. In Monitor: **Copy preflight** (or `npm run export-inspection-snapshot` in the monitor repo).
 3. In this repo’s agent chat: run **`/ds-inspection`** with that preflight attached.
 4. Update `monitor-summary.json` + reports/work-orders from the skill output.

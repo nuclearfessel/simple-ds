@@ -9,7 +9,9 @@
   &nbsp;·&nbsp;
   <a href="https://www.npmjs.com/package/@nuclearfessel/simple-ds">npm</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/nuclearfessel/simple-ds/releases">Releases</a>
+  <a href="https://github.com/nuclearfessel/simple-ds/releases">Releases (changelog)</a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a>
   &nbsp;·&nbsp;
   <a href="https://www.figma.com/design/tb6xrgqtemqZobLxnZw1Dd/Simple-DS---Foundations">Foundations</a>
   &nbsp;·&nbsp;
@@ -187,7 +189,15 @@ of a published version:
 While the system is below 1.0, treat breaking consumer changes as a new minor
 when you’re on lockstep versions; otherwise bump the package that broke.
 
+**Changelog:** [GitHub Releases](https://github.com/nuclearfessel/simple-ds/releases)
+are the source of “what changed” for each tag. This repo does not maintain a
+separate root `CHANGELOG.md`.
+
 ## Working on this repo
+
+How changes enter the system (New! / Check! / Go!, contract-first): see
+[CONTRIBUTING.md](CONTRIBUTING.md). Continuous check detail:
+[docs/CONTRIBUTING-CHECKS.md](docs/CONTRIBUTING-CHECKS.md).
 
 ```sh
 npm install
@@ -203,6 +213,4 @@ npm run storybook
 | `npm run check:figma` | Local Figma Desktop Bridge lint checklist |
 | `npm run check:figma-rest` | Verify contract node ids via Figma REST (`FIGMA_ACCESS_TOKEN`) |
 
-Continuous checks (code PRs, design export → PR, Figma REST job) are documented
-in [docs/CONTRIBUTING-CHECKS.md](docs/CONTRIBUTING-CHECKS.md). Repo secrets:
-`NPM_TOKEN` (npm publish), `FIGMA_ACCESS_TOKEN` (REST node checks).
+Repo secrets: `NPM_TOKEN` (npm publish), `FIGMA_ACCESS_TOKEN` (REST node checks).

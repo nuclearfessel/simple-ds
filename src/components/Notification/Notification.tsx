@@ -45,7 +45,7 @@ function CloseIcon() {
   )
 }
 
-/** Notification - Figma `124:8256` (Message | Alert) */
+/** Notification - Figma `3222:7329` (Message | Alert) */
 export function Notification({
   variant = 'message',
   dismissible = true,
