@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "overall": 91,
+  "overall": 94,
   "status": "good",
   "stations": [
     {
@@ -36,13 +36,13 @@
     {
       "id": "06-orchestration",
       "label": "Orchestration",
-      "score": 9,
+      "score": 10,
       "status": "green"
     },
     {
       "id": "07-governance",
       "label": "Governance / VCS",
-      "score": 9,
+      "score": 10,
       "status": "green"
     },
     {
@@ -75,6 +75,6 @@
   "gapPolicy": {
     "uncovered": "extend",
     "notes": "Compose from the catalog and contracts first. Local extensions need an exception note until contributed upstream.",
-    "updatedAt": "2026-12-02T10:40:00.000Z"
+    "updatedAt": "2026-12-02T10:55:00.000Z"
   }
 }
