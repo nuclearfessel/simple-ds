@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-02T10:40:00.000Z",
+  "station": "06-orchestration",
+  "criterion": "preflight JSON shows bridgeConnected true without agent enrichment",
+  "result": "pass",
+  "artifacts": {
+    "monitorCopyEquivalent": ".tmp/monitor-copy-preflight-2026-12-02.json",
+    "bridgeHttpDump": ".tmp/bridge-preflight-2026-12-02.json",
+    "limpCliExport": ".tmp/monitor-export-preflight-2026-12-02.json"
+  },
+  "live": {
+    "bridgeEndpoint": "http://[::1]:9223/monitor",
+    "bridgeConnected": true,
+    "clients": 3,
+    "healthOverall": 100,
+    "variableCount": 378,
+    "variableSource": "bridge-full",
+    "contractCount": 33,
+    "inspectionOverall": 91
+  },
+  "notes": [
+    "Desktop Bridge listens on IPv6 ::1:9223 (127.0.0.1 fails).",
+    "npm run export-inspection-snapshot without a live Bridge snapshot stays bridgeConnected false — not a fat preflight.",
+    "Figma Console Monitor was running; Foundations + Components connected via Desktop Bridge."
+  ]
+}

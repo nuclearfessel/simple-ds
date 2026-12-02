@@ -15,7 +15,7 @@ npm run sync-inspection -- --ds-root d:\ClaudeLocalExperiments\simple-ds
 
 Then refresh the Monitor (or restart `npm start`) so **Last inspection** picks up the summary.
 
-**Preflight sequence:** start Figma Console Monitor → Desktop Bridge connected to Foundations + Components → **Copy preflight** / `export-inspection-snapshot` → run Brad → update summary → `sync-inspection`. If the Monitor CLI export shows `bridgeConnected: false` while Console MCP is live, enrich the preflight from Console MCP before scoring Station 06/10.
+**Preflight sequence:** start Figma Console Monitor → Desktop Bridge connected to Foundations + Components → **Copy preflight** (or live Bridge `GET http://[::1]:9223/monitor` merged with the pack — Bridge often binds **IPv6 `::1`**, so `127.0.0.1` can fail) → run Brad → update summary → `sync-inspection`. Plain `npm run export-inspection-snapshot` without a live Bridge snapshot stays limp (`bridgeConnected: false`); prefer Monitor **Copy preflight**, Bridge HTTP, or `figma_ds_inspection_snapshot`.
 
 ## Full Brad pass (next time)
 
