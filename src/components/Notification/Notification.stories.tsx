@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Inline feedback. Use **hasIcon** / **hasButton** toggles and **iconName** for the Icons catalog. Figma `124:8256`.',
+          'Inline feedback. Use **hasIcon** / **hasButton** toggles and **iconName** for the Icons catalog. Figma `3222:7329`.',
       },
     },
     layout: 'padded',

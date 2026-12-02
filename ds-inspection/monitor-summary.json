@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-01",
-  "overall": 88,
+  "date": "2026-12-02",
+  "overall": 91,
   "status": "good",
   "stations": [
     {
@@ -24,7 +24,7 @@
     {
       "id": "04-shared-language",
       "label": "Shared language",
-      "score": 9,
+      "score": 10,
       "status": "green"
     },
     {
@@ -36,13 +36,13 @@
     {
       "id": "06-orchestration",
       "label": "Orchestration",
-      "score": 8,
+      "score": 9,
       "status": "green"
     },
     {
       "id": "07-governance",
       "label": "Governance / VCS",
-      "score": 8,
+      "score": 9,
       "status": "green"
     },
     {
@@ -54,7 +54,7 @@
     {
       "id": "09-machine-docs",
       "label": "Machine-readable docs",
-      "score": 9,
+      "score": 10,
       "status": "green"
     },
     {
@@ -64,9 +64,9 @@
       "status": "green"
     }
   ],
-  "workOrderPath": "ds-inspection/work-orders/2026-12-01-work-order.md",
-  "reportPath": "ds-inspection/reports/2026-12-01-inspection.md",
-  "source": "check-evidence",
+  "workOrderPath": "ds-inspection/work-orders/2026-12-02-work-order.md",
+  "reportPath": "ds-inspection/reports/2026-12-02-inspection.md",
+  "source": "brad+preflight",
   "placeholder": false,
   "cadenceDays": 90,
   "ageDays": 0,
@@ -75,6 +75,6 @@
   "gapPolicy": {
     "uncovered": "extend",
     "notes": "Compose from the catalog and contracts first. Local extensions need an exception note until contributed upstream.",
-    "updatedAt": "2026-12-01T21:37:00.000Z"
+    "updatedAt": "2026-12-02T10:40:00.000Z"
   }
 }

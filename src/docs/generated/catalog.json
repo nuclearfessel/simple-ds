@@ -1,7 +1,7 @@
 {
   "name": "Simple DS",
   "generatedBy": "scripts/docs/generate-from-contracts.mjs",
-  "generatedAt": "2026-12-01T22:36:51.280Z",
+  "generatedAt": "2026-12-02T10:33:33.099Z",
   "package": "@nuclearfessel/simple-ds",
   "tokensPackage": "@nuclearfessel/simple-ds-tokens",
   "componentsFileKey": "c4gC14LDU788zhrMOZQk35",
@@ -1646,7 +1646,7 @@
       "taxonomy": "molecule",
       "summary": "Message or alert callout.",
       "storybookTitle": "Components/Notification",
-      "figmaNodeId": "124:8256",
+      "figmaNodeId": "3222:7329",
       "figmaSource": "figma",
       "figmaFileKey": "c4gC14LDU788zhrMOZQk35",
       "docsHref": "?path=/docs/components-notification--docs",

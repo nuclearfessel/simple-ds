@@ -2,7 +2,7 @@
 
 > Contracts define the system. Tokens, React, Storybook, and Figma implement them.
 
-Generated: 2026-12-01T22:36:51.283Z
+Generated: 2026-12-02T10:33:33.101Z
 Components: 33
 Packages: @nuclearfessel/simple-ds, @nuclearfessel/simple-ds-tokens
 Machine catalog: /simple-ds.json
@@ -208,7 +208,7 @@ Composed menu surface.
 ### Notification
 Message or alert callout.
 - Storybook: ?path=/docs/components-notification--docs
-- Figma node: 124:8256
+- Figma node: 3222:7329
 - When to use:
   - Use Notification when the contract summary applies: Message or alert callout.
 - When not to:

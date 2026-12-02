@@ -214,7 +214,7 @@ export const contractCatalog: ContractCatalogEntry[] = [
     "taxonomy": "molecule",
     "summary": "Message or alert callout.",
     "storybookTitle": "Components/Notification",
-    "figmaNodeId": "124:8256",
+    "figmaNodeId": "3222:7329",
     "figmaSource": "figma",
     "docsHref": "?path=/docs/components-notification--docs"
   },

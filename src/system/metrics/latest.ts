@@ -2,7 +2,7 @@
 import type { CheckMetrics } from './types'
 
 const latestMetrics = {
-  "generatedAt": "2026-12-01T22:43:09.327Z",
+  "generatedAt": "2026-12-02T10:16:32.917Z",
   "measured": true,
   "overall": "pass",
   "lanes": {
@@ -48,7 +48,7 @@ const latestMetrics = {
     "pass": true,
     "storyCount": 143,
     "axe": "pass",
-    "generatedAt": "2026-12-01T22:40:53.609Z"
+    "generatedAt": "2026-12-02T10:16:32.015Z"
   },
   "figma": {
     "overall": "pass",
@@ -56,12 +56,7 @@ const latestMetrics = {
     "patternsCompositionParity": "Agree",
     "recipesCompositionParity": "Agree",
     "foundationsHealth": null,
-    "libraryParity": {
-      "paired": 33,
-      "codeOnly": 0,
-      "figmaOnlyPatternsRecipes": 25,
-      "propertyDrift": 0
-    }
+    "libraryParity": null
   }
 } as CheckMetrics
 
